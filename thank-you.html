@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0070BA">
+  <meta name="theme-color" content="#06152D">
   <title>Thank You | New Azalea Business Center &amp; Services – Doha, Qatar</title>
   <meta name="description" content="Thank you for your enquiry. We will contact you soon at your preferred time. Download the official New Azalea Business Center corporate brochure PDF.">
   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
 
-  <!-- Google Fonts & Font Awesome -->
+  <!-- Google Fonts & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -22,37 +22,42 @@
       --ink: #0F172A;
       --muted: #64748B;
       --line: #DCE7F0;
-      --bg: #F0F6FA;
       --green: #10B981;
     }
 
     * { box-sizing: border-box; }
+    
+    /* Unique Corporate Services Background */
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px 14px 40px;
+      padding: 30px 14px 44px;
       font-family: 'Inter', -apple-system, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 10% 10%, #D8EEF8 0, transparent 32%),
-        radial-gradient(circle at 92% 75%, #DDF4FF 0, transparent 30%),
-        var(--bg);
+        radial-gradient(circle at 18% 18%, rgba(0, 210, 255, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 82% 82%, rgba(0, 112, 186, 0.28) 0%, transparent 42%),
+        linear-gradient(135deg, rgba(6, 21, 45, 0.94) 0%, rgba(10, 37, 64, 0.91) 50%, rgba(6, 21, 45, 0.96) 100%),
+        url('assets/images/workspace-hero.jpg') center center / cover no-repeat fixed;
+      position: relative;
     }
 
     .wrap {
-      width: min(100%, 640px);
+      width: min(100%, 650px);
       margin: auto;
+      position: relative;
+      z-index: 5;
     }
 
     .card {
       background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: clamp(26px, 5vw, 42px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: clamp(26px, 5.5vw, 44px);
       text-align: center;
-      box-shadow: 0 24px 65px rgba(6, 21, 45, 0.09);
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.35);
       position: relative;
       overflow: hidden;
     }
@@ -66,7 +71,7 @@
       background: linear-gradient(90deg, #10B981, #0070BA, #00D2FF);
     }
 
-    /* Brand Header */
+    /* Brand Logo */
     .brand {
       display: flex;
       justify-content: center;
@@ -78,7 +83,7 @@
       width: min(260px, 75vw);
       max-width: 260px;
       height: auto;
-      max-height: 85px;
+      max-height: 86px;
       object-fit: contain;
     }
 
@@ -87,12 +92,12 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       background: #ECFDF5;
       color: #059669;
       display: grid;
       place-items: center;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
       border: 2px solid #A7F3D0;
       box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
@@ -117,6 +122,10 @@
       font-weight: 700;
       color: var(--primary);
       margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .desc {
@@ -124,14 +133,14 @@
       color: var(--muted);
       line-height: 1.65;
       margin: 0 auto 22px;
-      max-width: 520px;
+      max-width: 530px;
     }
 
-    /* Enquiry Summary Box */
+    /* Dynamic Enquiry Summary Box */
     .summary-box {
       background: #F8FAFC;
       border: 1px solid #E2E8F0;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px 18px;
       margin: 0 0 24px;
       text-align: left;
@@ -140,8 +149,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
       border-bottom: 1px solid #E2E8F0;
       font-size: 13px;
       font-weight: 700;
@@ -150,22 +159,39 @@
     .ref-badge {
       background: #0070BA;
       color: #FFFFFF;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.5px;
     }
     .summary-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
       font-size: 12.5px;
-      padding: 4px 0;
+      padding: 5px 0;
     }
-    .summary-row .label { color: #64748B; flex-shrink: 0; }
-    .summary-row .val { color: #0F172A; font-weight: 600; text-align: right; word-break: break-word; }
+    .summary-row .label {
+      color: #64748B;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .summary-row .label i {
+      color: var(--primary);
+      width: 14px;
+      text-align: center;
+    }
+    .summary-row .val {
+      color: #0F172A;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
 
-    /* Action Buttons */
+    /* Action Buttons Stack */
     .btn-stack {
       display: flex;
       flex-direction: column;
@@ -176,10 +202,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 10px;
       text-decoration: none;
-      font: 800 14px 'Outfit', sans-serif;
-      border-radius: 11px;
+      font: 800 14.5px 'Outfit', sans-serif;
+      border-radius: 12px;
       padding: 14px 20px;
       transition: all 0.2s ease;
       cursor: pointer;
@@ -187,17 +213,17 @@
     .btn-primary {
       background: linear-gradient(110deg, #0070BA, #005A96);
       color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(0, 112, 186, 0.28);
+      box-shadow: 0 10px 22px rgba(0, 112, 186, 0.3);
     }
     .btn-primary:hover {
       background: linear-gradient(110deg, #007DBF, #006AA0);
       transform: translateY(-1px);
-      box-shadow: 0 14px 28px rgba(0, 112, 186, 0.38);
+      box-shadow: 0 14px 28px rgba(0, 112, 186, 0.4);
     }
     .btn-whatsapp {
       background: #25D366;
       color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.28);
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.3);
     }
     .btn-whatsapp:hover {
       background: #20BD5A;
@@ -206,11 +232,12 @@
     .btn-outline {
       background: #FFFFFF;
       color: #334155;
-      border: 1px solid #CBD5E1;
+      border: 1.5px solid #CBD5E1;
     }
     .btn-outline:hover {
       background: #F8FAFC;
       border-color: #94A3B8;
+      transform: translateY(-1px);
     }
 
     /* Footer Info */
@@ -223,13 +250,16 @@
     .hotlines {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
       margin: 8px 0 4px;
       font-weight: 700;
     }
     .hotlines a {
       color: var(--primary);
       text-decoration: none;
+    }
+    .hotlines a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -249,54 +279,55 @@
     <h1 id="thankYouTitle">Thank You!</h1>
     
     <div class="lead-msg">
-      <i class="fas fa-phone-alt me-1"></i> We will contact you soon at your preferred time.
+      <i class="fas fa-phone-alt"></i>
+      <span>We will contact you soon at your preferred time.</span>
     </div>
 
     <p class="desc">
       Your corporate enquiry has been successfully delivered to our senior business consultants. We are reviewing your requirements and preparing a customized proposal.
     </p>
 
-    <!-- Dynamic Summary Box -->
+    <!-- Dynamic Summary Box with Official Icons -->
     <div class="summary-box" id="summaryBox">
       <div class="summary-head">
-        <span><i class="fas fa-file-contract text-primary me-1"></i> Enquiry Reference</span>
+        <span><i class="fas fa-file-contract text-primary me-2"></i>Enquiry Reference</span>
         <span class="ref-badge" id="refBadge">AZL-2026-CONFIRMED</span>
       </div>
       <div class="summary-row">
-        <span class="label">Client Name:</span>
+        <span class="label"><i class="fas fa-user-tie"></i> Client Name:</span>
         <span class="val" id="sumName">Valued Client</span>
       </div>
       <div class="summary-row" id="sumCompanyRow" style="display:none;">
-        <span class="label">Company:</span>
+        <span class="label"><i class="fas fa-building"></i> Company:</span>
         <span class="val" id="sumCompany">—</span>
       </div>
       <div class="summary-row">
-        <span class="label">Services Required:</span>
+        <span class="label"><i class="fas fa-briefcase"></i> Services Required:</span>
         <span class="val" id="sumServices" style="color: var(--primary);">Comprehensive Business Solutions</span>
       </div>
       <div class="summary-row">
-        <span class="label">Contact Number:</span>
+        <span class="label"><i class="fas fa-phone-alt"></i> Contact Number:</span>
         <span class="val" id="sumPhone">—</span>
       </div>
       <div class="summary-row">
-        <span class="label">Preferred Consultation:</span>
+        <span class="label"><i class="fas fa-clock"></i> Preferred Consultation:</span>
         <span class="val" id="sumTime">—</span>
       </div>
       <div class="summary-row">
-        <span class="label">Preferred Channel:</span>
+        <span class="label"><i class="fas fa-headset"></i> Preferred Channel:</span>
         <span class="val" id="sumChannel">WhatsApp / Phone Call</span>
       </div>
       <div class="summary-row">
-        <span class="label">Brochure Status:</span>
-        <span class="val" style="color:#059669;"><i class="fas fa-check-circle"></i> Download Triggered</span>
+        <span class="label"><i class="fas fa-file-pdf"></i> Corporate Brochure:</span>
+        <span class="val" style="color:#059669;"><i class="fas fa-check-circle me-1"></i> Download Triggered</span>
       </div>
     </div>
 
-    <!-- Action Buttons -->
+    <!-- Action Buttons with Official Icons -->
     <div class="btn-stack">
       <!-- 1. Download Brochure Again -->
       <a href="assets/docs/new-azalea-brochure.pdf" download="New-Azalea-Business-Center-Brochure.pdf" class="btn btn-primary" id="btnDownloadAgain">
-        <i class="fas fa-file-pdf"></i>
+        <i class="fas fa-file-download"></i>
         <span>Download Corporate Brochure Again (PDF)</span>
       </a>
 

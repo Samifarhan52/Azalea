@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0070BA">
+  <meta name="theme-color" content="#06152D">
   <title>Corporate Solutions &amp; Workspace Enquiry | New Azalea Business Center – Doha, Qatar</title>
-  <meta name="description" content="Official Enquiry Form for New Azalea Business Center and Services in Doha, Qatar. Premium offices, PRO services, company formation, and workspace solutions. Instant brochure download.">
+  <meta name="description" content="Official Enquiry Form for New Azalea Business Center and Services in Doha, Qatar. Licensed offices, PRO services, company formation, and workspace solutions. Instant brochure download.">
   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
 
-  <!-- Google Fonts & Font Awesome -->
+  <!-- Google Fonts & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,66 +20,110 @@
       --primary-hover: #005A96;
       --primary-dark: #06152D;
       --cyan: #00D2FF;
-      --mint: #E0F2FE;
       --ink: #0F172A;
       --muted: #64748B;
       --line: #CBD5E1;
       --line-light: #E2E8F0;
-      --bg: #F0F6FA;
-      --card-bg: #FFFFFF;
       --red: #E11D48;
       --green: #10B981;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    
+    /* Unique Corporate Services Background */
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 24px 14px 44px;
+      padding: 30px 14px 50px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 10% 10%, #D8EEF8 0, transparent 32%),
-        radial-gradient(circle at 92% 75%, #DDF4FF 0, transparent 30%),
-        var(--bg);
+        radial-gradient(circle at 18% 18%, rgba(0, 210, 255, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 82% 82%, rgba(0, 112, 186, 0.28) 0%, transparent 42%),
+        linear-gradient(135deg, rgba(6, 21, 45, 0.94) 0%, rgba(10, 37, 64, 0.91) 50%, rgba(6, 21, 45, 0.96) 100%),
+        url('assets/images/workspace-hero.jpg') center center / cover no-repeat fixed;
+      position: relative;
       overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 760px;
-      margin: auto;
+    /* Ambient Service Badges Floating in Background (Desktop) */
+    .ambient-badge {
+      position: fixed;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      padding: 8px 16px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      animation: floatBadge 6s ease-in-out infinite alternate;
+    }
+    .ambient-badge i { color: #00D2FF; font-size: 13px; }
+    .badge-top-left { top: 40px; left: 35px; }
+    .badge-top-right { top: 50px; right: 35px; animation-delay: -2s; }
+    .badge-mid-left { top: 46%; left: 30px; animation-delay: -3.5s; }
+    .badge-mid-right { top: 52%; right: 30px; animation-delay: -1.5s; }
+    .badge-bottom-left { bottom: 35px; left: 45px; animation-delay: -4s; }
+    .badge-bottom-right { bottom: 40px; right: 45px; animation-delay: -2.5s; }
+
+    @keyframes floatBadge {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
     }
 
-    /* Top Back Link */
+    @media (max-width: 1100px) {
+      .ambient-badge { display: none; }
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Top Back Navigation Pill */
     .top-nav-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      color: var(--muted);
+      gap: 8px;
+      color: #FFFFFF;
       text-decoration: none;
       font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(8px);
-      transition: all 0.2s ease;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
     .top-nav-link:hover {
-      color: var(--primary);
-      background: #FFFFFF;
-      transform: translateX(-2px);
+      color: #00D2FF;
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #00D2FF;
+      transform: translateX(-3px);
     }
 
     /* Main Card */
     .card {
-      background: var(--card-bg);
-      border: 1px solid #DCE7F0;
-      border-radius: 22px;
-      padding: clamp(22px, 5vw, 42px);
-      box-shadow: 0 24px 65px rgba(6, 21, 45, 0.08);
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: clamp(24px, 5.5vw, 44px);
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.35), 0 0 1px rgba(255, 255, 255, 0.5) inset;
       position: relative;
       overflow: visible;
     }
@@ -90,24 +134,23 @@
       left: 0;
       right: 0;
       height: 5px;
-      border-radius: 22px 22px 0 0;
-      background: linear-gradient(90deg, #0070BA, #00D2FF, #06152D);
+      border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, #0070BA, #00D2FF, #10B981);
     }
 
-    /* Brand Header */
+    /* Brand Logo */
     .brand {
       display: flex;
       justify-content: center;
       align-items: center;
       margin: 4px 0 18px;
-      min-height: 64px;
     }
     .brand img {
       display: block;
       width: min(290px, 82vw);
       max-width: 290px;
       height: auto;
-      max-height: 92px;
+      max-height: 94px;
       object-fit: contain;
     }
 
@@ -121,21 +164,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
+    .eyebrow i { font-size: 12px; }
+
     h1 {
       text-align: center;
       font-family: 'Outfit', sans-serif;
       font-size: clamp(23px, 4.8vw, 32px);
       letter-spacing: -0.5px;
-      margin: 9px 0 8px;
+      margin: 10px 0 8px;
       color: #0A192F;
       font-weight: 800;
       line-height: 1.25;
     }
     .intro {
       text-align: center;
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 22px;
       color: var(--muted);
       font-size: 13.5px;
@@ -157,24 +202,30 @@
       background: linear-gradient(90deg, #0070BA, #00D2FF);
     }
 
-    /* Form Section Dividers */
+    /* Official Section Headers */
     .section-title {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 26px 0 14px;
+      margin: 28px 0 14px;
       font-size: 12px;
       font-weight: 800;
-      color: #0F2847;
+      color: #0A2540;
       text-transform: uppercase;
-      letter-spacing: 0.75px;
+      letter-spacing: 0.8px;
     }
-    .section-title:before {
-      content: "";
-      width: 4px;
-      height: 18px;
-      border-radius: 4px;
-      background: var(--primary);
+    .section-icon-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0070BA, #00D2FF);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      box-shadow: 0 4px 10px rgba(0, 112, 186, 0.3);
+      flex-shrink: 0;
     }
 
     /* Grid & Form Controls */
@@ -187,11 +238,17 @@
     .full { grid-column: 1 / -1; }
 
     label, .legend {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       margin: 0 0 7px;
       font-size: 11.5px;
       font-weight: 700;
       color: #1E293B;
+    }
+    label i.field-icon {
+      color: var(--primary);
+      font-size: 12px;
     }
     .req { color: var(--red); margin-left: 2px; }
 
@@ -220,7 +277,65 @@
       cursor: pointer;
     }
 
-    /* Multi-Select Dropdown */
+    /* Quick Interactive Service Chips */
+    .quick-service-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .service-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1E293B;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .service-chip:hover {
+      background: #F0F9FF;
+      border-color: #0070BA;
+      transform: translateY(-1px);
+    }
+    .service-chip.active {
+      background: #F0F9FF;
+      border-color: #0070BA;
+      color: #0070BA;
+      box-shadow: 0 4px 12px rgba(0, 112, 186, 0.15);
+      font-weight: 700;
+    }
+    .chip-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #0070BA, #00D2FF);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .service-chip.active .chip-icon {
+      background: #0070BA;
+    }
+    .chip-check {
+      font-size: 10px;
+      display: none;
+    }
+    .service-chip.active .chip-check {
+      display: inline-block;
+      color: #0070BA;
+    }
+
+    /* Multi-Select Dropdown with Official Icons */
     .multi-select {
       position: relative;
       width: 100%;
@@ -262,12 +377,12 @@
       top: calc(100% + 6px);
       left: 0;
       right: 0;
-      max-height: 310px;
+      max-height: 330px;
       overflow-y: auto;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
       border-radius: 12px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
       z-index: 100;
       padding: 8px;
     }
@@ -280,30 +395,31 @@
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      padding: 6px 10px 4px;
+      padding: 8px 10px 4px;
       border-top: 1px solid #F1F5F9;
       margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .multi-select-group-title:first-child {
       border-top: none;
       margin-top: 0;
     }
+
+    /* Official Option Items inside Dropdown */
     .multi-select-item {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       padding: 9px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      color: #1E293B;
       transition: background 0.15s;
       margin-bottom: 2px;
     }
     .multi-select-item:hover {
       background: #F0F9FF;
-      color: var(--primary);
     }
     .multi-select-item input[type="checkbox"] {
       accent-color: var(--primary);
@@ -311,6 +427,38 @@
       height: 17px;
       margin: 0;
       flex-shrink: 0;
+    }
+    .item-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0070BA, #00D2FF);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .item-icon-box.gold {
+      background: linear-gradient(135deg, #06152D, #0A2540);
+    }
+    .item-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.3;
+    }
+    .item-sub {
+      font-size: 11px;
+      color: #64748B;
+      line-height: 1.3;
+      margin-top: 1px;
     }
 
     /* International Phone Input with Worldwide Searchable Picker */
@@ -433,30 +581,49 @@
       line-height: 1.4;
     }
 
-    /* Option Cards (WhatsApp & Brochure) */
+    /* Option Cards with Official Icons */
     .option-card {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      border: 1px solid #BAE6FD;
+      gap: 14px;
+      border: 1.5px solid #BAE6FD;
       background: #F0F9FF;
       padding: 14px 16px;
       border-radius: 12px;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: all 0.2s ease;
       user-select: none;
       margin-bottom: 10px;
     }
     .option-card:hover {
       border-color: var(--primary);
       background: #EAF6FE;
+      transform: translateY(-1px);
     }
     .option-card input[type="checkbox"] {
       width: 19px;
       height: 19px;
       accent-color: var(--primary);
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       flex: 0 0 19px;
+    }
+    .opt-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .opt-icon-badge.pdf-badge {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+    .opt-icon-badge.wa-badge {
+      background: #DCFCE7;
+      color: #16A34A;
     }
     .opt-title {
       font-size: 12.5px;
@@ -468,38 +635,44 @@
       font-size: 11px;
       line-height: 1.5;
       color: #475569;
-      margin-top: 3px;
+      margin-top: 2px;
       display: block;
     }
 
-    /* Submit Button */
+    /* Submit Button with Gradient & Official Arrow */
     .submit {
       width: 100%;
       border: 0;
       border-radius: 12px;
-      min-height: 52px;
-      margin-top: 18px;
+      min-height: 54px;
+      margin-top: 20px;
       background: linear-gradient(110deg, #0070BA, #005A96);
       color: #FFFFFF;
       font: 800 15px 'Outfit', sans-serif;
       letter-spacing: 0.2px;
       cursor: pointer;
-      box-shadow: 0 12px 26px rgba(0, 112, 186, 0.28);
+      box-shadow: 0 14px 28px rgba(0, 112, 186, 0.32);
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 10px;
     }
     .submit:hover {
       transform: translateY(-1px);
-      box-shadow: 0 16px 32px rgba(0, 112, 186, 0.38);
+      box-shadow: 0 18px 34px rgba(0, 112, 186, 0.42);
       background: linear-gradient(110deg, #007DBF, #006AA0);
     }
     .submit:disabled {
       opacity: 0.65;
       cursor: wait;
       transform: none;
+    }
+    .submit i {
+      transition: transform 0.2s;
+    }
+    .submit:hover i {
+      transform: translateX(4px);
     }
 
     /* Status Box */
@@ -525,7 +698,7 @@
       color: #15803D;
     }
 
-    /* Footer Info */
+    /* Card Footer Info */
     .foot {
       text-align: center;
       margin: 22px 0 0;
@@ -551,21 +724,48 @@
     }
 
     @media (max-width: 600px) {
-      body { padding: 12px 9px 30px; }
+      body { padding: 14px 9px 34px; }
       .card { padding: 22px 16px; border-radius: 18px; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
       .full { grid-column: auto; }
-      .brand { margin-bottom: 16px; }
       .brand img { width: min(240px, 78vw); max-width: 240px; }
       .country-dropdown-menu { width: 100%; }
+      .quick-service-chips { gap: 6px; }
+      .service-chip { font-size: 11px; padding: 6px 10px; }
     }
   </style>
 </head>
 <body>
 
+<!-- Ambient Floating Service Badges (Unique To Our Services) -->
+<div class="ambient-badge badge-top-left">
+  <i class="fas fa-building"></i>
+  <span>Serviced &amp; Furnished Offices · Doha</span>
+</div>
+<div class="ambient-badge badge-top-right">
+  <i class="fas fa-file-contract"></i>
+  <span>100% Foreign Ownership Formation</span>
+</div>
+<div class="ambient-badge badge-mid-left">
+  <i class="fas fa-id-card-alt"></i>
+  <span>Corporate PRO &amp; Ministry Licensing</span>
+</div>
+<div class="ambient-badge badge-mid-right">
+  <i class="fas fa-stamp"></i>
+  <span>MOFA &amp; Embassy Document Attestation</span>
+</div>
+<div class="ambient-badge badge-bottom-left">
+  <i class="fas fa-language"></i>
+  <span>Certified Legal Court Translation</span>
+</div>
+<div class="ambient-badge badge-bottom-right">
+  <i class="fas fa-map-marker-alt"></i>
+  <span>Buzwair Building · Al Mansoura</span>
+</div>
+
 <main class="wrap">
 
-  <!-- Back to Website -->
+  <!-- Back to Website Pill -->
   <a href="index.html" class="top-nav-link">
     <i class="fas fa-arrow-left"></i>
     <span>Back to Website Home</span>
@@ -581,6 +781,7 @@
       </div>
     </div>
 
+    <!-- Eyebrow -->
     <div class="eyebrow">
       <i class="fas fa-check-circle"></i>
       <span>NEW AZALEA BUSINESS CENTER &bull; DOHA, QATAR</span>
@@ -589,18 +790,76 @@
     <h1>Comprehensive Business Solutions &amp; Workspaces</h1>
     
     <p class="intro">
-      Looking for licensed offices, company formation, PRO services, or workspaces in Qatar? Share your requirements to get an instant corporate proposal and automatically download our official corporate brochure.
+      Looking for officially licensed offices, company formation, PRO services, or workspaces in Qatar? Share your requirements to get an instant corporate proposal and automatically download our official corporate brochure.
     </p>
 
+    <!-- Progress Track -->
     <div class="progress"><span></span></div>
 
     <form id="enquiryForm" novalidate>
 
       <!-- SECTION 1: BUSINESS & WORKSPACE SOLUTIONS -->
-      <div class="section-title">Required Services &amp; Solutions</div>
+      <div class="section-title">
+        <span class="section-icon-badge"><i class="fas fa-th-large"></i></span>
+        <span>Required Services &amp; Solutions</span>
+      </div>
+
       <div class="field full">
-        <span class="legend">Select all services you are interested in <b class="req">*</b></span>
+        <span class="legend">
+          <i class="fas fa-briefcase field-icon"></i>
+          <span>Select all services you are interested in <b class="req">*</b></span>
+        </span>
+
+        <!-- Quick Interactive Service Chips (Official Poster Solutions) -->
+        <div class="quick-service-chips" id="quickChips">
+          <div class="service-chip" data-val="Premium Offices for Rent">
+            <span class="chip-icon"><i class="fas fa-city"></i></span>
+            <span>Offices for Rent</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Professional PRO Services">
+            <span class="chip-icon"><i class="fas fa-id-card-alt"></i></span>
+            <span>PRO Services</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Company Formation & Registration">
+            <span class="chip-icon"><i class="fas fa-file-contract"></i></span>
+            <span>Company Formation</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Local Sponsorship Services">
+            <span class="chip-icon"><i class="fas fa-handshake"></i></span>
+            <span>Local Sponsorship</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Document Attestation Services">
+            <span class="chip-icon"><i class="fas fa-stamp"></i></span>
+            <span>Document Attestation</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Legal Translation (All Languages)">
+            <span class="chip-icon"><i class="fas fa-language"></i></span>
+            <span>Legal Translation</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Embassy & Consular Services">
+            <span class="chip-icon"><i class="fas fa-landmark"></i></span>
+            <span>Embassy Services</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Executive Meeting & Conference Rooms">
+            <span class="chip-icon"><i class="fas fa-users"></i></span>
+            <span>Meeting Rooms</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+          <div class="service-chip" data-val="Dedicated Coworking Desks & Flexi Spaces">
+            <span class="chip-icon"><i class="fas fa-laptop-code"></i></span>
+            <span>Co-working Desks</span>
+            <i class="fas fa-check chip-check"></i>
+          </div>
+        </div>
         
+        <!-- Multi-Select Dropdown with Official Icon Badges -->
         <div class="multi-select" id="multiSelect">
           <div class="multi-select-trigger" id="multiSelectTrigger">
             <span id="multiSelectLabel">What services are you looking for?</span>
@@ -609,83 +868,181 @@
 
           <div class="multi-select-menu" id="multiSelectMenu">
             
-            <div class="multi-select-group-title">Comprehensive Business Solutions (From Poster)</div>
+            <div class="multi-select-group-title">
+              <i class="fas fa-star"></i>
+              <span>Comprehensive Business Solutions (From Poster)</span>
+            </div>
+
+            <!-- 1. Premium Offices -->
             <label class="multi-select-item">
               <input type="checkbox" name="services[]" value="Premium Offices for Rent">
-              <span>🏢 Premium Offices for Rent</span>
-            </label>
-            <label class="multi-select-item">
-              <input type="checkbox" name="services[]" value="Professional PRO Services">
-              <span>⚙️ Professional PRO Services</span>
-            </label>
-            <label class="multi-select-item">
-              <input type="checkbox" name="services[]" value="Company Formation & Registration">
-              <span>📑 Company Formation &amp; Registration</span>
-            </label>
-            <label class="multi-select-item">
-              <input type="checkbox" name="services[]" value="Local Sponsorship Services">
-              <span>👥 Local Sponsorship Services</span>
-            </label>
-            <label class="multi-select-item">
-              <input type="checkbox" name="services[]" value="Document Attestation Services">
-              <span>📜 Document Attestation Services</span>
-            </label>
-            <label class="multi-select-item">
-              <input type="checkbox" name="services[]" value="Legal Translation (All Languages)">
-              <span>🌐 Legal Translation (All Languages)</span>
-            </label>
-            <label class="multi-select-item">
-              <input type="checkbox" name="services[]" value="Embassy & Consular Services">
-              <span>🏛️ Embassy &amp; Consular Services</span>
+              <span class="item-icon-box"><i class="fas fa-city"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Premium Offices for Rent</span>
+                <span class="item-sub">Fully furnished, 100% MOJ &amp; MOCI approved for licensing</span>
+              </span>
             </label>
 
-            <div class="multi-select-group-title">Workspaces &amp; Corporate Packages</div>
+            <!-- 2. PRO Services -->
+            <label class="multi-select-item">
+              <input type="checkbox" name="services[]" value="Professional PRO Services">
+              <span class="item-icon-box"><i class="fas fa-id-card-alt"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Professional PRO Services</span>
+                <span class="item-sub">Ministry clearances, visa processing &amp; labor contracts</span>
+              </span>
+            </label>
+
+            <!-- 3. Company Formation -->
+            <label class="multi-select-item">
+              <input type="checkbox" name="services[]" value="Company Formation & Registration">
+              <span class="item-icon-box"><i class="fas fa-file-contract"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Company Formation &amp; Registration</span>
+                <span class="item-sub">100% foreign ownership, LLC, branch &amp; trade license setup</span>
+              </span>
+            </label>
+
+            <!-- 4. Local Sponsorship -->
+            <label class="multi-select-item">
+              <input type="checkbox" name="services[]" value="Local Sponsorship Services">
+              <span class="item-icon-box"><i class="fas fa-handshake"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Local Sponsorship Services</span>
+                <span class="item-sub">Trustworthy, transparent corporate Qatari sponsorship partners</span>
+              </span>
+            </label>
+
+            <!-- 5. Document Attestation -->
+            <label class="multi-select-item">
+              <input type="checkbox" name="services[]" value="Document Attestation Services">
+              <span class="item-icon-box"><i class="fas fa-stamp"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Document Attestation Services</span>
+                <span class="item-sub">MOFA, Ministry of Justice, embassies &amp; chamber attestation</span>
+              </span>
+            </label>
+
+            <!-- 6. Legal Translation -->
+            <label class="multi-select-item">
+              <input type="checkbox" name="services[]" value="Legal Translation (All Languages)">
+              <span class="item-icon-box"><i class="fas fa-language"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Legal Translation (All Languages)</span>
+                <span class="item-sub">Official certified translation accepted by all Qatar courts</span>
+              </span>
+            </label>
+
+            <!-- 7. Embassy Services -->
+            <label class="multi-select-item">
+              <input type="checkbox" name="services[]" value="Embassy & Consular Services">
+              <span class="item-icon-box"><i class="fas fa-landmark"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Embassy &amp; Consular Services</span>
+                <span class="item-sub">Complete documentation, legalizations &amp; diplomatic protocols</span>
+              </span>
+            </label>
+
+            <div class="multi-select-group-title">
+              <i class="fas fa-cubes"></i>
+              <span>Workspaces &amp; Corporate Packages</span>
+            </div>
+
+            <!-- 8. Meeting Rooms -->
             <label class="multi-select-item">
               <input type="checkbox" name="services[]" value="Executive Meeting & Conference Rooms">
-              <span>🤝 Executive Meeting &amp; Conference Rooms</span>
+              <span class="item-icon-box gold"><i class="fas fa-users"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Executive Meeting &amp; Conference Rooms</span>
+                <span class="item-sub">High-tech screens, video conferencing &amp; executive presentation setup</span>
+              </span>
             </label>
+
+            <!-- 9. Coworking Desks -->
             <label class="multi-select-item">
               <input type="checkbox" name="services[]" value="Dedicated Coworking Desks & Flexi Spaces">
-              <span>💻 Dedicated Coworking Desks &amp; Flexi Spaces</span>
+              <span class="item-icon-box gold"><i class="fas fa-laptop-code"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Dedicated Coworking Desks &amp; Flexi Spaces</span>
+                <span class="item-sub">High-speed WiFi, ergonomic furniture &amp; 24/7 client access</span>
+              </span>
             </label>
+
+            <!-- 10. Commercial License Renewal -->
             <label class="multi-select-item">
               <input type="checkbox" name="services[]" value="Commercial License Renewal & Compliance">
-              <span>🔄 Commercial License Renewal &amp; Compliance</span>
+              <span class="item-icon-box gold"><i class="fas fa-sync-alt"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Commercial License Renewal &amp; Compliance</span>
+                <span class="item-sub">CR, Trade License, Computer Card &amp; Tax Card annual renewals</span>
+              </span>
             </label>
+
+            <!-- 11. Full Package -->
             <label class="multi-select-item">
               <input type="checkbox" name="services[]" value="Full Comprehensive Business Solutions Package">
-              <span>⭐ Full Comprehensive Business Solutions Package</span>
+              <span class="item-icon-box"><i class="fas fa-crown"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">Full Comprehensive Business Solutions Package</span>
+                <span class="item-sub">All-in-one bundle: Office Lease + PRO + Company Formation + Attestation</span>
+              </span>
             </label>
+
+            <!-- 12. General Consultation -->
             <label class="multi-select-item">
               <input type="checkbox" name="services[]" value="General Business Inquiry / Consultation">
-              <span>💡 General Business Inquiry / Consultation</span>
+              <span class="item-icon-box gold"><i class="fas fa-lightbulb"></i></span>
+              <span class="item-text-group">
+                <span class="item-title">General Business Inquiry / Consultation</span>
+                <span class="item-sub">Speak with our senior advisor regarding tailored Qatar business solutions</span>
+              </span>
             </label>
+
           </div>
         </div>
-        <div class="help">You can select multiple services according to your business needs.</div>
+        <div class="help">You can select multiple services by clicking the quick chips or checking items in the dropdown.</div>
       </div>
 
       <!-- SECTION 2: CONTACT INFORMATION -->
-      <div class="section-title">Contact Information</div>
+      <div class="section-title">
+        <span class="section-icon-badge"><i class="fas fa-address-card"></i></span>
+        <span>Contact Information</span>
+      </div>
+
       <div class="grid">
+        <!-- Full Name -->
         <div class="field">
-          <label for="fullName">Full Name <b class="req">*</b></label>
+          <label for="fullName">
+            <i class="fas fa-user-tie field-icon"></i>
+            <span>Full Name <b class="req">*</b></span>
+          </label>
           <input class="control" id="fullName" name="fullName" required maxlength="100" placeholder="e.g. John Doe / Mohammed">
         </div>
 
+        <!-- Email -->
         <div class="field">
-          <label for="email">Official Email <b class="req">*</b></label>
+          <label for="email">
+            <i class="fas fa-envelope-open-text field-icon"></i>
+            <span>Official Email <b class="req">*</b></span>
+          </label>
           <input class="control" id="email" name="email" type="email" required maxlength="150" placeholder="name@company.com">
         </div>
 
+        <!-- Company Name -->
         <div class="field">
-          <label for="company">Company / Organization</label>
+          <label for="company">
+            <i class="fas fa-building field-icon"></i>
+            <span>Company / Organization</span>
+          </label>
           <input class="control" id="company" name="company" maxlength="150" placeholder="Company Name (optional)">
         </div>
 
-        <!-- Phone Number: Searchable Worldwide Picker + Strictly Digits Only -->
+        <!-- Phone Number with Searchable Worldwide Picker + Strictly Digits Only -->
         <div class="field">
-          <label for="phone">Mobile Number (Digits Only) <b class="req">*</b></label>
+          <label for="phone">
+            <i class="fas fa-phone-alt field-icon"></i>
+            <span>Mobile Number (Digits Only) <b class="req">*</b></span>
+          </label>
           <div class="phone-wrap" id="phoneWrap">
             <button type="button" class="country-picker-btn" id="countryPickerBtn" title="Select Country Code">
               <span id="selectedFlag">🇶🇦</span>
@@ -693,7 +1050,7 @@
               <i class="fas fa-chevron-down"></i>
             </button>
 
-            <!-- Country Dropdown Menu -->
+            <!-- Searchable Country Dropdown Menu -->
             <div class="country-dropdown-menu" id="countryDropdownMenu">
               <div class="country-search-box">
                 <i class="fas fa-search"></i>
@@ -706,29 +1063,45 @@
             <input type="hidden" id="countryDialCode" name="countryDialCode" value="+974">
             <input class="control phone-input" id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{5,15}" required placeholder="51019991" title="Strictly digits only">
           </div>
-          <div class="help">Select any country code; mobile field strictly accepts digits only.</div>
+          <div class="help">Search and pick any country code; field accepts digits only.</div>
         </div>
       </div>
 
       <!-- SECTION 3: CONSULTATION & MEETING SCHEDULE -->
-      <div class="section-title">Preferred Consultation &amp; Meeting Time</div>
+      <div class="section-title">
+        <span class="section-icon-badge"><i class="fas fa-calendar-check"></i></span>
+        <span>Preferred Consultation &amp; Meeting Time</span>
+      </div>
+
       <div class="grid">
+        <!-- Date -->
         <div class="field">
-          <label for="consultationDate">Preferred Date <b class="req">*</b></label>
+          <label for="consultationDate">
+            <i class="fas fa-calendar-alt field-icon"></i>
+            <span>Preferred Date <b class="req">*</b></span>
+          </label>
           <input class="control" id="consultationDate" name="consultationDate" type="date" required>
           <div class="help">Choose today or a future date.</div>
         </div>
 
+        <!-- Time Slot -->
         <div class="field">
-          <label for="consultationTime">Preferred Time Slot <b class="req">*</b></label>
+          <label for="consultationTime">
+            <i class="fas fa-clock field-icon"></i>
+            <span>Preferred Time Slot <b class="req">*</b></span>
+          </label>
           <select class="control" id="consultationTime" name="consultationTime" required>
-            <option value="">Select consultation time</option>
+            <option value="">Select consultation time slot</option>
           </select>
           <div class="help">Past time slots are filtered for today.</div>
         </div>
 
+        <!-- Channel -->
         <div class="field full">
-          <label for="contactMode">Preferred Communication Channel <b class="req">*</b></label>
+          <label for="contactMode">
+            <i class="fas fa-headset field-icon"></i>
+            <span>Preferred Communication Channel <b class="req">*</b></span>
+          </label>
           <select class="control" id="contactMode" name="contactMode" required>
             <option value="Direct Phone Call">📞 Direct Phone Call</option>
             <option value="WhatsApp Message" selected>💬 WhatsApp Chat / Message</option>
@@ -736,20 +1109,28 @@
           </select>
         </div>
 
+        <!-- Notes -->
         <div class="field full">
-          <label for="notes">Specific Requirements / Notes</label>
+          <label for="notes">
+            <i class="fas fa-comment-dots field-icon"></i>
+            <span>Specific Requirements / Notes</span>
+          </label>
           <textarea class="control" id="notes" name="notes" rows="2" style="min-height: 70px; resize: vertical;" placeholder="Tell us about your team size, license timeline, specific document for attestation/translation, or any questions..."></textarea>
         </div>
       </div>
 
       <!-- SECTION 4: BROCHURE DOWNLOAD & WHATSAPP OPTIONS -->
-      <div class="section-title">Delivery &amp; Brochure Options</div>
+      <div class="section-title">
+        <span class="section-icon-badge"><i class="fas fa-paper-plane"></i></span>
+        <span>Delivery &amp; Brochure Options</span>
+      </div>
       
       <!-- Option 1: Automatic Brochure Download -->
       <label class="option-card" for="autoDownload">
         <input type="checkbox" id="autoDownload" name="autoDownload" value="1" checked>
+        <span class="opt-icon-badge pdf-badge"><i class="fas fa-file-pdf"></i></span>
         <span>
-          <span class="opt-title"><i class="fas fa-file-pdf text-danger me-1"></i> Automatically Download Official Corporate Brochure (PDF)</span>
+          <span class="opt-title">Automatically Download Official Corporate Brochure (PDF)</span>
           <span class="opt-desc">Instantly download New Azalea's 2026 corporate brochure &amp; workspace guide to your device upon submission.</span>
         </span>
       </label>
@@ -757,8 +1138,9 @@
       <!-- Option 2: WhatsApp Notification -->
       <label class="option-card" for="sendWhatsapp">
         <input type="checkbox" id="sendWhatsapp" name="sendWhatsapp" value="1" checked>
+        <span class="opt-icon-badge wa-badge"><i class="fab fa-whatsapp"></i></span>
         <span>
-          <span class="opt-title"><i class="fab fa-whatsapp text-success me-1"></i> Direct WhatsApp Notification &amp; Fast Response</span>
+          <span class="opt-title">Direct WhatsApp Notification &amp; Priority Support</span>
           <span class="opt-desc">Receive an instant enquiry confirmation on WhatsApp from New Azalea Advisors (+974 5101 9991).</span>
         </span>
       </label>
@@ -844,12 +1226,14 @@
     { name: "Portugal", dial: "+351", flag: "🇵🇹", code: "PT" }
   ];
 
-  // 1. Multi-Select Dropdown Logic
+  // 1. Multi-Select Dropdown & Quick Chips Synchronization
   const msTrigger = document.getElementById('multiSelectTrigger');
   const msMenu = document.getElementById('multiSelectMenu');
   const msLabel = document.getElementById('multiSelectLabel');
   const msCheckboxes = msMenu.querySelectorAll('input[type="checkbox"]');
+  const quickChips = document.querySelectorAll('.service-chip');
 
+  // Toggle dropdown
   msTrigger.addEventListener('click', function (e) {
     e.stopPropagation();
     msTrigger.classList.toggle('open');
@@ -863,21 +1247,47 @@
     }
   });
 
-  function updateMultiSelectLabel() {
-    const checked = Array.from(msCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
-    if (checked.length === 0) {
+  // Synchronize label and quick chips
+  function syncServices() {
+    const checkedBoxes = Array.from(msCheckboxes).filter(cb => cb.checked);
+    const checkedValues = checkedBoxes.map(cb => cb.value);
+
+    // Update label
+    if (checkedValues.length === 0) {
       msLabel.textContent = 'What services are you looking for?';
       msLabel.style.color = '#64748B';
-    } else if (checked.length <= 2) {
-      msLabel.textContent = checked.join(', ');
+    } else if (checkedValues.length <= 2) {
+      msLabel.textContent = checkedValues.join(', ');
       msLabel.style.color = '#0F172A';
     } else {
-      msLabel.textContent = `${checked.length} services selected`;
+      msLabel.textContent = `${checkedValues.length} services selected`;
       msLabel.style.color = '#0F172A';
     }
+
+    // Update chips state
+    quickChips.forEach(chip => {
+      const val = chip.dataset.val;
+      if (checkedValues.includes(val)) {
+        chip.classList.add('active');
+      } else {
+        chip.classList.remove('active');
+      }
+    });
   }
 
-  msCheckboxes.forEach(cb => cb.addEventListener('change', updateMultiSelectLabel));
+  msCheckboxes.forEach(cb => cb.addEventListener('change', syncServices));
+
+  // Quick Chips Click Handler
+  quickChips.forEach(chip => {
+    chip.addEventListener('click', function () {
+      const val = this.dataset.val;
+      const matchingCb = Array.from(msCheckboxes).find(cb => cb.value === val);
+      if (matchingCb) {
+        matchingCb.checked = !matchingCb.checked;
+        syncServices();
+      }
+    });
+  });
 
   // 2. Country Picker Initialization
   const countryPickerBtn = document.getElementById('countryPickerBtn');
@@ -901,7 +1311,7 @@
     countryList.appendChild(li);
   });
 
-  // Toggle dropdown
+  // Toggle country dropdown
   countryPickerBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     const isOpen = countryDropdownMenu.classList.contains('open');
@@ -1003,7 +1413,6 @@
       o.textContent = s;
       timeSelect.appendChild(o);
     });
-    // Default select first available
     timeSelect.selectedIndex = 1;
   }
 
