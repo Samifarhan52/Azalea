@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="assets/css/animate.css">
   <link rel="stylesheet" href="assets/css/magnific-popup.css">
   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=12.1">
-  <link rel="stylesheet" href="assets/css/custom.css?v=12.1">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.2">
+  <link rel="stylesheet" href="assets/css/custom.css?v=12.2">
 
   <style>
     /* ===================================================================
@@ -105,17 +105,23 @@
       object-fit: contain;
     }
 
-    .enquiry-eyebrow {
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--form-primary);
-      display: flex;
+    .enquiry-badge-pill {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      color: #0070BA;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      line-height: 1.3;
+      max-width: 100%;
+      text-align: center;
       position: relative;
       z-index: 1;
     }
@@ -764,7 +770,34 @@
       text-decoration: underline;
     }
 
-    /* iPhone 14, iOS & Modern Android Mobile Optimizations */
+    /* Mobile-first and Responsive Suite */
+    @media (max-width: 991px) {
+      .header-main {
+        padding: 8px 0 !important;
+      }
+      .header-logo img {
+        height: 40px !important;
+        max-height: 40px !important;
+      }
+      .breadcrumb-banner {
+        padding: 34px 0 24px !important;
+      }
+      .breadcrumb-banner h1 {
+        font-size: 25px !important;
+        margin-bottom: 4px !important;
+      }
+      .breadcrumb-nav {
+        font-size: 12.5px !important;
+      }
+      .enquiry-page-section {
+        padding: 16px 0 35px !important;
+        background-attachment: scroll !important;
+      }
+      .floating-whatsapp {
+        display: none !important;
+      }
+    }
+
     @media (max-width: 768px) {
       .enquiry-control,
       .phone-input,
@@ -772,37 +805,142 @@
       .country-search-box input,
       select.enquiry-control,
       textarea.enquiry-control {
-        font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
+        font-size: 16px !important; /* Critical: prevents iOS Safari auto-zoom */
+      }
+      .multi-select-trigger,
+      .custom-channel-trigger {
+        min-height: 48px !important;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 575px) {
+      .header-main {
+        padding: 6px 0 !important;
+      }
+      .header-logo img {
+        height: 36px !important;
+        max-height: 36px !important;
+      }
+      .breadcrumb-banner {
+        padding: 26px 0 18px !important;
+      }
+      .breadcrumb-banner h1 {
+        font-size: 21px !important;
+      }
+      .breadcrumb-nav {
+        font-size: 11.5px !important;
+      }
+      .enquiry-page-section {
+        padding: 12px 0 25px !important;
+      }
       .enquiry-card-custom {
-        padding: 22px 15px;
-        border-radius: 18px;
-        box-shadow: 0 10px 30px rgba(6, 21, 45, 0.08);
+        padding: 16px 12px !important;
+        border-radius: 14px !important;
+        margin: 0 !important;
+        box-shadow: 0 6px 20px rgba(6, 21, 45, 0.08) !important;
+      }
+      .enquiry-brand {
+        margin: 0 0 8px !important;
+      }
+      .enquiry-brand img {
+        max-height: 40px !important;
+        width: auto !important;
+      }
+      .enquiry-badge-pill {
+        font-size: 9.5px !important;
+        padding: 3px 10px !important;
+        letter-spacing: 0.3px !important;
+      }
+      .enquiry-title {
+        font-size: 17.5px !important;
+        margin: 4px 0 5px !important;
+        line-height: 1.25 !important;
+      }
+      .enquiry-intro {
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 12px !important;
+      }
+      .enquiry-progress {
+        margin-bottom: 14px !important;
       }
       .form-section-box {
-        padding: 16px 12px;
-        margin-bottom: 14px;
-        border-radius: 14px;
+        padding: 12px 10px !important;
+        margin-bottom: 10px !important;
+        border-radius: 10px !important;
       }
-      .enquiry-grid { grid-template-columns: 1fr; gap: 12px; }
-      .enquiry-full { grid-column: auto; }
-      .enquiry-brand img { width: min(220px, 75vw); max-width: 220px; }
-      .enquiry-title { font-size: 21px; margin: 8px 0 6px; }
-      .enquiry-intro { font-size: 12.5px; line-height: 1.5; margin-bottom: 16px; }
+      .form-sec-title {
+        font-size: 11px !important;
+        margin-bottom: 10px !important;
+      }
+      .sec-icon-badge {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 10.5px !important;
+      }
+      .enquiry-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+      .enquiry-full {
+        grid-column: auto !important;
+      }
+      .enquiry-label {
+        font-size: 11px !important;
+        margin-bottom: 4px !important;
+      }
       .country-dropdown-menu {
         width: 100% !important;
         left: 0 !important;
         right: 0 !important;
         max-width: 100% !important;
+        max-height: 200px !important;
+      }
+      .multi-select-menu {
+        max-height: 220px !important;
+      }
+      .multi-select-row {
+        padding: 7px 8px !important;
+        gap: 8px !important;
+      }
+      .item-icon-box {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 11px !important;
+      }
+      .item-title {
+        font-size: 11.5px !important;
+      }
+      .item-sub {
+        font-size: 9.5px !important;
+      }
+      .custom-channel-menu {
+        max-height: 220px !important;
+      }
+      .channel-menu-item {
+        padding: 7px 8px !important;
+        gap: 8px !important;
+      }
+      .channel-badge-mini {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 13px !important;
+      }
+      .item-main-title {
+        font-size: 12px !important;
+      }
+      .item-sub-desc {
+        font-size: 9.5px !important;
       }
       .enquiry-submit-btn {
-        min-height: 52px;
-        font-size: 15px;
-        margin-top: 16px;
-        border-radius: 12px;
+        min-height: 46px !important;
+        font-size: 14px !important;
+        margin-top: 12px !important;
+        border-radius: 10px !important;
+      }
+      .enquiry-foot-contacts {
+        gap: 8px !important;
+        font-size: 11px !important;
       }
     }
   </style>
@@ -902,33 +1040,29 @@
               </div>
             </div>
 
-            <!-- Prominent Header Buttons: Enquiry Form & Book A Tour -->
-            <div class="header-button d-flex align-items-center gap-2">
-              <a href="enquiry" class="theme-btn-enquiry active d-none d-sm-inline-flex text-decoration-none" title="Submit Business Enquiry">
+            <!-- Prominent Header Buttons (Desktop >= 992px) -->
+            <div class="header-button d-none d-lg-flex align-items-center gap-2">
+              <a href="enquiry" class="theme-btn-enquiry active text-decoration-none" title="Submit Business Enquiry">
                 <i class="fas fa-paper-plane me-1"></i>
                 <span>Enquiry Form</span>
               </a>
 
-              <button type="button" class="theme-btn d-none d-md-inline-flex" data-bs-toggle="modal" data-bs-target="#bookingModal">
+              <button type="button" class="theme-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">
                 <span>Book A Tour</span>
                 <i class="fas fa-arrow-right"></i>
               </button>
             </div>
 
-            <!-- Mobile Quick Enquiry Button (< 576px) -->
-            <a href="enquiry" class="btn btn-sm d-sm-none fw-bold text-white px-2 py-1 rounded-pill me-1" style="background: linear-gradient(135deg, #0070BA, #005A96); font-size: 11.5px; border: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,112,186,0.3);">
-              <i class="fas fa-paper-plane me-1"></i> Enquiry
-            </a>
+            <!-- Mobile Quick Actions (< 992px) -->
+            <div class="d-flex d-lg-none align-items-center gap-2">
+              <a href="https://wa.me/97451019991" target="_blank" class="mobile-header-wa" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+              </a>
 
-            <!-- Mobile Quick WhatsApp Button (< 576px) -->
-            <a href="https://wa.me/97451019991" target="_blank" class="mobile-header-wa d-sm-none" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-              <i class="fab fa-whatsapp"></i>
-            </a>
-
-            <!-- Mobile Hamburger Button -->
-            <button class="header__hamburger d-xl-none" aria-label="Toggle menu">
-              <i class="fas fa-bars"></i>
-            </button>
+              <button class="header__hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1025,10 +1159,11 @@
               </div>
             </div>
 
-            <!-- Eyebrow -->
-            <div class="enquiry-eyebrow">
-              <i class="fas fa-check-circle"></i>
-              <span>NEW AZALEA BUSINESS CENTER &bull; DOHA, QATAR</span>
+            <!-- Eyebrow Badge Pill (Mobile & Desktop Perfect) -->
+            <div class="text-center mb-2">
+              <span class="enquiry-badge-pill">
+                <i class="fas fa-check-circle me-1"></i> New Azalea Business Center &bull; Doha, Qatar
+              </span>
             </div>
 
             <h2 class="enquiry-title">Corporate Solutions &amp; Workspace Enquiry</h2>

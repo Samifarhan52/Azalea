@@ -414,7 +414,7 @@ a {
   padding: 15px 32px !important;
   border-radius: 8px !important;
   z-index: 1;
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center !important;
   justify-content: center !important;
   gap: 10px !important;
@@ -3454,7 +3454,7 @@ img, svg, video, iframe {
   border-radius: 6px !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow: 0 4px 16px rgba(0, 112, 186, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
@@ -3489,7 +3489,18 @@ img, svg, video, iframe {
 
 @media (max-width: 991px) {
   .header-main {
-    padding: 12px 0;
+    padding: 10px 0;
+  }
+  .header-button {
+    display: none !important;
+  }
+  .header-button .theme-btn,
+  .header-button .theme-btn-enquiry,
+  .theme-btn-enquiry {
+    display: none !important;
+  }
+  .header-right {
+    gap: 8px !important;
   }
 }
 
