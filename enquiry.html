@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="assets/css/animate.css">
   <link rel="stylesheet" href="assets/css/magnific-popup.css">
   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=12.2">
-  <link rel="stylesheet" href="assets/css/custom.css?v=12.2">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.3">
+  <link rel="stylesheet" href="assets/css/custom.css?v=12.3">
 
   <style>
     /* ===================================================================
@@ -34,21 +34,44 @@
       --form-bg-box: #FAFCFE;
     }
 
-    /* Page Section with Panoramic Architectural / Workspace Background */
-    .enquiry-page-section {
-      background: linear-gradient(180deg, rgba(6, 21, 45, 0.88) 0%, rgba(6, 21, 45, 0.94) 100%), url('assets/images/workspace-hero-2.jpg');
+    /* Unified Page Section with Seamless Executive Workspace Background */
+    .enquiry-page-hero {
+      background: linear-gradient(180deg, rgba(6, 16, 30, 0.90) 0%, rgba(6, 21, 45, 0.95) 100%), url('assets/images/workspace-hero.jpg');
       background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
-      padding: 70px 0 90px;
+      background-position: center top;
+      background-attachment: scroll; /* Smooth, natural 60fps scrolling without repaint stutter */
+      padding: 42px 0 75px;
       position: relative;
     }
 
-    @media (max-width: 991px) {
-      .enquiry-page-section {
-        background-attachment: scroll !important;
-        padding: 40px 0 60px;
-      }
+    .enquiry-hero-header {
+      margin-bottom: 24px; /* Perfectly closed gap: only ~24px instead of 150px! */
+    }
+
+    .enquiry-hero-title {
+      color: #FFFFFF;
+      font-size: clamp(28px, 4.2vw, 40px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .breadcrumb-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #A0AEC0;
+    }
+    .breadcrumb-nav a {
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .breadcrumb-nav a:hover {
+      color: var(--form-cyan);
     }
 
     /* Main Form Card */
@@ -779,19 +802,18 @@
         height: 40px !important;
         max-height: 40px !important;
       }
-      .breadcrumb-banner {
-        padding: 34px 0 24px !important;
+      .enquiry-page-hero {
+        padding: 24px 0 45px !important;
       }
-      .breadcrumb-banner h1 {
+      .enquiry-hero-header {
+        margin-bottom: 18px !important;
+      }
+      .enquiry-hero-title {
         font-size: 25px !important;
         margin-bottom: 4px !important;
       }
       .breadcrumb-nav {
         font-size: 12.5px !important;
-      }
-      .enquiry-page-section {
-        padding: 16px 0 35px !important;
-        background-attachment: scroll !important;
       }
       .floating-whatsapp {
         display: none !important;
@@ -821,17 +843,17 @@
         height: 36px !important;
         max-height: 36px !important;
       }
-      .breadcrumb-banner {
-        padding: 26px 0 18px !important;
+      .enquiry-page-hero {
+        padding: 16px 0 32px !important;
       }
-      .breadcrumb-banner h1 {
+      .enquiry-hero-header {
+        margin-bottom: 14px !important;
+      }
+      .enquiry-hero-title {
         font-size: 21px !important;
       }
       .breadcrumb-nav {
         font-size: 11.5px !important;
-      }
-      .enquiry-page-section {
-        padding: 12px 0 25px !important;
       }
       .enquiry-card-custom {
         padding: 16px 12px !important;
@@ -1129,21 +1151,21 @@
     </div>
   </div>
 
-  <!-- Breadcrumb Banner (Matches Contact Us & Inner Pages) -->
-  <section class="breadcrumb-banner">
+  <!-- Unified Corporate Enquiry Hero & Form Section -->
+  <section class="enquiry-page-hero">
     <div class="container">
-      <h1>Corporate Enquiry</h1>
-      <div class="breadcrumb-nav">
-        <a href="./">Home</a>
-        <span>/</span>
-        <span class="text-white">Corporate Enquiry</span>
-      </div>
-    </div>
-  </section>
 
-  <!-- Main Enquiry Section with Architectural / Workspace Backdrop -->
-  <section class="enquiry-page-section">
-    <div class="container">
+      <!-- Integrated Breadcrumb Header -->
+      <div class="enquiry-hero-header text-center">
+        <h1 class="enquiry-hero-title">Corporate Enquiry</h1>
+        <div class="breadcrumb-nav">
+          <a href="./">Home</a>
+          <span>/</span>
+          <span class="text-white">Corporate Enquiry</span>
+        </div>
+      </div>
+
+      <!-- Main Form Card -->
       <div class="row justify-content-center">
         <div class="col-xl-9 col-lg-10 col-md-12">
 
@@ -2015,6 +2037,15 @@
         channelDropdownTrigger.setAttribute('aria-expanded', 'false');
       }
     });
+
+    // Close floating dropdowns on scroll to maintain clean viewport
+    window.addEventListener('scroll', function () {
+      msTrigger?.classList.remove('open');
+      msMenu?.classList.remove('open');
+      countryDropdownMenu?.classList.remove('open');
+      channelDropdownMenu?.classList.remove('open');
+      channelDropdownTrigger?.classList.remove('open');
+    }, { passive: true });
 
     // 6. Status Box Utility
     function status(msg, type) {

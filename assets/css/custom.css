@@ -144,6 +144,19 @@ a {
 .header-section-1 {
   position: relative;
   z-index: 999;
+  min-height: 84px;
+}
+
+@media (max-width: 1199px) {
+  .header-section-1 {
+    min-height: 72px;
+  }
+}
+
+@media (max-width: 575px) {
+  .header-section-1 {
+    min-height: 56px;
+  }
 }
 
 .header-1 {
