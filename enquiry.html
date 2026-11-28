@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="theme-color" content="#0070BA">
   <title>Corporate Solutions &amp; Workspace Enquiry | New Azalea Business Center – Doha, Qatar</title>
   <meta name="description" content="Official Enquiry Form for New Azalea Business Center and Services in Doha, Qatar. Licensed offices, Complete Business SETUP, Licence Renewals & compliance, PRO services, and workspace solutions. Instant brochure download.">
@@ -29,14 +29,23 @@
       --bg: #F4F8FB;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
     
-    /* Clean, Bright, Executive Page Background */
+    /* Clean, Bright, Executive Page Background with Modern Mobile & iOS Safe-Area Support */
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 28px 14px 50px;
+      padding-top: max(22px, env(safe-area-inset-top));
+      padding-bottom: max(38px, env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--ink);
       background:
@@ -45,6 +54,7 @@
         var(--bg);
       position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
@@ -268,9 +278,13 @@
       border-radius: 10px;
       background: #FFFFFF;
       color: #0F172A;
-      font: 500 13.5px 'Inter', -apple-system, sans-serif;
+      font: 500 15px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       outline: none;
       transition: all 0.2s ease;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
     }
     .control:focus {
       border-color: var(--primary);
@@ -282,6 +296,15 @@
     }
     select.control {
       cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2364748B' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 18px;
+      padding-right: 36px;
+    }
+    input[type="date"].control {
+      min-height: 48px;
+      line-height: normal;
     }
 
     /* Multi-Select Dropdown with Official Icons */
@@ -298,12 +321,22 @@
       border-radius: 10px;
       background: #FFFFFF;
       cursor: pointer;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 500;
       color: #475569;
       min-height: 48px;
       transition: all 0.2s;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .multi-select-trigger span:first-child {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-right: 8px;
     }
     .multi-select-trigger:hover,
     .multi-select-trigger.open {
@@ -328,6 +361,8 @@
       right: 0;
       max-height: 330px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
       border-radius: 12px;
@@ -676,27 +711,159 @@
       text-decoration: underline;
     }
 
-    /* Responsive adjustments */
+    /* ===================================================================
+       Segmented Channel Selector (Official Icons, Zero Emojis)
+    =================================================================== */
+    .channel-selector-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 5px;
+    }
+    .channel-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      position: relative;
+    }
+    .channel-card:hover {
+      border-color: var(--primary);
+      background: #F8FAFC;
+    }
+    .channel-card.active {
+      border-color: var(--primary);
+      background: #F0F9FF;
+      box-shadow: 0 4px 16px rgba(0, 112, 186, 0.12);
+    }
+    .channel-card-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+    }
+    .channel-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .channel-badge.wa-badge {
+      background: #DCFCE7;
+      color: #16A34A;
+    }
+    .channel-badge.phone-badge {
+      background: #E0F2FE;
+      color: #0284C7;
+    }
+    .channel-badge.office-badge {
+      background: #EFF6FF;
+      color: #0070BA;
+    }
+    .channel-card.active .channel-badge {
+      transform: scale(1.06);
+    }
+    .channel-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .channel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .channel-card.active .channel-title {
+      color: var(--primary);
+    }
+    .channel-desc {
+      font-size: 11px;
+      color: #64748B;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .channel-radio-indicator {
+      font-size: 18px;
+      color: #CBD5E1;
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .channel-card.active .channel-radio-indicator {
+      color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    /* Responsive adjustments for iPhone 14, iOS & Modern Android */
     @media (max-width: 768px) {
-      .control, .phone-input, .country-search-box input, select.control {
-        font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
+      .channel-selector-group {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .channel-card {
+        padding: 12px 14px;
+        min-height: 56px;
+      }
+      .control,
+      .phone-input,
+      .country-picker-btn,
+      .country-search-box input,
+      select.control,
+      textarea.control {
+        font-size: 16px !important; /* Strictly prevents iOS Safari auto-zoom */
       }
     }
 
     @media (max-width: 600px) {
-      body { padding: 12px 8px 36px; }
-      .card { padding: 20px 14px; border-radius: 18px; }
-      .form-section-box { padding: 16px 12px; margin-bottom: 16px; }
+      body {
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-bottom: max(32px, env(safe-area-inset-bottom));
+        padding-left: max(10px, env(safe-area-inset-left));
+        padding-right: max(10px, env(safe-area-inset-right));
+      }
+      .wrap { width: 100%; max-width: 100%; }
+      .card {
+        padding: 20px 14px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(6, 21, 45, 0.06);
+      }
+      .form-section-box {
+        padding: 16px 12px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+      }
       .grid { grid-template-columns: 1fr; gap: 12px; }
       .full { grid-column: auto; }
       .brand img { width: min(220px, 75vw); max-width: 220px; }
       h1 { font-size: 21px; margin: 8px 0 6px; }
-      .intro { font-size: 12.5px; line-height: 1.55; margin-bottom: 18px; }
-      .country-dropdown-menu { width: 100%; left: 0; right: 0; }
-      .option-card { padding: 12px 12px; gap: 10px; }
-      .opt-title { font-size: 12px; }
-      .opt-desc { font-size: 10.5px; }
-      .submit { min-height: 50px; font-size: 14.5px; margin-top: 16px; }
+      .intro { font-size: 12.5px; line-height: 1.5; margin-bottom: 16px; }
+      .country-dropdown-menu {
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        max-width: 100% !important;
+      }
+      .submit {
+        min-height: 52px;
+        font-size: 15px;
+        margin-top: 16px;
+        border-radius: 12px;
+      }
       .top-nav-link { font-size: 12px; padding: 6px 12px; margin-bottom: 12px; }
     }
   </style>
@@ -1000,17 +1167,64 @@
             <div class="help">Past time slots are filtered for today.</div>
           </div>
 
-          <!-- Channel -->
+          <!-- Channel (Touch-Friendly Native Cards with Official Brand Icons) -->
           <div class="field full">
-            <label for="contactMode">
+            <span class="legend">
               <i class="fas fa-headset field-icon"></i>
               <span>Preferred Communication Channel <b class="req">*</b></span>
-            </label>
-            <select class="control" id="contactMode" name="contactMode" required>
-              <option value="Direct Phone Call">📞 Direct Phone Call</option>
-              <option value="WhatsApp Message" selected>💬 WhatsApp Chat / Message</option>
-              <option value="In-Person Meeting at Azalea Center">🏢 In-Person Meeting at Azalea Business Center (Al Mansoura, Doha)</option>
-            </select>
+            </span>
+
+            <div class="channel-selector-group" id="channelSelectorGroup">
+              <!-- Option 1: WhatsApp -->
+              <div class="channel-card active" data-mode="WhatsApp Message">
+                <div class="channel-card-left">
+                  <div class="channel-badge wa-badge">
+                    <i class="fab fa-whatsapp"></i>
+                  </div>
+                  <div class="channel-info">
+                    <span class="channel-title">WhatsApp Chat / Message</span>
+                    <span class="channel-desc">Instant enquiry confirmation &amp; direct chat</span>
+                  </div>
+                </div>
+                <div class="channel-radio-indicator">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+
+              <!-- Option 2: Direct Phone Call -->
+              <div class="channel-card" data-mode="Direct Phone Call">
+                <div class="channel-card-left">
+                  <div class="channel-badge phone-badge">
+                    <i class="fas fa-phone-alt"></i>
+                  </div>
+                  <div class="channel-info">
+                    <span class="channel-title">Direct Phone Call</span>
+                    <span class="channel-desc">Speak directly with our senior corporate consultant</span>
+                  </div>
+                </div>
+                <div class="channel-radio-indicator">
+                  <i class="far fa-circle"></i>
+                </div>
+              </div>
+
+              <!-- Option 3: In-Person Meeting -->
+              <div class="channel-card" data-mode="In-Person Meeting at Azalea Center">
+                <div class="channel-card-left">
+                  <div class="channel-badge office-badge">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <div class="channel-info">
+                    <span class="channel-title">In-Person Meeting</span>
+                    <span class="channel-desc">Visit Azalea Business Center, Al Mansoura, Doha</span>
+                  </div>
+                </div>
+                <div class="channel-radio-indicator">
+                  <i class="far fa-circle"></i>
+                </div>
+              </div>
+            </div>
+
+            <input type="hidden" id="contactMode" name="contactMode" value="WhatsApp Message" required>
           </div>
 
           <!-- Notes -->
@@ -1277,7 +1491,29 @@
   dateInput.addEventListener('change', refreshSlots);
   refreshSlots();
 
-  // 5. Status Box Utility
+  // 5. Interactive Channel Card Selector
+  const channelCards = document.querySelectorAll('.channel-card');
+  const contactModeInput = document.getElementById('contactMode');
+
+  channelCards.forEach(card => {
+    card.addEventListener('click', function () {
+      channelCards.forEach(c => {
+        c.classList.remove('active');
+        const icon = c.querySelector('.channel-radio-indicator i');
+        if (icon) {
+          icon.className = 'far fa-circle';
+        }
+      });
+      this.classList.add('active');
+      const activeIcon = this.querySelector('.channel-radio-indicator i');
+      if (activeIcon) {
+        activeIcon.className = 'fas fa-check-circle';
+      }
+      contactModeInput.value = this.dataset.mode;
+    });
+  });
+
+  // 6. Status Box Utility
   function status(msg, type) {
     const el = document.getElementById('statusBox');
     el.textContent = msg;
