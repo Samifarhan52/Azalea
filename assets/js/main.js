@@ -26,9 +26,9 @@
       $(this).find("i").toggleClass("fa-chevron-down fa-chevron-up");
     });
 
-    // 2. Sticky Header on Scroll
+    // 2. Sticky Header on Scroll (Smoothly locks when top-bar scrolls out)
     $(window).on("scroll", function () {
-      if ($(this).scrollTop() > 180) {
+      if ($(this).scrollTop() > 45) {
         $("#header-sticky").addClass("sticky");
       } else {
         $("#header-sticky").removeClass("sticky");
