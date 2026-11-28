@@ -370,6 +370,151 @@
     initIntlPhonePickers();
 
     // ===================================================================
+    // Strict Digits-Only Input Enforcement for Phone Fields
+    // ===================================================================
+    $(document).on("input", ".phone-input-field, .digits-only, input[type='tel']", function () {
+      this.value = this.value.replace(/[^0-9]/g, "");
+    });
+
+    $(document).on("keypress", ".phone-input-field, .digits-only, input[type='tel']", function (e) {
+      if (e.which !== 0 && e.which !== 8 && (e.which < 48 || e.which > 57)) {
+        e.preventDefault();
+      }
+    });
+
+    $(document).on("paste", ".phone-input-field, .digits-only, input[type='tel']", function (e) {
+      const clipboard = (e.originalEvent.clipboardData || window.clipboardData);
+      if (clipboard) {
+        const pasteData = clipboard.getData("text");
+        if (!/^\d+$/.test(pasteData)) {
+          e.preventDefault();
+          const cleanData = pasteData.replace(/[^0-9]/g, "");
+          if (cleanData) {
+            document.execCommand("insertText", false, cleanData);
+          }
+        }
+      }
+    });
+
+    // ===================================================================
+    // Dedicated Corporate Enquiry Form Submission Handler
+    // ===================================================================
+    $("#dedicatedEnquiryForm").on("submit", function (e) {
+      e.preventDefault();
+      const form = $(this);
+      const submitBtn = form.find("button[type='submit']");
+
+      // Extract values
+      const fullName = ($("#enqFullName").val() || "").trim();
+      const companyName = ($("#enqCompanyName").val() || "").trim();
+      const email = ($("#enqEmail").val() || "").trim();
+      const dialCode = form.find(".country-dial-code-input").val() || "+974";
+      let phone = ($("#enqPhone").val() || "").replace(/[^0-9]/g, "").trim();
+      const service = $("#enqService").val();
+      const preferredDate = $("#enqPreferredDate").val() || "";
+      const preferredTime = $("#enqPreferredTime").val() || "Evening (3:00 PM - 6:00 PM)";
+      const contactMode = $("input[name='contact_mode']:checked").val() || "Direct Phone Call";
+      const notes = ($("#enqNotes").val() || "").trim();
+      const autoDownload = $("#enqAutoDownload").is(":checked");
+
+      // Validate required inputs
+      if (!fullName) {
+        $("#enqFullName").focus();
+        return;
+      }
+      if (!email) {
+        $("#enqEmail").focus();
+        return;
+      }
+      if (!phone || phone.length < 5) {
+        alert("Please enter a valid mobile number with digits only (minimum 5 digits).");
+        $("#enqPhone").focus();
+        return;
+      }
+      if (!service) {
+        alert("Please select the required service from the dropdown.");
+        $("#enqService").focus();
+        return;
+      }
+
+      const fullPhone = dialCode + " " + phone;
+      const refId = "AZL-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      // Save enquiry data into sessionStorage for thank-you.html personalization
+      const enquiryData = {
+        ref_id: refId,
+        full_name: fullName,
+        company_name: companyName,
+        email: email,
+        dial_code: dialCode,
+        phone: phone,
+        full_phone: fullPhone,
+        service: service,
+        preferred_date: preferredDate,
+        preferred_time: preferredTime,
+        contact_mode: contactMode,
+        notes: notes,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        sessionStorage.setItem("azalea_enquiry_data", JSON.stringify(enquiryData));
+      } catch (err) {
+        console.error("Storage error:", err);
+      }
+
+      // Visual progress feedback
+      submitBtn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin me-2"></i>Processing & Downloading Brochure...');
+
+      // 1. Automatic Brochure Download
+      if (autoDownload) {
+        try {
+          const downloadLink = document.createElement("a");
+          downloadLink.href = "assets/docs/new-azalea-brochure.pdf";
+          downloadLink.download = "New-Azalea-Business-Center-Brochure.pdf";
+          downloadLink.target = "_blank";
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          document.body.removeChild(downloadLink);
+        } catch (dlErr) {
+          console.error("Auto download error:", dlErr);
+        }
+      }
+
+      // 2. Format WhatsApp Dispatch
+      const waMessage = 
+        "🌟 *NEW CORPORATE ENQUIRY - NEW AZALEA BUSINESS CENTER* 🌟\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "🆔 *Ref ID:* " + refId + "\n" +
+        "👤 *Client Name:* " + fullName + "\n" +
+        "🏢 *Company:* " + (companyName || "N/A") + "\n" +
+        "📧 *Email:* " + email + "\n" +
+        "📱 *Phone:* " + fullPhone + "\n" +
+        "🎯 *Service Required:* " + service + "\n" +
+        "📅 *Preferred Date:* " + (preferredDate || "Earliest Availability") + "\n" +
+        "⏰ *Preferred Time:* " + preferredTime + "\n" +
+        "💬 *Mode:* " + contactMode + "\n" +
+        "📝 *Notes:* " + (notes || "Standard corporate proposal requested") + "\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "📍 *Location:* Buzwair Building, Doha, Qatar\n" +
+        "🌐 *Source:* azaleagroupqa.com/enquiry.html";
+
+      const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
+
+      // If user selected WhatsApp Chat, open in new tab
+      if (contactMode === "WhatsApp Chat") {
+        try {
+          window.open(waUrl, "_blank");
+        } catch (waErr) {}
+      }
+
+      // 3. Redirect to Thank You Page
+      setTimeout(function () {
+        window.location.href = "thank-you.html";
+      }, 700);
+    });
+
+    // ===================================================================
     // 10. Form Submission & Direct Automatic WhatsApp Delivery
     // ===================================================================
     $("#bookingForm, #consultationForm, #pageContactForm").on("submit", function (e) {
