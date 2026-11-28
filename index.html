@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="assets/css/animate.css">
   <link rel="stylesheet" href="assets/css/magnific-popup.css">
   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=11.0">
-  <link rel="stylesheet" href="assets/css/custom.css?v=11.0">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.0">
+  <link rel="stylesheet" href="assets/css/custom.css?v=12.0">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
         <div class="header-main">
           <!-- 1. Left: Brand Logo -->
           <div class="logo">
-            <a href="index.html" class="header-logo">
+            <a href="./" class="header-logo">
               <img src="assets/images/logo.png" alt="New Azalea Business Center and Services">
             </a>
           </div>
@@ -73,22 +73,26 @@
           <!-- 2. Center: Primary Corporate Navigation Menu -->
           <nav class="main-menu d-none d-xl-block">
             <ul>
-              <li class="active"><a href="index.html">Home</a></li>
-              <li><a href="about.html">About Us</a></li>
+              <li class="active"><a href="./">Home</a></li>
+              <li><a href="about">About Us</a></li>
               <li class="has-dropdown">
-                <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
+                <a href="services">Services <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
                 <ul class="sub-menu">
-                  <li><a href="professional-workspace.html"><i class="fas fa-laptop-code me-2 text-primary"></i> Professional Workspace</a></li>
-                  <li><a href="meeting-rooms.html"><i class="fas fa-handshake me-2 text-primary"></i> Meeting Rooms</a></li>
-                  <li><a href="furnished-offices.html"><i class="fas fa-building me-2 text-primary"></i> Furnished Offices</a></li>
-                  <li><a href="exclusive-desk.html"><i class="fas fa-chair me-2 text-primary"></i> Exclusive Desk</a></li>
+                  <li><a href="professional-workspace"><i class="fas fa-laptop-code me-2 text-primary"></i> Professional Workspace</a></li>
+                  <li><a href="meeting-rooms"><i class="fas fa-handshake me-2 text-primary"></i> Meeting Rooms</a></li>
+                  <li><a href="furnished-offices"><i class="fas fa-building me-2 text-primary"></i> Furnished Offices</a></li>
+                  <li><a href="exclusive-desk"><i class="fas fa-chair me-2 text-primary"></i> Exclusive Desk</a></li>
                 </ul>
               </li>
-              <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
-              <li><a href="index.html#gallery">Gallery</a></li>
-              <li><a href="faqs.html">FAQs</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-              <li><a href="enquiry.html"><i class="fas fa-file-download me-1 text-primary"></i> Enquiry &amp; Brochure</a></li>
+              <li><a href="#why-choose-us">Why Choose Us</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="faqs">FAQs</a></li>
+              <li><a href="contact">Contact Us</a></li>
+              <li class="nav-enquiry-highlight">
+                <a href="enquiry" class="enquiry-nav-pill">
+                  <i class="fas fa-file-download me-1"></i> Enquiry Form
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -113,12 +117,23 @@
               </div>
             </div>
 
-            <div class="header-button d-none d-sm-block">
-              <button type="button" class="theme-btn" data-bs-toggle="modal" data-bs-target="#bookingModal">
+            <!-- Prominent Header Buttons: Enquiry Form & Book A Tour -->
+            <div class="header-button d-flex align-items-center gap-2">
+              <a href="enquiry" class="theme-btn-enquiry d-none d-sm-inline-flex text-decoration-none">
+                <i class="fas fa-file-alt me-1"></i>
+                <span>Enquiry Form</span>
+              </a>
+
+              <button type="button" class="theme-btn d-none d-md-inline-flex" data-bs-toggle="modal" data-bs-target="#bookingModal">
                 <span>Book A Tour</span>
                 <i class="fas fa-arrow-right"></i>
               </button>
             </div>
+
+            <!-- Mobile Quick Enquiry Button (< 576px) -->
+            <a href="enquiry" class="btn btn-sm d-sm-none fw-bold text-white px-2 py-1 rounded-pill me-1" style="background: linear-gradient(135deg, #0070BA, #00D2FF); font-size: 11.5px; border: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,112,186,0.3);">
+              <i class="fas fa-file-alt me-1"></i> Enquiry
+            </a>
 
             <!-- Mobile Quick WhatsApp Button (< 576px) -->
             <a href="https://wa.me/97451019991" target="_blank" class="mobile-header-wa d-sm-none" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
@@ -126,7 +141,7 @@
             </a>
 
             <!-- Mobile Hamburger Button -->
-            <button class="header__hamburger d-xl-none" aria-label="Toggle menu">
+            <button class="header__hamburger d-xl-none ms-1" aria-label="Toggle menu">
               <i class="fas fa-bars"></i>
             </button>
           </div>
@@ -139,26 +154,45 @@
   <div class="offcanvas__overlay"></div>
   <div class="offcanvas__info">
     <button class="offcanvas__close" aria-label="Close menu">&times;</button>
-    <div class="mb-4">
-      <img src="assets/images/logo-white.png" alt="New Azalea Business Center" style="max-height: 56px;">
+    <div class="mb-3">
+      <img src="assets/images/logo-white.png" alt="New Azalea Business Center" style="max-height: 52px;">
     </div>
+
+    <!-- Mobile Featured Enquiry Card -->
+    <div class="p-3 mb-3 rounded-3" style="background: linear-gradient(135deg, #06152D, #0070BA); border: 1px solid rgba(0, 210, 255, 0.35); box-shadow: 0 8px 20px rgba(0,0,0,0.25);">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge bg-info text-dark fw-bold" style="font-size: 10px;">OFFICIAL FORM</span>
+        <span class="text-white fw-bold small">Enquiry &amp; Brochure</span>
+      </div>
+      <p class="text-light opacity-75 mb-2" style="font-size: 11.5px; line-height: 1.4;">Submit enquiry for instant corporate proposals &amp; automatic PDF brochure download.</p>
+      <a href="enquiry" class="btn btn-light btn-sm w-100 fw-bold text-dark py-2 rounded-2 d-flex align-items-center justify-content-center gap-2" style="font-size: 12.5px;">
+        <i class="fas fa-file-alt text-primary"></i>
+        <span>Open Enquiry Form</span>
+        <i class="fas fa-arrow-right fs-6"></i>
+      </a>
+    </div>
+
     <ul class="mobile-nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Us</a></li>
+      <li><a href="./">Home</a></li>
+      <li><a href="about">About Us</a></li>
       <li class="has-dropdown">
-        <a href="services.html">Services <i class="fas fa-chevron-down"></i></a>
+        <a href="services">Services <i class="fas fa-chevron-down"></i></a>
         <ul class="mobile-sub-menu">
-          <li><a href="professional-workspace.html">Professional Workspace</a></li>
-          <li><a href="meeting-rooms.html">Meeting Rooms</a></li>
-          <li><a href="furnished-offices.html">Furnished Offices</a></li>
-          <li><a href="exclusive-desk.html">Exclusive Desk</a></li>
+          <li><a href="professional-workspace">Professional Workspace</a></li>
+          <li><a href="meeting-rooms">Meeting Rooms</a></li>
+          <li><a href="furnished-offices">Furnished Offices</a></li>
+          <li><a href="exclusive-desk">Exclusive Desk</a></li>
         </ul>
       </li>
       <li><a href="#why-choose-us">Why Choose Us</a></li>
       <li><a href="#gallery">Gallery</a></li>
-      <li><a href="faqs.html">FAQs</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-      <li><a href="enquiry.html"><i class="fas fa-file-download me-1 text-info"></i> Enquiry &amp; Brochure</a></li>
+      <li><a href="faqs">FAQs</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li style="background: rgba(0, 112, 186, 0.15); border-radius: 8px; margin-top: 4px;">
+        <a href="enquiry" style="color: #00D2FF !important; font-weight: 800;">
+          <i class="fas fa-file-download me-2 text-info"></i> Enquiry &amp; Brochure
+        </a>
+      </li>
     </ul>
 
     <div class="mt-4 pt-4 border-top border-secondary">
@@ -207,7 +241,7 @@
                       <span>Schedule A Tour</span>
                       <i class="fas fa-calendar-check"></i>
                     </button>
-                    <a href="services.html" class="theme-btn-outline">
+                    <a href="services" class="theme-btn-outline">
                       <span>Explore Office Solutions</span>
                       <i class="fas fa-arrow-right"></i>
                     </a>
@@ -250,11 +284,11 @@
                     Whether you're an entrepreneur kick starting a new venture, a freelancer seeking a flexible setup, or an established company looking to expand your presence, we offer tailored solutions to meet your unique requirements.
                   </p>
                   <div class="hero-button-group" data-animation="fadeInUp" data-delay=".8s">
-                    <a href="furnished-offices.html" class="theme-btn">
+                    <a href="furnished-offices" class="theme-btn">
                       <span>View Furnished Offices</span>
                       <i class="fas fa-door-open"></i>
                     </a>
-                    <a href="enquiry.html" class="theme-btn-outline">
+                    <a href="enquiry" class="theme-btn-outline">
                       <span>Inquire Today</span>
                       <i class="fas fa-paper-plane"></i>
                     </a>
@@ -301,7 +335,7 @@
                       <span>Book Free Consultation</span>
                       <i class="fas fa-comments"></i>
                     </button>
-                    <a href="about.html" class="theme-btn-outline">
+                    <a href="about" class="theme-btn-outline">
                       <span>Learn About Us</span>
                       <i class="fas fa-info-circle"></i>
                     </a>
@@ -448,7 +482,7 @@
                 <small class="text-muted">Certified Workspace Solutions &amp; Commercial Registration</small>
               </div>
             </div>
-            <a href="about.html" class="theme-btn">
+            <a href="about" class="theme-btn">
               <span>Discover Our Story</span>
               <i class="fas fa-arrow-right"></i>
             </a>
@@ -478,7 +512,7 @@
         <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay=".1s">
           <div class="service-card-item">
             <span class="service-badge">Collaborative &amp; Dynamic</span>
-            <h3><a href="professional-workspace.html">Professional Workspace</a></h3>
+            <h3><a href="professional-workspace">Professional Workspace</a></h3>
             <p>
               Designed with flexibility and functionality in mind. Includes high-speed internet, 24-hour access, secure parking, and complimentary networking events.
             </p>
@@ -491,7 +525,7 @@
               <span>Workshops</span>
             </div>
             <div class="service-card-footer">
-              <a href="professional-workspace.html" class="link-btn">
+              <a href="professional-workspace" class="link-btn">
                 <span>Explore Details</span>
                 <i class="fas fa-chevron-right"></i>
               </a>
@@ -504,7 +538,7 @@
         <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay=".2s">
           <div class="service-card-item">
             <span class="service-badge">High-Tech &amp; Focused</span>
-            <h3><a href="meeting-rooms.html">Meeting Rooms</a></h3>
+            <h3><a href="meeting-rooms">Meeting Rooms</a></h3>
             <p>
               A distraction-free environment thoughtfully designed to foster collaboration. Equipped with AV tech and customizable setups for presentations and strategic planning.
             </p>
@@ -517,7 +551,7 @@
               <span>Hourly / Daily</span>
             </div>
             <div class="service-card-footer">
-              <a href="meeting-rooms.html" class="link-btn">
+              <a href="meeting-rooms" class="link-btn">
                 <span>Explore Details</span>
                 <i class="fas fa-chevron-right"></i>
               </a>
@@ -530,7 +564,7 @@
         <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay=".3s">
           <div class="service-card-item">
             <span class="service-badge">Licensing Approved</span>
-            <h3><a href="furnished-offices.html">Furnished Offices</a></h3>
+            <h3><a href="furnished-offices">Furnished Offices</a></h3>
             <p>
               Officially approved for licensing and ready for immediate occupancy. Equipped with high-quality furniture, advanced telecom, utilities, and full administrative support.
             </p>
@@ -543,7 +577,7 @@
               <span>Full Privacy</span>
             </div>
             <div class="service-card-footer">
-              <a href="furnished-offices.html" class="link-btn">
+              <a href="furnished-offices" class="link-btn">
                 <span>Explore Details</span>
                 <i class="fas fa-chevron-right"></i>
               </a>
@@ -556,7 +590,7 @@
         <div class="col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay=".4s">
           <div class="service-card-item">
             <span class="service-badge">Dedicated &amp; Private</span>
-            <h3><a href="exclusive-desk.html">Exclusive Desk</a></h3>
+            <h3><a href="exclusive-desk">Exclusive Desk</a></h3>
             <p>
               Your private workspace for success. Complete furniture set, ergonomic chair, lockable pedestal, and dedicated phone line with sleek minimalist styling.
             </p>
@@ -569,7 +603,7 @@
               <span>Personal Desk</span>
             </div>
             <div class="service-card-footer">
-              <a href="exclusive-desk.html" class="link-btn">
+              <a href="exclusive-desk" class="link-btn">
                 <span>Explore Details</span>
                 <i class="fas fa-chevron-right"></i>
               </a>
@@ -594,7 +628,7 @@
           </p>
         </div>
         <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
-          <a href="exclusive-desk.html" class="theme-btn theme-btn-cyan">
+          <a href="exclusive-desk" class="theme-btn theme-btn-cyan">
             <span>Learn More About Exclusive Desk</span>
             <i class="fas fa-arrow-right"></i>
           </a>
@@ -884,7 +918,7 @@
           <div class="p-4 bg-light rounded-3 border">
             <h5 class="fw-bold text-dark"><i class="fas fa-question-circle text-primary me-2"></i> Have more specific questions?</h5>
             <p class="text-muted small mb-3">Our workspace consultants in Doha are available to assist with custom space requirements and setup logistics.</p>
-            <a href="contact.html" class="theme-btn">
+            <a href="contact" class="theme-btn">
               <span>Contact Consultant</span>
               <i class="fas fa-envelope"></i>
             </a>
@@ -1037,7 +1071,7 @@
         <!-- Col 1: About & Logo -->
         <div class="col-lg-4 col-md-6">
           <div class="footer-about">
-            <a href="index.html" class="footer-logo d-inline-block">
+            <a href="./" class="footer-logo d-inline-block">
               <img src="assets/images/logo-white.png" alt="New Azalea Business Center and Services">
             </a>
             <p>
@@ -1057,11 +1091,11 @@
           <div class="footer-widget">
             <h5>Workspace Solutions</h5>
             <ul class="footer-links">
-              <li><a href="professional-workspace.html"><i class="fas fa-chevron-right text-info"></i> Co-working Space</a></li>
-              <li><a href="meeting-rooms.html"><i class="fas fa-chevron-right text-info"></i> Meeting Rooms</a></li>
-              <li><a href="furnished-offices.html"><i class="fas fa-chevron-right text-info"></i> Furnished Offices</a></li>
-              <li><a href="exclusive-desk.html"><i class="fas fa-chevron-right text-info"></i> Exclusive Desk</a></li>
-              <li><a href="services.html"><i class="fas fa-chevron-right text-info"></i> All Services</a></li>
+              <li><a href="professional-workspace"><i class="fas fa-chevron-right text-info"></i> Co-working Space</a></li>
+              <li><a href="meeting-rooms"><i class="fas fa-chevron-right text-info"></i> Meeting Rooms</a></li>
+              <li><a href="furnished-offices"><i class="fas fa-chevron-right text-info"></i> Furnished Offices</a></li>
+              <li><a href="exclusive-desk"><i class="fas fa-chevron-right text-info"></i> Exclusive Desk</a></li>
+              <li><a href="services"><i class="fas fa-chevron-right text-info"></i> All Services</a></li>
             </ul>
           </div>
         </div>
@@ -1071,13 +1105,13 @@
           <div class="footer-widget">
             <h5>Quick Links</h5>
             <ul class="footer-links">
-              <li><a href="about.html"><i class="fas fa-chevron-right text-info"></i> About Us</a></li>
+              <li><a href="about"><i class="fas fa-chevron-right text-info"></i> About Us</a></li>
               <li><a href="about.html#vision"><i class="fas fa-chevron-right text-info"></i> Vision &amp; Mission</a></li>
               <li><a href="#why-choose-us"><i class="fas fa-chevron-right text-info"></i> Why Choose Us</a></li>
               <li><a href="#gallery"><i class="fas fa-chevron-right text-info"></i> Workspace Gallery</a></li>
-              <li><a href="faqs.html"><i class="fas fa-chevron-right text-info"></i> FAQs</a></li>
-              <li><a href="enquiry.html"><i class="fas fa-chevron-right text-info"></i> Enquiry &amp; Brochure</a></li>
-              <li><a href="contact.html"><i class="fas fa-chevron-right text-info"></i> Contact Us</a></li>
+              <li><a href="faqs"><i class="fas fa-chevron-right text-info"></i> FAQs</a></li>
+              <li><a href="enquiry"><i class="fas fa-chevron-right text-info"></i> Enquiry &amp; Brochure</a></li>
+              <li><a href="contact"><i class="fas fa-chevron-right text-info"></i> Contact Us</a></li>
             </ul>
           </div>
         </div>
@@ -1126,7 +1160,7 @@
           <ul class="footer-bottom-menu">
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms &amp; Conditions</a></li>
-            <li><a href="faqs.html">FAQ</a></li>
+            <li><a href="faqs">FAQ</a></li>
           </ul>
         </div>
       </div>
@@ -1228,7 +1262,7 @@
   <script src="assets/js/jquery.magnific-popup.min.js"></script>
   <script src="assets/js/jquery.waypoints.js"></script>
   <script src="assets/js/jquery.counterup.min.js"></script>
-  <script src="assets/js/main.js?v=11.0"></script>
+  <script src="assets/js/main.js?v=12.0"></script>
 
   <!-- Floating WhatsApp Action Widget -->
   <a href="https://wa.me/97451019991" target="_blank" class="floating-whatsapp" title="Chat directly on WhatsApp">

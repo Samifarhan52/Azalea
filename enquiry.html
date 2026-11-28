@@ -723,15 +723,28 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 768px) {
+      .control, .phone-input, .country-search-box input, select.control {
+        font-size: 16px !important; /* Prevents unwanted iOS Safari viewport auto-zoom */
+      }
+    }
+
     @media (max-width: 600px) {
-      body { padding: 14px 9px 34px; }
-      .card { padding: 22px 16px; border-radius: 18px; }
+      body { padding: 12px 8px 36px; }
+      .card { padding: 20px 14px; border-radius: 18px; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
       .full { grid-column: auto; }
-      .brand img { width: min(240px, 78vw); max-width: 240px; }
-      .country-dropdown-menu { width: 100%; }
+      .brand img { width: min(220px, 75vw); max-width: 220px; }
+      h1 { font-size: 21px; margin: 8px 0 6px; }
+      .intro { font-size: 12.5px; line-height: 1.55; margin-bottom: 18px; }
+      .country-dropdown-menu { width: 100%; left: 0; right: 0; }
       .quick-service-chips { gap: 6px; }
-      .service-chip { font-size: 11px; padding: 6px 10px; }
+      .service-chip { font-size: 11.5px; padding: 7px 10px; }
+      .option-card { padding: 12px 12px; gap: 10px; }
+      .opt-title { font-size: 12px; }
+      .opt-desc { font-size: 10.5px; }
+      .submit { min-height: 50px; font-size: 14.5px; margin-top: 16px; }
+      .top-nav-link { font-size: 12px; padding: 6px 12px; margin-bottom: 12px; }
     }
   </style>
 </head>
@@ -766,7 +779,7 @@
 <main class="wrap">
 
   <!-- Back to Website Pill -->
-  <a href="index.html" class="top-nav-link">
+  <a href="./" class="top-nav-link">
     <i class="fas fa-arrow-left"></i>
     <span>Back to Website Home</span>
   </a>
@@ -1536,7 +1549,7 @@
       "📝 *Notes:* " + (notesVal || "Standard corporate proposal requested") + "\n" +
       "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
       "📍 *Location:* Buzwair Building, Doha, Qatar\n" +
-      "🌐 *Source:* azaleagroupqa.com/enquiry.html";
+      "🌐 *Source:* azaleagroupqa.com/enquiry";
 
     const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
 
@@ -1547,9 +1560,9 @@
       } catch (waErr) {}
     }
 
-    // 3. Smooth Redirect to Thank You Page
+    // 3. Smooth Redirect to Clean Thank You URL
     setTimeout(function () {
-      window.location.href = 'thank-you.html';
+      window.location.href = 'thank-you';
     }, 700);
 
   });

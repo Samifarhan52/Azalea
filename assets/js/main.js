@@ -497,7 +497,7 @@
         "📝 *Notes:* " + (notes || "Standard corporate proposal requested") + "\n" +
         "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
         "📍 *Location:* Buzwair Building, Doha, Qatar\n" +
-        "🌐 *Source:* azaleagroupqa.com/enquiry.html";
+        "🌐 *Source:* azaleagroupqa.com/enquiry";
 
       const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
 
@@ -508,9 +508,9 @@
         } catch (waErr) {}
       }
 
-      // 3. Redirect to Thank You Page
+      // 3. Redirect to Clean Thank You URL
       setTimeout(function () {
-        window.location.href = "thank-you.html";
+        window.location.href = "thank-you";
       }, 700);
     });
 
