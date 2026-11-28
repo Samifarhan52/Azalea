@@ -1,387 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thank You | New Azalea Business Center and Services – Doha, Qatar</title>
-  <meta name="description" content="Thank you for your enquiry. We will contact you soon at your preferred time. Download the official New Azalea Business Center brochure PDF.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0070BA">
+  <title>Thank You | New Azalea Business Center &amp; Services – Doha, Qatar</title>
+  <meta name="description" content="Thank you for your enquiry. We will contact you soon at your preferred time. Download the official New Azalea Business Center corporate brochure PDF.">
   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
 
-  <!-- CSS Libraries -->
-  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/font-awesome.css">
-  <link rel="stylesheet" href="assets/css/animate.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=11.0">
-  <link rel="stylesheet" href="assets/css/custom.css?v=11.0">
+
+  <style>
+    :root {
+      --primary: #0070BA;
+      --primary-dark: #06152D;
+      --cyan: #00D2FF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --line: #DCE7F0;
+      --bg: #F0F6FA;
+      --green: #10B981;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 14px 40px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #D8EEF8 0, transparent 32%),
+        radial-gradient(circle at 92% 75%, #DDF4FF 0, transparent 30%),
+        var(--bg);
+    }
+
+    .wrap {
+      width: min(100%, 640px);
+      margin: auto;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(26px, 5vw, 42px);
+      text-align: center;
+      box-shadow: 0 24px 65px rgba(6, 21, 45, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+    .card:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #10B981, #0070BA, #00D2FF);
+    }
+
+    /* Brand Header */
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 20px;
+    }
+    .brand img {
+      display: block;
+      width: min(260px, 75vw);
+      max-width: 260px;
+      height: auto;
+      max-height: 85px;
+      object-fit: contain;
+    }
+
+    /* Success Tick */
+    .tick {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      background: #ECFDF5;
+      color: #059669;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      font-weight: 800;
+      border: 2px solid #A7F3D0;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+      animation: popIn 0.5s ease-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      80% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(24px, 5vw, 32px);
+      margin: 0 0 8px;
+      color: #0A192F;
+      font-weight: 800;
+    }
+
+    .lead-msg {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 12px;
+    }
+
+    .desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 auto 22px;
+      max-width: 520px;
+    }
+
+    /* Enquiry Summary Box */
+    .summary-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 0 0 24px;
+      text-align: left;
+    }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .ref-badge {
+      background: #0070BA;
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      padding: 4px 0;
+    }
+    .summary-row .label { color: #64748B; flex-shrink: 0; }
+    .summary-row .val { color: #0F172A; font-weight: 600; text-align: right; word-break: break-word; }
+
+    /* Action Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      font: 800 14px 'Outfit', sans-serif;
+      border-radius: 11px;
+      padding: 14px 20px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(110deg, #0070BA, #005A96);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(0, 112, 186, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(110deg, #007DBF, #006AA0);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(0, 112, 186, 0.38);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp:hover {
+      background: #20BD5A;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .btn-outline:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    /* Footer Info */
+    .foot-info {
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+    .hotlines {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 8px 0 4px;
+      font-weight: 700;
+    }
+    .hotlines a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="header-top-section">
-    <div class="container-fluid px-xxl-5 px-xl-4 px-3">
-      <div class="header-top-wrapper">
-        <ul class="contact-list">
-          <li><i class="fas fa-map-marker-alt"></i> <span>Buzwair building, Block 2, 4th floor, Al Mansoura, Doha - Qatar</span></li>
-          <li><i class="fas fa-envelope"></i> <a href="mailto:info@azaleagroupqa.com">info@azaleagroupqa.com</a></li>
-          <li><i class="fas fa-clock"></i> <span>24/7 Member Access | Front Desk 8:00 AM - 6:00 PM</span></li>
-        </ul>
-        <div class="top-bar-right d-none d-md-flex">
-          <span class="header-badge"><i class="fas fa-check-circle me-1"></i> Qatar Licensing Approved</span>
-          <div class="social-icon">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          </div>
-        </div>
+<main class="wrap">
+  <section class="card">
+    
+    <!-- Brand Logo -->
+    <div class="brand">
+      <img src="assets/images/logo.png" alt="New Azalea Business Center &amp; Services">
+    </div>
+
+    <!-- Animated Tick -->
+    <div class="tick">✓</div>
+
+    <h1 id="thankYouTitle">Thank You!</h1>
+    
+    <div class="lead-msg">
+      <i class="fas fa-phone-alt me-1"></i> We will contact you soon at your preferred time.
+    </div>
+
+    <p class="desc">
+      Your corporate enquiry has been successfully delivered to our senior business consultants. We are reviewing your requirements and preparing a customized proposal.
+    </p>
+
+    <!-- Dynamic Summary Box -->
+    <div class="summary-box" id="summaryBox">
+      <div class="summary-head">
+        <span><i class="fas fa-file-contract text-primary me-1"></i> Enquiry Reference</span>
+        <span class="ref-badge" id="refBadge">AZL-2026-CONFIRMED</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Client Name:</span>
+        <span class="val" id="sumName">Valued Client</span>
+      </div>
+      <div class="summary-row" id="sumCompanyRow" style="display:none;">
+        <span class="label">Company:</span>
+        <span class="val" id="sumCompany">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Services Required:</span>
+        <span class="val" id="sumServices" style="color: var(--primary);">Comprehensive Business Solutions</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Contact Number:</span>
+        <span class="val" id="sumPhone">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Preferred Consultation:</span>
+        <span class="val" id="sumTime">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Preferred Channel:</span>
+        <span class="val" id="sumChannel">WhatsApp / Phone Call</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Brochure Status:</span>
+        <span class="val" style="color:#059669;"><i class="fas fa-check-circle"></i> Download Triggered</span>
       </div>
     </div>
-  </div>
 
-  <!-- Header -->
-  <header class="header-section-1">
-    <div id="header-sticky" class="header-1">
-      <div class="container-fluid px-xxl-5 px-xl-4 px-3">
-        <div class="header-main">
-          <!-- 1. Left: Brand Logo -->
-          <div class="logo">
-            <a href="index.html" class="header-logo">
-              <img src="assets/images/logo.png" alt="New Azalea Business Center and Services">
-            </a>
-          </div>
+    <!-- Action Buttons -->
+    <div class="btn-stack">
+      <!-- 1. Download Brochure Again -->
+      <a href="assets/docs/new-azalea-brochure.pdf" download="New-Azalea-Business-Center-Brochure.pdf" class="btn btn-primary" id="btnDownloadAgain">
+        <i class="fas fa-file-pdf"></i>
+        <span>Download Corporate Brochure Again (PDF)</span>
+      </a>
 
-          <!-- 2. Center: Primary Navigation Menu -->
-          <nav class="main-menu d-none d-xl-block">
-            <ul>
-              <li><a href="index.html">Home</a></li>
-              <li><a href="about.html">About Us</a></li>
-              <li class="has-dropdown">
-                <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
-                <ul class="sub-menu">
-                  <li><a href="professional-workspace.html"><i class="fas fa-laptop-code me-2 text-primary"></i> Professional Workspace</a></li>
-                  <li><a href="meeting-rooms.html"><i class="fas fa-handshake me-2 text-primary"></i> Meeting Rooms</a></li>
-                  <li><a href="furnished-offices.html"><i class="fas fa-building me-2 text-primary"></i> Furnished Offices</a></li>
-                  <li><a href="exclusive-desk.html"><i class="fas fa-chair me-2 text-primary"></i> Exclusive Desk</a></li>
-                </ul>
-              </li>
-              <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
-              <li><a href="index.html#gallery">Gallery</a></li>
-              <li><a href="faqs.html">FAQs</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-              <li><a href="enquiry.html"><i class="fas fa-file-download me-1 text-primary"></i> Enquiry &amp; Brochure</a></li>
-            </ul>
-          </nav>
+      <!-- 2. WhatsApp Direct Chat -->
+      <a href="https://wa.me/97451019991" target="_blank" class="btn btn-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat on WhatsApp (+974 5101 9991)</span>
+      </a>
 
-          <!-- 3. Right: Contact Info & CTA Button -->
-          <div class="header-right">
-            <div class="header-contact-box d-none d-lg-flex">
-              <div class="icon">
-                <i class="fas fa-phone-alt"></i>
-              </div>
-              <div class="content">
-                <p>Call or WhatsApp</p>
-                <div class="phone-reveal-wrapper">
-                  <button type="button" class="btn-reveal-phone" title="Click to reveal phone number">
-                    <span>+974 51•• ••••</span>
-                    <span class="reveal-tag"><i class="fas fa-eye me-1"></i> View</span>
-                  </button>
-                  <div class="revealed-phone-box">
-                    <h6><a href="tel:+97451019991" class="phone-call-link">+974 51019991</a></h6>
-                    <a href="https://wa.me/97451019991" target="_blank" class="whatsapp-direct-btn" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <!-- 3. Return to Website Home -->
+      <a href="index.html" class="btn btn-outline">
+        <i class="fas fa-home"></i>
+        <span>Back to Website Home</span>
+      </a>
+    </div>
 
-            <div class="header-button d-none d-sm-block">
-              <a href="enquiry.html" class="theme-btn">
-                <span>New Enquiry</span>
-                <i class="fas fa-edit"></i>
-              </a>
-            </div>
-
-            <!-- Mobile Hamburger Button -->
-            <button class="header__hamburger d-xl-none" aria-label="Toggle menu">
-              <i class="fas fa-bars"></i>
-            </button>
-          </div>
-        </div>
+    <!-- Foot Info -->
+    <div class="foot-info">
+      <div class="hotlines">
+        <span>Hotline 1: <a href="tel:+97451019991">+974 5101 9991</a></span>
+        <span>Hotline 2: <a href="tel:+97470754545">+974 7075 4545</a></span>
       </div>
+      <p style="margin: 4px 0 0;">
+        Buzwair building, Block 2, 4th floor, Near Al MEERA, Al mansoura, Doha - Qatar (Building 57, Street 330, Zone 25)<br>
+        &copy; 2026 New Azalea Business Center &amp; Services
+      </p>
     </div>
-  </header>
 
-  <!-- Mobile Offcanvas Menu -->
-  <div class="offcanvas__overlay"></div>
-  <div class="offcanvas__info">
-    <button class="offcanvas__close" aria-label="Close menu">&times;</button>
-    <div class="mb-4">
-      <img src="assets/images/logo-white.png" alt="New Azalea Business Center" style="max-height: 56px;">
-    </div>
-    <ul class="mobile-nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li class="has-dropdown">
-        <a href="services.html">Services <i class="fas fa-chevron-down"></i></a>
-        <ul class="mobile-sub-menu">
-          <li><a href="professional-workspace.html">Professional Workspace</a></li>
-          <li><a href="meeting-rooms.html">Meeting Rooms</a></li>
-          <li><a href="furnished-offices.html">Furnished Offices</a></li>
-          <li><a href="exclusive-desk.html">Exclusive Desk</a></li>
-        </ul>
-      </li>
-      <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
-      <li><a href="index.html#gallery">Gallery</a></li>
-      <li><a href="faqs.html">FAQs</a></li>
-      <li><a href="contact.html">Contact Us</a></li>
-      <li><a href="enquiry.html"><i class="fas fa-file-download me-1 text-info"></i> Enquiry &amp; Brochure</a></li>
-    </ul>
-  </div>
-
-  <!-- Thank You Section -->
-  <section class="thank-you-section">
-    <div class="container">
-      <div class="thank-you-card">
-        
-        <!-- Animated Success Badge -->
-        <div class="thank-you-icon">
-          <i class="fas fa-check"></i>
-        </div>
-
-        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-bold mb-3" style="font-size: 13px;">
-          <i class="fas fa-shield-alt me-1"></i> Enquiry Successfully Received
-        </span>
-
-        <h2 id="thankYouHeading">Thank You! Your Enquiry Has Been Received.</h2>
-        
-        <p class="lead text-primary fw-bold mb-2" style="font-size: 18px;">
-          <i class="fas fa-user-tie me-1"></i> We will contact you soon at your preferred time.
-        </p>
-        
-        <p class="text-muted" style="font-size: 15px; max-width: 620px; margin: 0 auto;">
-          Our senior business consultant is reviewing your requirements and preparing a customized proposal. We respect your schedule and look forward to partnering with your business.
-        </p>
-
-        <!-- Dynamic Enquiry Summary Box -->
-        <div class="thank-you-summary-box" id="thankYouSummaryBox">
-          <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
-            <span class="fw-bold text-dark"><i class="fas fa-file-alt text-primary me-2"></i>Enquiry Reference:</span>
-            <span class="badge bg-primary text-white fw-bold px-2 py-1" id="sumRefId">AZL-2026-8492</span>
-          </div>
-          <div class="summary-row">
-            <span class="text-muted">Full Name:</span>
-            <strong class="text-dark" id="sumName">Valued Client</strong>
-          </div>
-          <div class="summary-row" id="sumCompanyRow" style="display: none;">
-            <span class="text-muted">Company:</span>
-            <strong class="text-dark" id="sumCompany">—</strong>
-          </div>
-          <div class="summary-row">
-            <span class="text-muted">Required Service:</span>
-            <strong class="text-primary" id="sumService">Comprehensive Business Solutions</strong>
-          </div>
-          <div class="summary-row">
-            <span class="text-muted">Contact Number:</span>
-            <strong class="text-dark" id="sumPhone">Direct Hotline</strong>
-          </div>
-          <div class="summary-row">
-            <span class="text-muted">Preferred Time Window:</span>
-            <strong class="text-dark" id="sumTime">Evening (3:00 PM - 6:00 PM)</strong>
-          </div>
-          <div class="summary-row">
-            <span class="text-muted">Contact Channel:</span>
-            <strong class="text-dark" id="sumMode">Direct Phone Call</strong>
-          </div>
-          <div class="summary-row">
-            <span class="text-muted">Corporate Brochure:</span>
-            <strong class="text-success"><i class="fas fa-check-circle me-1"></i> Download Triggered Automatically</strong>
-          </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="thank-you-actions">
-          <!-- Button 1: Download Brochure Again -->
-          <a href="assets/docs/new-azalea-brochure.pdf" download="New-Azalea-Business-Center-Brochure.pdf" class="theme-btn theme-btn-luxury" id="btnDownloadBrochureAgain" style="font-size: 15px; padding: 14px 28px;">
-            <i class="fas fa-file-pdf text-danger me-2"></i>
-            <span>Download Brochure Again</span>
-          </a>
-
-          <!-- Button 2: WhatsApp Chat -->
-          <a href="https://wa.me/97451019991" target="_blank" class="theme-btn" style="background: #25D366 !important; border-color: #25D366 !important; color: #FFFFFF !important; font-size: 15px; padding: 14px 28px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);">
-            <i class="fab fa-whatsapp me-2"></i>
-            <span>Chat on WhatsApp (+974 5101 9991)</span>
-          </a>
-
-          <!-- Button 3: Return Home -->
-          <a href="index.html" class="theme-btn theme-btn-outline" style="font-size: 15px; padding: 14px 28px;">
-            <i class="fas fa-home me-2"></i>
-            <span>Back to Homepage</span>
-          </a>
-        </div>
-
-        <!-- Direct Hotlines Card -->
-        <div class="mt-4 pt-4 border-top">
-          <small class="text-uppercase fw-bold text-muted d-block mb-2" style="letter-spacing: 0.5px;">Need immediate assistance? Call our hotlines directly:</small>
-          <div class="d-flex justify-content-center flex-wrap gap-3">
-            <a href="tel:+97451019991" class="btn btn-outline-primary fw-bold px-3 py-2 rounded-pill">
-              <i class="fas fa-phone-alt me-1"></i> +974 5101 9991
-            </a>
-            <a href="tel:+97470754545" class="btn btn-outline-primary fw-bold px-3 py-2 rounded-pill">
-              <i class="fas fa-phone-alt me-1"></i> +974 7075 4545
-            </a>
-          </div>
-          <p class="text-muted small mt-3 mb-0">
-            <i class="fas fa-map-marker-alt text-primary me-1"></i> Buzwair building, Block 2, 4th floor, Near Al MEERA, Al mansoura, Doha - Qatar
-          </p>
-        </div>
-
-      </div>
-    </div>
   </section>
+</main>
 
-  <!-- Footer Section -->
-  <footer class="footer-section">
-    <div class="container">
-      <div class="footer-widgets-wrapper">
-        <div class="row g-4 justify-content-between">
-          <div class="col-lg-4 col-md-6">
-            <div class="footer-widget footer-about">
-              <a href="index.html" class="footer-logo mb-3 d-inline-block">
-                <img src="assets/images/logo-white.png" alt="New Azalea Business Center and Services">
-              </a>
-              <p>New Azalea Business Center and Services delivers world-class workspace solutions in Doha, Qatar. Fully furnished offices, high-tech meeting rooms, dynamic co-working, and dedicated desks officially approved for licensing.</p>
-              <div class="footer-social mt-4">
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-2 col-md-6 col-6">
-            <div class="footer-widget">
-              <h5>Workspaces</h5>
-              <ul class="footer-links">
-                <li><a href="professional-workspace.html">Co-working Space</a></li>
-                <li><a href="meeting-rooms.html">Meeting Rooms</a></li>
-                <li><a href="furnished-offices.html">Furnished Offices</a></li>
-                <li><a href="exclusive-desk.html">Exclusive Desk</a></li>
-                <li><a href="services.html">All Services</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-2 col-md-6 col-6">
-            <div class="footer-widget">
-              <h5>Company</h5>
-              <ul class="footer-links">
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="about.html#vision-mission">Vision &amp; Mission</a></li>
-                <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
-                <li><a href="index.html#gallery">Workspace Gallery</a></li>
-                <li><a href="faqs.html">FAQs</a></li>
-                <li><a href="enquiry.html">Enquiry &amp; Brochure</a></li>
-                <li><a href="contact.html">Contact Us</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <div class="footer-widget">
-              <h5>Contact Us</h5>
-              <ul class="footer-contact-info">
-                <li>
-                  <i class="fas fa-map-marker-alt"></i>
-                  <span>Buzwair building, Block 2, 4th floor, Near Al MEERA, Al mansoura, Doha - Qatar</span>
-                </li>
-                <li>
-                  <i class="fas fa-phone-alt"></i>
-                  <div class="phone-reveal-wrapper">
-                    <button type="button" class="btn-reveal-phone" title="Click to reveal phone number">
-                      <span>+974 51•• ••••</span>
-                      <span class="reveal-tag"><i class="fas fa-eye me-1"></i> View</span>
-                    </button>
-                    <div class="revealed-phone-box flex-column align-items-start gap-1">
-                      <a href="tel:+97451019991" class="phone-call-link text-white">+974 51019991</a>
-                      <a href="tel:+97470754545" class="phone-call-link text-white">+974 70754545</a>
-                      <a href="https://wa.me/97451019991" target="_blank" class="whatsapp-direct-btn"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <i class="fas fa-envelope"></i>
-                  <a href="mailto:info@azaleagroupqa.com">info@azaleagroupqa.com</a>
-                </li>
-                <li>
-                  <i class="fas fa-clock"></i>
-                  <span>24/7 Access for Registered Clients &bull; Front Office: 8:00 AM - 6:00 PM</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-          <p>&copy; 2026 New Azalea Business Center and Services. All Rights Reserved. Doha, Qatar.</p>
-          <ul class="footer-bottom-menu">
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms &amp; Conditions</a></li>
-            <li><a href="faqs.html">FAQ</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- JavaScript Libraries -->
-  <script src="assets/js/jquery.min.js"></script>
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js?v=11.0"></script>
-
-  <script>
-    // Populate Thank You Summary from sessionStorage
-    (function () {
-      try {
-        const stored = sessionStorage.getItem("azalea_enquiry_data");
-        if (stored) {
-          const data = JSON.parse(stored);
-          if (data.full_name) {
-            $("#thankYouHeading").text("Thank You, " + data.full_name + "!");
-            $("#sumName").text(data.full_name);
-          }
-          if (data.company_name) {
-            $("#sumCompany").text(data.company_name);
-            $("#sumCompanyRow").show();
-          }
-          if (data.service) {
-            $("#sumService").text(data.service);
-          }
-          if (data.full_phone) {
-            $("#sumPhone").text(data.full_phone);
-          }
-          if (data.preferred_time) {
-            $("#sumTime").text(data.preferred_time + (data.preferred_date ? " on " + data.preferred_date : ""));
-          }
-          if (data.contact_mode) {
-            $("#sumMode").text(data.contact_mode);
-          }
-          if (data.ref_id) {
-            $("#sumRefId").text(data.ref_id);
-          }
-        }
-      } catch (err) {
-        console.error("Could not read enquiry data:", err);
+<script>
+(function () {
+  try {
+    const raw = sessionStorage.getItem('azalea_enquiry_data');
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d.full_name) {
+        document.getElementById('thankYouTitle').textContent = 'Thank You, ' + d.full_name + '!';
+        document.getElementById('sumName').textContent = d.full_name;
       }
-    })();
-  </script>
-
-  <!-- Floating WhatsApp Action Widget -->
-  <a href="https://wa.me/97451019991" target="_blank" class="floating-whatsapp" title="Chat directly on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span>Chat on WhatsApp</span>
-  </a>
+      if (d.company_name) {
+        document.getElementById('sumCompany').textContent = d.company_name;
+        document.getElementById('sumCompanyRow').style.display = 'flex';
+      }
+      if (d.services && d.services.length) {
+        document.getElementById('sumServices').textContent = d.services.join(', ');
+      } else if (d.service) {
+        document.getElementById('sumServices').textContent = d.service;
+      }
+      if (d.full_phone) {
+        document.getElementById('sumPhone').textContent = d.full_phone;
+      }
+      if (d.preferred_date || d.preferred_time) {
+        document.getElementById('sumTime').textContent = (d.preferred_date ? d.preferred_date + ' · ' : '') + (d.preferred_time || '');
+      }
+      if (d.contact_mode) {
+        document.getElementById('sumChannel').textContent = d.contact_mode;
+      }
+      if (d.ref_id) {
+        document.getElementById('refBadge').textContent = d.ref_id;
+      }
+    }
+  } catch (err) {
+    console.error('Error loading summary:', err);
+  }
+})();
+</script>
 
 </body>
 </html>
