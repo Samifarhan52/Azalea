@@ -284,64 +284,6 @@
       cursor: pointer;
     }
 
-    /* Quick Interactive Service Chips */
-    .quick-service-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .service-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
-      font-size: 12px;
-      font-weight: 600;
-      color: #1E293B;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-    .service-chip:hover {
-      background: #F0F9FF;
-      border-color: #0070BA;
-      transform: translateY(-1px);
-    }
-    .service-chip.active {
-      background: #F0F9FF;
-      border-color: #0070BA;
-      color: #0070BA;
-      box-shadow: 0 4px 12px rgba(0, 112, 186, 0.15);
-      font-weight: 700;
-    }
-    .chip-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: linear-gradient(135deg, #0070BA, #00D2FF);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-    .service-chip.active .chip-icon {
-      background: #0070BA;
-    }
-    .chip-check {
-      font-size: 10px;
-      display: none;
-    }
-    .service-chip.active .chip-check {
-      display: inline-block;
-      color: #0070BA;
-    }
-
     /* Multi-Select Dropdown with Official Icons */
     .multi-select {
       position: relative;
@@ -751,8 +693,6 @@
       h1 { font-size: 21px; margin: 8px 0 6px; }
       .intro { font-size: 12.5px; line-height: 1.55; margin-bottom: 18px; }
       .country-dropdown-menu { width: 100%; left: 0; right: 0; }
-      .quick-service-chips { gap: 6px; }
-      .service-chip { font-size: 11.5px; padding: 7px 10px; }
       .option-card { padding: 12px 12px; gap: 10px; }
       .opt-title { font-size: 12px; }
       .opt-desc { font-size: 10.5px; }
@@ -814,65 +754,6 @@
             <span>Select all services you are interested in <b class="req">*</b></span>
           </span>
 
-          <!-- Quick Interactive Service Chips (Includes Complete Business SETUP and Licence Renewals & compliance) -->
-          <div class="quick-service-chips" id="quickChips">
-            <div class="service-chip" data-val="Premium Offices for Rent">
-              <span class="chip-icon"><i class="fas fa-city"></i></span>
-              <span>Offices for Rent</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Complete Business SETUP">
-              <span class="chip-icon"><i class="fas fa-rocket"></i></span>
-              <span>Complete Business SETUP</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Licence Renewals & compliance">
-              <span class="chip-icon"><i class="fas fa-sync-alt"></i></span>
-              <span>Licence Renewals &amp; compliance</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Professional PRO Services">
-              <span class="chip-icon"><i class="fas fa-id-card-alt"></i></span>
-              <span>PRO Services</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Company Formation & Registration">
-              <span class="chip-icon"><i class="fas fa-file-contract"></i></span>
-              <span>Company Formation</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Local Sponsorship Services">
-              <span class="chip-icon"><i class="fas fa-handshake"></i></span>
-              <span>Local Sponsorship</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Document Attestation Services">
-              <span class="chip-icon"><i class="fas fa-stamp"></i></span>
-              <span>Document Attestation</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Legal Translation (All Languages)">
-              <span class="chip-icon"><i class="fas fa-language"></i></span>
-              <span>Legal Translation</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Embassy & Consular Services">
-              <span class="chip-icon"><i class="fas fa-landmark"></i></span>
-              <span>Embassy Services</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Executive Meeting & Conference Rooms">
-              <span class="chip-icon"><i class="fas fa-users"></i></span>
-              <span>Meeting Rooms</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-            <div class="service-chip" data-val="Dedicated Coworking Desks & Flexi Spaces">
-              <span class="chip-icon"><i class="fas fa-laptop-code"></i></span>
-              <span>Co-working Desks</span>
-              <i class="fas fa-check chip-check"></i>
-            </div>
-          </div>
-          
           <!-- Multi-Select Dropdown with Official Icon Badges -->
           <div class="multi-select" id="multiSelect">
             <div class="multi-select-trigger" id="multiSelectTrigger">
@@ -1019,7 +900,7 @@
 
             </div>
           </div>
-          <div class="help">You can select multiple services by clicking the quick chips or checking items in the dropdown.</div>
+          <div class="help">Click the dropdown above to choose one or more services according to your business needs.</div>
         </div>
       </div>
 
@@ -1252,12 +1133,11 @@
     { name: "Portugal", dial: "+351", flag: "🇵🇹", code: "PT" }
   ];
 
-  // 1. Multi-Select Dropdown & Quick Chips Synchronization
+  // 1. Multi-Select Dropdown Logic
   const msTrigger = document.getElementById('multiSelectTrigger');
   const msMenu = document.getElementById('multiSelectMenu');
   const msLabel = document.getElementById('multiSelectLabel');
   const msCheckboxes = msMenu.querySelectorAll('input[type="checkbox"]');
-  const quickChips = document.querySelectorAll('.service-chip');
 
   // Toggle dropdown
   msTrigger.addEventListener('click', function (e) {
@@ -1273,7 +1153,7 @@
     }
   });
 
-  // Synchronize label and quick chips
+  // Synchronize dropdown label
   function syncServices() {
     const checkedBoxes = Array.from(msCheckboxes).filter(cb => cb.checked);
     const checkedValues = checkedBoxes.map(cb => cb.value);
@@ -1289,31 +1169,9 @@
       msLabel.textContent = `${checkedValues.length} services selected`;
       msLabel.style.color = '#0F172A';
     }
-
-    // Update chips state
-    quickChips.forEach(chip => {
-      const val = chip.dataset.val;
-      if (checkedValues.includes(val)) {
-        chip.classList.add('active');
-      } else {
-        chip.classList.remove('active');
-      }
-    });
   }
 
   msCheckboxes.forEach(cb => cb.addEventListener('change', syncServices));
-
-  // Quick Chips Click Handler
-  quickChips.forEach(chip => {
-    chip.addEventListener('click', function () {
-      const val = this.dataset.val;
-      const matchingCb = Array.from(msCheckboxes).find(cb => cb.value === val);
-      if (matchingCb) {
-        matchingCb.checked = !matchingCb.checked;
-        syncServices();
-      }
-    });
-  });
 
   // 2. Country Picker Initialization
   const countryPickerBtn = document.getElementById('countryPickerBtn');
