@@ -1,106 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0070BA">
   <title>Corporate Solutions &amp; Workspace Enquiry | New Azalea Business Center – Doha, Qatar</title>
-  <meta name="description" content="Official Enquiry Form for New Azalea Business Center and Services in Doha, Qatar. Licensed offices, Complete Business SETUP, Licence Renewals & compliance, PRO services, and workspace solutions. Instant brochure download.">
+  <meta name="description" content="Submit your business enquiry to New Azalea Business Center and Services in Doha, Qatar. Licensed offices, Complete Business SETUP, Licence Renewals & compliance, PRO services, and workspace solutions. Instant corporate proposal & official brochure download.">
   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
 
-  <!-- Google Fonts & Font Awesome Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Libraries -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/css/animate.css">
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.1">
+  <link rel="stylesheet" href="assets/css/custom.css?v=12.1">
 
   <style>
+    /* ===================================================================
+       Executive Enquiry Page & Form Styling
+    =================================================================== */
     :root {
-      --primary: #0070BA;
-      --primary-hover: #005A96;
-      --primary-dark: #06152D;
-      --cyan: #00D2FF;
-      --ink: #0F172A;
-      --muted: #64748B;
-      --line: #CBD5E1;
-      --line-light: #E2E8F0;
-      --red: #E11D48;
-      --green: #10B981;
-      --bg: #F4F8FB;
+      --form-primary: #0070BA;
+      --form-primary-hover: #005A96;
+      --form-navy: #06152D;
+      --form-cyan: #00D2FF;
+      --form-ink: #0F172A;
+      --form-muted: #64748B;
+      --form-line: #CBD5E1;
+      --form-line-light: #E2E8F0;
+      --form-red: #E11D48;
+      --form-green: #10B981;
+      --form-bg-box: #FAFCFE;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-    
-    /* Clean, Bright, Executive Page Background with Modern Mobile & iOS Safe-Area Support */
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding-top: max(22px, env(safe-area-inset-top));
-      padding-bottom: max(38px, env(safe-area-inset-bottom));
-      padding-left: max(14px, env(safe-area-inset-left));
-      padding-right: max(14px, env(safe-area-inset-right));
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 10% 8%, rgba(0, 112, 186, 0.09) 0, transparent 38%),
-        radial-gradient(circle at 90% 88%, rgba(0, 210, 255, 0.09) 0, transparent 38%),
-        var(--bg);
+    /* Page Section with Panoramic Architectural / Workspace Background */
+    .enquiry-page-section {
+      background: linear-gradient(180deg, rgba(6, 21, 45, 0.88) 0%, rgba(6, 21, 45, 0.94) 100%), url('assets/images/workspace-hero-2.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      padding: 70px 0 90px;
       position: relative;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 780px;
-      margin: auto;
-      position: relative;
-      z-index: 5;
-    }
-
-    /* Top Back Navigation Link */
-    .top-nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #334155;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      padding: 8px 16px;
-      border-radius: 30px;
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    }
-    .top-nav-link:hover {
-      color: var(--primary);
-      border-color: var(--primary);
-      background: #F0F9FF;
-      transform: translateX(-3px);
+    @media (max-width: 991px) {
+      .enquiry-page-section {
+        background-attachment: scroll !important;
+        padding: 40px 0 60px;
+      }
     }
 
     /* Main Form Card */
-    .card {
+    .enquiry-card-custom {
       background: #FFFFFF;
       border: 1px solid #DCE6EF;
       border-radius: 22px;
       padding: clamp(24px, 5vw, 42px);
-      box-shadow: 0 20px 60px rgba(6, 21, 45, 0.08);
+      box-shadow: 0 24px 64px rgba(6, 21, 45, 0.18);
       position: relative;
       overflow: hidden;
     }
 
     /* Top Accent Line */
-    .card:before {
+    .enquiry-card-custom::before {
       content: "";
       position: absolute;
       top: 0;
@@ -111,7 +74,7 @@
       background: linear-gradient(90deg, #0070BA, #00D2FF, #10B981);
     }
 
-    /* Subtle Architectural & Logo Watermark inside Form Card */
+    /* Watermark inside Card */
     .card-watermark {
       position: absolute;
       bottom: -30px;
@@ -124,31 +87,31 @@
       user-select: none;
     }
 
-    /* Brand Header */
-    .brand {
+    /* Brand Header inside Form */
+    .enquiry-brand {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 4px 0 16px;
+      margin: 4px 0 14px;
       position: relative;
       z-index: 1;
     }
-    .brand img {
+    .enquiry-brand img {
       display: block;
-      width: min(280px, 80vw);
-      max-width: 280px;
+      width: min(260px, 75vw);
+      max-width: 260px;
       height: auto;
-      max-height: 90px;
+      max-height: 85px;
       object-fit: contain;
     }
 
-    .eyebrow {
+    .enquiry-eyebrow {
       text-align: center;
       text-transform: uppercase;
       letter-spacing: 1.8px;
       font-size: 11px;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--form-primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -156,33 +119,33 @@
       position: relative;
       z-index: 1;
     }
-    .eyebrow i { font-size: 12px; }
 
-    h1 {
+    .enquiry-title {
       text-align: center;
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(23px, 4.8vw, 32px);
+      font-size: clamp(22px, 4.5vw, 32px);
       letter-spacing: -0.5px;
-      margin: 10px 0 8px;
+      margin: 8px 0 8px;
       color: #0A192F;
       font-weight: 800;
       line-height: 1.25;
       position: relative;
       z-index: 1;
     }
-    .intro {
+
+    .enquiry-intro {
       text-align: center;
-      max-width: 620px;
+      max-width: 600px;
       margin: 0 auto 22px;
-      color: var(--muted);
+      color: var(--form-muted);
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.6;
       position: relative;
       z-index: 1;
     }
 
     /* Progress Accent Bar */
-    .progress {
+    .enquiry-progress {
       height: 4px;
       border-radius: 20px;
       background: #E2E8F0;
@@ -191,7 +154,7 @@
       position: relative;
       z-index: 1;
     }
-    .progress span {
+    .enquiry-progress span {
       display: block;
       width: 100%;
       height: 100%;
@@ -199,14 +162,14 @@
     }
 
     /* Form Content Box (Interior of Form) */
-    .form-container {
+    .enquiry-form-container {
       position: relative;
       z-index: 1;
     }
 
-    /* Form Section Block Container */
+    /* Form Section Block */
     .form-section-box {
-      background: #FAFCFE;
+      background: var(--form-bg-box);
       border: 1px solid #E2E8F0;
       border-radius: 16px;
       padding: 22px 20px;
@@ -218,8 +181,7 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
     }
 
-    /* Section Title */
-    .section-title {
+    .form-sec-title {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -230,7 +192,7 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
     }
-    .section-icon-badge {
+    .sec-icon-badge {
       width: 26px;
       height: 26px;
       border-radius: 7px;
@@ -244,37 +206,37 @@
       flex-shrink: 0;
     }
 
-    /* Grid & Form Controls */
-    .grid {
+    /* Form Grids & Controls */
+    .enquiry-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-    .field { min-width: 0; }
-    .full { grid-column: 1 / -1; }
+    .enquiry-field { min-width: 0; }
+    .enquiry-full { grid-column: 1 / -1; }
 
-    label, .legend {
+    .enquiry-label {
       display: flex;
       align-items: center;
       gap: 6px;
       margin: 0 0 7px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #1E293B;
     }
-    label i.field-icon {
-      color: var(--primary);
+    .enquiry-label i.field-icon {
+      color: var(--form-primary);
       font-size: 12px;
     }
-    .req { color: var(--red); margin-left: 2px; }
+    .req-mark { color: var(--form-red); margin-left: 2px; }
 
-    .control {
+    .enquiry-control {
       display: block;
       width: 100%;
       min-width: 0;
       min-height: 48px;
       padding: 12px 14px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--form-line);
       border-radius: 10px;
       background: #FFFFFF;
       color: #0F172A;
@@ -286,15 +248,15 @@
       appearance: none;
       box-sizing: border-box;
     }
-    .control:focus {
-      border-color: var(--primary);
+    .enquiry-control:focus {
+      border-color: var(--form-primary);
       box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.14);
       background: #FFFFFF;
     }
-    .control::placeholder {
+    .enquiry-control::placeholder {
       color: #94A3B8;
     }
-    select.control {
+    select.enquiry-control {
       cursor: pointer;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2364748B' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -302,13 +264,9 @@
       background-size: 18px;
       padding-right: 36px;
     }
-    input[type="date"].control {
-      min-height: 48px;
-      line-height: normal;
-    }
 
     /* Multi-Select Dropdown with Official Icons */
-    .multi-select {
+    .multi-select-wrap {
       position: relative;
       width: 100%;
     }
@@ -317,7 +275,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 14px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--form-line);
       border-radius: 10px;
       background: #FFFFFF;
       cursor: pointer;
@@ -340,17 +298,17 @@
     }
     .multi-select-trigger:hover,
     .multi-select-trigger.open {
-      border-color: var(--primary);
+      border-color: var(--form-primary);
       box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.12);
     }
-    .multi-select-trigger .arrow {
+    .multi-select-trigger .arrow-icon {
       font-size: 10px;
       color: #64748B;
       transition: transform 0.2s;
     }
-    .multi-select-trigger.open .arrow {
+    .multi-select-trigger.open .arrow-icon {
       transform: rotate(180deg);
-      color: var(--primary);
+      color: var(--form-primary);
     }
 
     .multi-select-menu {
@@ -373,10 +331,10 @@
     .multi-select-menu.open {
       display: block;
     }
-    .multi-select-group-title {
+    .multi-select-group-header {
       font-size: 10.5px;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--form-primary);
       text-transform: uppercase;
       letter-spacing: 0.6px;
       padding: 8px 10px 4px;
@@ -386,13 +344,12 @@
       align-items: center;
       gap: 6px;
     }
-    .multi-select-group-title:first-child {
+    .multi-select-group-header:first-child {
       border-top: none;
       margin-top: 0;
     }
 
-    /* Option Items inside Dropdown */
-    .multi-select-item {
+    .multi-select-row {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -401,12 +358,13 @@
       cursor: pointer;
       transition: background 0.15s;
       margin-bottom: 2px;
+      user-select: none;
     }
-    .multi-select-item:hover {
+    .multi-select-row:hover {
       background: #F0F9FF;
     }
-    .multi-select-item input[type="checkbox"] {
-      accent-color: var(--primary);
+    .multi-select-row input[type="checkbox"] {
+      accent-color: var(--form-primary);
       width: 17px;
       height: 17px;
       margin: 0;
@@ -459,7 +417,7 @@
       align-items: center;
       gap: 7px;
       padding: 0 13px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--form-line);
       border-right: 0;
       border-radius: 10px 0 0 10px;
       background: #F8FAFC;
@@ -512,12 +470,12 @@
       width: 100%;
       padding: 8px 10px 8px 30px;
       font-size: 12.5px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--form-line);
       border-radius: 6px;
       outline: none;
     }
     .country-search-box input:focus {
-      border-color: var(--primary);
+      border-color: var(--form-primary);
     }
     .country-search-box .fa-search {
       position: absolute;
@@ -548,7 +506,7 @@
     .country-item:hover,
     .country-item.selected {
       background: #F0F9FF;
-      color: var(--primary);
+      color: var(--form-primary);
       font-weight: 600;
     }
     .country-item .item-flag { font-size: 15px; }
@@ -562,168 +520,24 @@
       display: none;
     }
 
-    .help {
+    .form-help {
       margin-top: 5px;
       color: #64748B;
       font-size: 11px;
       line-height: 1.4;
     }
 
-    /* Option Cards */
-    .option-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      border: 1.5px solid #BAE6FD;
-      background: #F0F9FF;
-      padding: 14px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      user-select: none;
-      margin-bottom: 10px;
-    }
-    .option-card:hover {
-      border-color: var(--primary);
-      background: #EAF6FE;
-      transform: translateY(-1px);
-    }
-    .option-card input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      accent-color: var(--primary);
-      margin: 3px 0 0;
-      flex: 0 0 19px;
-    }
-    .opt-icon-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .opt-icon-badge.pdf-badge {
-      background: #FEE2E2;
-      color: #DC2626;
-    }
-    .opt-icon-badge.wa-badge {
-      background: #DCFCE7;
-      color: #16A34A;
-    }
-    .opt-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #034E84;
-      display: block;
-    }
-    .opt-desc {
-      font-size: 11px;
-      line-height: 1.5;
-      color: #475569;
-      margin-top: 2px;
-      display: block;
-    }
-
-    /* Submit Button */
-    .submit {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      min-height: 52px;
-      margin-top: 20px;
-      background: linear-gradient(110deg, #0070BA, #005A96);
-      color: #FFFFFF;
-      font: 800 15px 'Outfit', sans-serif;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(0, 112, 186, 0.28);
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .submit:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 16px 32px rgba(0, 112, 186, 0.38);
-      background: linear-gradient(110deg, #007DBF, #006AA0);
-    }
-    .submit:disabled {
-      opacity: 0.65;
-      cursor: wait;
-      transform: none;
-    }
-    .submit i {
-      transition: transform 0.2s;
-    }
-    .submit:hover i {
-      transform: translateX(4px);
-    }
-
-    /* Status Box */
-    .status {
-      display: none;
-      margin-top: 14px;
-      padding: 13px 16px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      font-weight: 600;
-    }
-    .status.error {
-      display: block;
-      background: #FFF1F2;
-      border: 1px solid #FECDD3;
-      color: #BE123C;
-    }
-    .status.success {
-      display: block;
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      color: #15803D;
-    }
-
-    /* Card Footer Info */
-    .foot {
-      text-align: center;
-      margin: 22px 0 0;
-      color: #64748B;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-    .foot-contacts {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin: 12px 0 6px;
-      font-weight: 700;
-      color: #0F172A;
-    }
-    .foot-contacts a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .foot-contacts a:hover {
-      text-decoration: underline;
-    }
-
-    /* ===================================================================
-       Custom Luxury Channel Dropdown (Official Icons, Zero Emojis)
-    =================================================================== */
-    .custom-dropdown {
+    /* Custom Luxury Channel Dropdown (Official Icons, Zero Emojis) */
+    .custom-channel-dropdown {
       position: relative;
       width: 100%;
     }
-    .custom-dropdown-trigger {
+    .custom-channel-trigger {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--form-line);
       border-radius: 10px;
       background: #FFFFFF;
       cursor: pointer;
@@ -733,20 +547,20 @@
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
-    .custom-dropdown-trigger:hover,
-    .custom-dropdown-trigger.open {
-      border-color: var(--primary);
+    .custom-channel-trigger:hover,
+    .custom-channel-trigger.open {
+      border-color: var(--form-primary);
       box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.12);
       background: #FFFFFF;
     }
-    .trigger-selected-item {
+    .trigger-selected-channel {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
       flex: 1;
     }
-    .trigger-label-text {
+    .trigger-channel-title {
       font-size: 14.5px;
       font-weight: 600;
       color: #0F172A;
@@ -754,19 +568,19 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .dropdown-chevron {
+    .channel-chevron {
       font-size: 11px;
       color: #64748B;
       transition: transform 0.25s ease;
       margin-left: 8px;
       flex-shrink: 0;
     }
-    .custom-dropdown-trigger.open .dropdown-chevron {
+    .custom-channel-trigger.open .channel-chevron {
       transform: rotate(180deg);
-      color: var(--primary);
+      color: var(--form-primary);
     }
 
-    .custom-dropdown-menu {
+    .custom-channel-menu {
       display: none;
       position: absolute;
       top: calc(100% + 6px);
@@ -780,7 +594,7 @@
       padding: 6px;
       overflow: hidden;
     }
-    .custom-dropdown-menu.open {
+    .custom-channel-menu.open {
       display: block;
       animation: ddSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -789,7 +603,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .custom-dropdown-item {
+    .channel-menu-item {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -801,15 +615,15 @@
       margin-bottom: 2px;
       -webkit-tap-highlight-color: transparent;
     }
-    .custom-dropdown-item:last-child {
+    .channel-menu-item:last-child {
       margin-bottom: 0;
     }
-    .custom-dropdown-item:hover {
+    .channel-menu-item:hover {
       background: #F0F9FF;
     }
-    .custom-dropdown-item.selected {
+    .channel-menu-item.selected {
       background: #F0F9FF;
-      border-left: 3px solid var(--primary);
+      border-left: 3px solid var(--form-primary);
     }
     .channel-badge-mini {
       width: 34px;
@@ -845,8 +659,8 @@
       color: #0F172A;
       line-height: 1.25;
     }
-    .custom-dropdown-item.selected .item-main-title {
-      color: var(--primary);
+    .channel-menu-item.selected .item-main-title {
+      color: var(--form-primary);
     }
     .item-sub-desc {
       font-size: 11px;
@@ -854,888 +668,1350 @@
       line-height: 1.25;
       margin-top: 1px;
     }
-    .item-check {
+    .item-check-icon {
       font-size: 13px;
-      color: var(--primary);
+      color: var(--form-primary);
       opacity: 0;
       transition: opacity 0.15s ease;
       margin-left: auto;
       flex-shrink: 0;
     }
-    .custom-dropdown-item.selected .item-check {
+    .channel-menu-item.selected .item-check-icon {
       opacity: 1;
     }
 
-    /* Responsive adjustments for iPhone 14, iOS & Modern Android */
+    /* Submit Button */
+    .enquiry-submit-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      min-height: 52px;
+      margin-top: 20px;
+      background: linear-gradient(110deg, #0070BA, #005A96);
+      color: #FFFFFF;
+      font: 800 15px 'Outfit', sans-serif;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 112, 186, 0.28);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .enquiry-submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(0, 112, 186, 0.38);
+      background: linear-gradient(110deg, #007DBF, #006AA0);
+    }
+    .enquiry-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+    .enquiry-submit-btn i {
+      transition: transform 0.2s;
+    }
+    .enquiry-submit-btn:hover i {
+      transform: translateX(4px);
+    }
+
+    /* Status Box */
+    .enquiry-status-box {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+    .enquiry-status-box.error {
+      display: block;
+      background: #FFF1F2;
+      border: 1px solid #FECDD3;
+      color: #BE123C;
+    }
+    .enquiry-status-box.success {
+      display: block;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #15803D;
+    }
+
+    /* Card Footer Info */
+    .enquiry-card-foot {
+      text-align: center;
+      margin: 22px 0 0;
+      color: #64748B;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .enquiry-foot-contacts {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 12px 0 6px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .enquiry-foot-contacts a {
+      color: var(--form-primary);
+      text-decoration: none;
+    }
+    .enquiry-foot-contacts a:hover {
+      text-decoration: underline;
+    }
+
+    /* iPhone 14, iOS & Modern Android Mobile Optimizations */
     @media (max-width: 768px) {
-      .control,
+      .enquiry-control,
       .phone-input,
       .country-picker-btn,
       .country-search-box input,
-      select.control,
-      textarea.control {
-        font-size: 16px !important; /* Strictly prevents iOS Safari auto-zoom */
+      select.enquiry-control,
+      textarea.enquiry-control {
+        font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
       }
     }
 
     @media (max-width: 600px) {
-      body {
-        padding-top: max(16px, env(safe-area-inset-top));
-        padding-bottom: max(32px, env(safe-area-inset-bottom));
-        padding-left: max(10px, env(safe-area-inset-left));
-        padding-right: max(10px, env(safe-area-inset-right));
-      }
-      .wrap { width: 100%; max-width: 100%; }
-      .card {
-        padding: 20px 14px;
+      .enquiry-card-custom {
+        padding: 22px 15px;
         border-radius: 18px;
-        box-shadow: 0 10px 30px rgba(6, 21, 45, 0.06);
+        box-shadow: 0 10px 30px rgba(6, 21, 45, 0.08);
       }
       .form-section-box {
         padding: 16px 12px;
         margin-bottom: 14px;
         border-radius: 14px;
       }
-      .grid { grid-template-columns: 1fr; gap: 12px; }
-      .full { grid-column: auto; }
-      .brand img { width: min(220px, 75vw); max-width: 220px; }
-      h1 { font-size: 21px; margin: 8px 0 6px; }
-      .intro { font-size: 12.5px; line-height: 1.5; margin-bottom: 16px; }
+      .enquiry-grid { grid-template-columns: 1fr; gap: 12px; }
+      .enquiry-full { grid-column: auto; }
+      .enquiry-brand img { width: min(220px, 75vw); max-width: 220px; }
+      .enquiry-title { font-size: 21px; margin: 8px 0 6px; }
+      .enquiry-intro { font-size: 12.5px; line-height: 1.5; margin-bottom: 16px; }
       .country-dropdown-menu {
         width: 100% !important;
         left: 0 !important;
         right: 0 !important;
         max-width: 100% !important;
       }
-      .submit {
+      .enquiry-submit-btn {
         min-height: 52px;
         font-size: 15px;
         margin-top: 16px;
         border-radius: 12px;
       }
-      .top-nav-link { font-size: 12px; padding: 6px 12px; margin-bottom: 12px; }
     }
   </style>
 </head>
 <body>
 
-<main class="wrap">
-
-  <!-- Back to Website Pill -->
-  <a href="./" class="top-nav-link">
-    <i class="fas fa-arrow-left"></i>
-    <span>Back to Website Home</span>
-  </a>
-
-  <section class="card">
-    
-    <!-- Subtle Watermark inside Form Card -->
-    <img src="assets/images/logo-symbol.png" alt="" class="card-watermark" aria-hidden="true">
-
-    <!-- Brand Logo -->
-    <div class="brand">
-      <img src="assets/images/logo.png" alt="New Azalea Business Center &amp; Services" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block'">
-      <div id="brandFallback" style="display:none; font-family:'Outfit',sans-serif; font-size:26px; font-weight:800; color:#0A192F;">
-        New <span style="color:#0070BA;">Azalea</span>
+  <!-- Azalea Luxury Entry Reveal -->
+  <div id="azalea-entry-reveal" class="azalea-entry-reveal" aria-hidden="true">
+    <div class="entry-reveal-ambient-glow"></div>
+    <div class="entry-reveal-container">
+      <div class="entry-logo-wrapper">
+        <img src="assets/images/logo-white.png" alt="New Azalea Business Center and Services" class="entry-logo-img">
+        <div class="entry-logo-shimmer"></div>
+      </div>
+      <div class="entry-tagline">
+        <span>PREMIER DOHA WORKSPACE DESTINATION</span>
+      </div>
+      <div class="entry-progress-track">
+        <div class="entry-progress-bar"></div>
       </div>
     </div>
+  </div>
 
-    <!-- Eyebrow -->
-    <div class="eyebrow">
-      <i class="fas fa-check-circle"></i>
-      <span>NEW AZALEA BUSINESS CENTER &bull; DOHA, QATAR</span>
-    </div>
-
-    <h1>Corporate Solutions &amp; Workspace Enquiry</h1>
-    
-    <p class="intro">
-      Please provide your details below. Our corporate advisory team in Doha will review your requirements and connect with you shortly.
-    </p>
-
-    <!-- Progress Track -->
-    <div class="progress"><span></span></div>
-
-    <form id="enquiryForm" class="form-container" novalidate>
-
-      <!-- SECTION 1: BUSINESS & WORKSPACE SOLUTIONS -->
-      <div class="form-section-box">
-        <div class="section-title">
-          <span class="section-icon-badge"><i class="fas fa-th-large"></i></span>
-          <span>Required Services &amp; Solutions</span>
-        </div>
-
-        <div class="field full">
-          <span class="legend">
-            <i class="fas fa-briefcase field-icon"></i>
-            <span>Select all services you are interested in <b class="req">*</b></span>
-          </span>
-
-          <!-- Multi-Select Dropdown with Official Icon Badges -->
-          <div class="multi-select" id="multiSelect">
-            <div class="multi-select-trigger" id="multiSelectTrigger">
-              <span id="multiSelectLabel">What services are you looking for?</span>
-              <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-            </div>
-
-            <div class="multi-select-menu" id="multiSelectMenu">
-              
-              <div class="multi-select-group-title">
-                <i class="fas fa-star"></i>
-                <span>Corporate Setups &amp; Licencing</span>
-              </div>
-
-              <!-- 1. Complete Business SETUP -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Complete Business SETUP">
-                <span class="item-icon-box green"><i class="fas fa-rocket"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Complete Business SETUP</span>
-                  <span class="item-sub">End-to-end turnkey company establishment, licensing, office &amp; banking</span>
-                </span>
-              </label>
-
-              <!-- 2. Licence Renewals & compliance -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Licence Renewals & compliance">
-                <span class="item-icon-box green"><i class="fas fa-sync-alt"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Licence Renewals &amp; compliance</span>
-                  <span class="item-sub">CR, Trade License, Computer Card, Tax Card &amp; Ministry compliance</span>
-                </span>
-              </label>
-
-              <!-- 3. Premium Offices -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Premium Offices for Rent">
-                <span class="item-icon-box"><i class="fas fa-city"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Premium Offices for Rent</span>
-                  <span class="item-sub">Fully furnished, 100% MOJ &amp; MOCI approved for licensing</span>
-                </span>
-              </label>
-
-              <div class="multi-select-group-title">
-                <i class="fas fa-briefcase"></i>
-                <span>Comprehensive Business Solutions (From Poster)</span>
-              </div>
-
-              <!-- 4. PRO Services -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Professional PRO Services">
-                <span class="item-icon-box"><i class="fas fa-id-card-alt"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Professional PRO Services</span>
-                  <span class="item-sub">Ministry clearances, visa processing &amp; labor contracts</span>
-                </span>
-              </label>
-
-              <!-- 5. Company Formation -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Company Formation & Registration">
-                <span class="item-icon-box"><i class="fas fa-file-contract"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Company Formation &amp; Registration</span>
-                  <span class="item-sub">100% foreign ownership, LLC, branch &amp; trade license setup</span>
-                </span>
-              </label>
-
-              <!-- 6. Local Sponsorship -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Local Sponsorship Services">
-                <span class="item-icon-box"><i class="fas fa-handshake"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Local Sponsorship Services</span>
-                  <span class="item-sub">Trustworthy, transparent corporate Qatari sponsorship partners</span>
-                </span>
-              </label>
-
-              <!-- 7. Document Attestation -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Document Attestation Services">
-                <span class="item-icon-box"><i class="fas fa-stamp"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Document Attestation Services</span>
-                  <span class="item-sub">MOFA, Ministry of Justice, embassies &amp; chamber attestation</span>
-                </span>
-              </label>
-
-              <!-- 8. Legal Translation -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Legal Translation (All Languages)">
-                <span class="item-icon-box"><i class="fas fa-language"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Legal Translation (All Languages)</span>
-                  <span class="item-sub">Official certified translation accepted by all Qatar courts</span>
-                </span>
-              </label>
-
-              <!-- 9. Embassy Services -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Embassy & Consular Services">
-                <span class="item-icon-box"><i class="fas fa-landmark"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Embassy &amp; Consular Services</span>
-                  <span class="item-sub">Complete documentation, legalizations &amp; diplomatic protocols</span>
-                </span>
-              </label>
-
-              <div class="multi-select-group-title">
-                <i class="fas fa-cubes"></i>
-                <span>Workspaces &amp; Consultations</span>
-              </div>
-
-              <!-- 10. Meeting Rooms -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Executive Meeting & Conference Rooms">
-                <span class="item-icon-box gold"><i class="fas fa-users"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Executive Meeting &amp; Conference Rooms</span>
-                  <span class="item-sub">High-tech screens, video conferencing &amp; executive presentation setup</span>
-                </span>
-              </label>
-
-              <!-- 11. Coworking Desks -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="Dedicated Coworking Desks & Flexi Spaces">
-                <span class="item-icon-box gold"><i class="fas fa-laptop-code"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">Dedicated Coworking Desks &amp; Flexi Spaces</span>
-                  <span class="item-sub">High-speed WiFi, ergonomic furniture &amp; 24/7 client access</span>
-                </span>
-              </label>
-
-              <!-- 12. General Consultation -->
-              <label class="multi-select-item">
-                <input type="checkbox" name="services[]" value="General Business Inquiry / Consultation">
-                <span class="item-icon-box gold"><i class="fas fa-lightbulb"></i></span>
-                <span class="item-text-group">
-                  <span class="item-title">General Business Inquiry / Consultation</span>
-                  <span class="item-sub">Speak with our senior advisor regarding tailored Qatar business solutions</span>
-                </span>
-              </label>
-
-            </div>
+  <!-- Top Bar -->
+  <div class="header-top-section">
+    <div class="container-fluid px-xxl-5 px-xl-4 px-3">
+      <div class="header-top-wrapper">
+        <ul class="contact-list">
+          <li><i class="fas fa-map-marker-alt"></i> <span>Buzwair building, Block 2, 4th floor, Al Mansoura, Doha - Qatar</span></li>
+          <li><i class="fas fa-envelope"></i> <a href="mailto:info@azaleagroupqa.com">info@azaleagroupqa.com</a></li>
+          <li><i class="fas fa-clock"></i> <span>24/7 Member Access | Front Desk 8:00 AM - 6:00 PM</span></li>
+        </ul>
+        <div class="top-bar-right d-none d-md-flex">
+          <span class="header-badge"><i class="fas fa-check-circle me-1"></i> Qatar Licensing Approved</span>
+          <div class="social-icon">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
           </div>
-          <div class="help">Click the dropdown above to choose one or more services according to your business needs.</div>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- SECTION 2: CONTACT INFORMATION -->
-      <div class="form-section-box">
-        <div class="section-title">
-          <span class="section-icon-badge"><i class="fas fa-address-card"></i></span>
-          <span>Contact Information</span>
+  <!-- Header -->
+  <header class="header-section-1">
+    <div id="header-sticky" class="header-1">
+      <div class="container-fluid px-xxl-5 px-xl-4 px-3">
+        <div class="header-main">
+          <!-- 1. Brand Logo -->
+          <div class="logo">
+            <a href="./" class="header-logo">
+              <img src="assets/images/logo.png" alt="New Azalea Business Center and Services">
+            </a>
+          </div>
+
+          <!-- 2. Primary Navigation Menu -->
+          <nav class="main-menu d-none d-xl-block">
+            <ul>
+              <li><a href="./">Home</a></li>
+              <li><a href="about">About Us</a></li>
+              <li class="has-dropdown">
+                <a href="services">Services <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
+                <ul class="sub-menu">
+                  <li><a href="professional-workspace"><i class="fas fa-laptop-code me-2 text-primary"></i> Professional Workspace</a></li>
+                  <li><a href="meeting-rooms"><i class="fas fa-handshake me-2 text-primary"></i> Meeting Rooms</a></li>
+                  <li><a href="furnished-offices"><i class="fas fa-building me-2 text-primary"></i> Furnished Offices</a></li>
+                  <li><a href="exclusive-desk"><i class="fas fa-chair me-2 text-primary"></i> Exclusive Desk</a></li>
+                </ul>
+              </li>
+              <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+              <li><a href="/#gallery">Gallery</a></li>
+              <li><a href="faqs">FAQs</a></li>
+              <li><a href="contact">Contact Us</a></li>
+            </ul>
+          </nav>
+
+          <!-- 3. Contact Info & CTA Buttons -->
+          <div class="header-right">
+            <div class="header-contact-box d-none d-lg-flex">
+              <div class="icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="content">
+                <p>Call or WhatsApp</p>
+                <div class="phone-reveal-wrapper">
+                  <button type="button" class="btn-reveal-phone" title="Click to reveal phone number">
+                    <span>+974 51•• ••••</span>
+                    <span class="reveal-tag"><i class="fas fa-eye me-1"></i> View</span>
+                  </button>
+                  <div class="revealed-phone-box">
+                    <h6><a href="tel:+97451019991" class="phone-call-link">+974 51019991</a></h6>
+                    <a href="https://wa.me/97451019991" target="_blank" class="whatsapp-direct-btn" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prominent Header Buttons: Enquiry Form & Book A Tour -->
+            <div class="header-button d-flex align-items-center gap-2">
+              <a href="enquiry" class="theme-btn-enquiry active d-none d-sm-inline-flex text-decoration-none" title="Submit Business Enquiry">
+                <i class="fas fa-paper-plane me-1"></i>
+                <span>Enquiry Form</span>
+              </a>
+
+              <button type="button" class="theme-btn d-none d-md-inline-flex" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                <span>Book A Tour</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Mobile Quick Enquiry Button (< 576px) -->
+            <a href="enquiry" class="btn btn-sm d-sm-none fw-bold text-white px-2 py-1 rounded-pill me-1" style="background: linear-gradient(135deg, #0070BA, #005A96); font-size: 11.5px; border: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,112,186,0.3);">
+              <i class="fas fa-paper-plane me-1"></i> Enquiry
+            </a>
+
+            <!-- Mobile Quick WhatsApp Button (< 576px) -->
+            <a href="https://wa.me/97451019991" target="_blank" class="mobile-header-wa d-sm-none" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button class="header__hamburger d-xl-none" aria-label="Toggle menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+  </header>
 
-        <div class="grid">
-          <!-- Full Name -->
-          <div class="field">
-            <label for="fullName">
-              <i class="fas fa-user-tie field-icon"></i>
-              <span>Full Name <b class="req">*</b></span>
-            </label>
-            <input class="control" id="fullName" name="fullName" required maxlength="100" placeholder="e.g. John Doe / Mohammed">
+  <!-- Mobile Offcanvas Menu -->
+  <div class="offcanvas__overlay"></div>
+  <div class="offcanvas__info">
+    <button class="offcanvas__close" aria-label="Close menu">&times;</button>
+    <div class="mb-3">
+      <img src="assets/images/logo-white.png" alt="New Azalea Business Center" style="max-height: 52px;">
+    </div>
+
+    <!-- Mobile Featured Enquiry Card -->
+    <div class="p-3 mb-3 rounded-3" style="background: linear-gradient(135deg, #06152D, #0070BA); border: 1px solid rgba(0, 210, 255, 0.35); box-shadow: 0 8px 20px rgba(0,0,0,0.25);">
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge bg-info text-dark fw-bold" style="font-size: 10px;">OFFICIAL FORM</span>
+        <span class="text-white fw-bold small">Enquiry &amp; Brochure</span>
+      </div>
+      <p class="text-light opacity-75 mb-2" style="font-size: 11.5px; line-height: 1.4;">Submit enquiry for instant corporate proposals &amp; automatic PDF brochure download.</p>
+      <a href="enquiry" class="btn btn-light btn-sm w-100 fw-bold text-dark py-2 rounded-2 d-flex align-items-center justify-content-center gap-2" style="font-size: 12.5px;">
+        <i class="fas fa-paper-plane text-primary"></i>
+        <span>Open Enquiry Form</span>
+        <i class="fas fa-arrow-right fs-6"></i>
+      </a>
+    </div>
+
+    <ul class="mobile-nav-list">
+      <li><a href="./">Home</a></li>
+      <li><a href="about">About Us</a></li>
+      <li class="has-dropdown">
+        <a href="services">Services <i class="fas fa-chevron-down"></i></a>
+        <ul class="mobile-sub-menu">
+          <li><a href="professional-workspace">Professional Workspace</a></li>
+          <li><a href="meeting-rooms">Meeting Rooms</a></li>
+          <li><a href="furnished-offices">Furnished Offices</a></li>
+          <li><a href="exclusive-desk">Exclusive Desk</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="faqs">FAQs</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li class="active"><a href="enquiry"><i class="fas fa-file-download me-1 text-info"></i> Enquiry &amp; Brochure</a></li>
+    </ul>
+
+    <div class="mt-4 pt-4 border-top border-secondary">
+      <div class="mb-3">
+        <small class="text-light opacity-75 d-block mb-1">Direct Phone &amp; WhatsApp:</small>
+        <div class="phone-reveal-wrapper">
+          <button type="button" class="btn-reveal-phone" title="Click to reveal phone number">
+            <span>+974 51•• ••••</span>
+            <span class="reveal-tag"><i class="fas fa-eye me-1"></i> View</span>
+          </button>
+          <div class="revealed-phone-box flex-column align-items-start gap-2">
+            <a href="tel:+97451019991" class="phone-call-link text-white"><i class="fas fa-phone-alt text-info me-2"></i> +974 51019991</a>
+            <a href="https://wa.me/97451019991" target="_blank" class="whatsapp-direct-btn"><i class="fab fa-whatsapp me-1"></i> Chat on WhatsApp</a>
           </div>
+        </div>
+      </div>
+      <p class="text-muted small mb-0"><i class="fas fa-envelope text-info me-2"></i> <a href="mailto:info@azaleagroupqa.com" class="text-light">info@azaleagroupqa.com</a></p>
+      <button class="theme-btn w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">Book A Tour</button>
+    </div>
+  </div>
 
-          <!-- Email -->
-          <div class="field">
-            <label for="email">
-              <i class="fas fa-envelope-open-text field-icon"></i>
-              <span>Official Email <b class="req">*</b></span>
-            </label>
-            <input class="control" id="email" name="email" type="email" required maxlength="150" placeholder="name@company.com">
-          </div>
+  <!-- Breadcrumb Banner (Matches Contact Us & Inner Pages) -->
+  <section class="breadcrumb-banner">
+    <div class="container">
+      <h1>Corporate Enquiry</h1>
+      <div class="breadcrumb-nav">
+        <a href="./">Home</a>
+        <span>/</span>
+        <span class="text-white">Corporate Enquiry</span>
+      </div>
+    </div>
+  </section>
 
-          <!-- Company Name -->
-          <div class="field">
-            <label for="company">
-              <i class="fas fa-building field-icon"></i>
-              <span>Company / Organization</span>
-            </label>
-            <input class="control" id="company" name="company" maxlength="150" placeholder="Company Name (optional)">
-          </div>
+  <!-- Main Enquiry Section with Architectural / Workspace Backdrop -->
+  <section class="enquiry-page-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-9 col-lg-10 col-md-12">
 
-          <!-- Phone Number with Searchable Worldwide Picker + Strictly Digits Only -->
-          <div class="field">
-            <label for="phone">
-              <i class="fas fa-phone-alt field-icon"></i>
-              <span>Mobile Number (Digits Only) <b class="req">*</b></span>
-            </label>
-            <div class="phone-wrap" id="phoneWrap">
-              <button type="button" class="country-picker-btn" id="countryPickerBtn" title="Select Country Code">
-                <span id="selectedFlag">🇶🇦</span>
-                <span id="selectedDial">+974</span>
-                <i class="fas fa-chevron-down"></i>
+          <div class="enquiry-card-custom">
+            <!-- Subtle Watermark inside Form Card -->
+            <img src="assets/images/logo-symbol.png" alt="" class="card-watermark" aria-hidden="true">
+
+            <!-- Brand Logo -->
+            <div class="enquiry-brand">
+              <img src="assets/images/logo.png" alt="New Azalea Business Center &amp; Services" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block'">
+              <div id="brandFallback" style="display:none; font-family:'Outfit',sans-serif; font-size:26px; font-weight:800; color:#0A192F;">
+                New <span style="color:#0070BA;">Azalea</span>
+              </div>
+            </div>
+
+            <!-- Eyebrow -->
+            <div class="enquiry-eyebrow">
+              <i class="fas fa-check-circle"></i>
+              <span>NEW AZALEA BUSINESS CENTER &bull; DOHA, QATAR</span>
+            </div>
+
+            <h2 class="enquiry-title">Corporate Solutions &amp; Workspace Enquiry</h2>
+
+            <p class="enquiry-intro">
+              Please provide your details below. Our corporate advisory team in Doha will review your requirements and connect with you shortly.
+            </p>
+
+            <!-- Progress Track -->
+            <div class="enquiry-progress"><span></span></div>
+
+            <form id="enquiryForm" class="enquiry-form-container" novalidate>
+
+              <!-- SECTION 1: BUSINESS & WORKSPACE SOLUTIONS -->
+              <div class="form-section-box">
+                <div class="form-sec-title">
+                  <span class="sec-icon-badge"><i class="fas fa-th-large"></i></span>
+                  <span>Required Services &amp; Solutions</span>
+                </div>
+
+                <div class="enquiry-field enquiry-full">
+                  <label class="enquiry-label">
+                    <i class="fas fa-briefcase field-icon"></i>
+                    <span>Select all services you are interested in <b class="req-mark">*</b></span>
+                  </label>
+
+                  <!-- Multi-Select Dropdown with Official Icon Badges -->
+                  <div class="multi-select-wrap" id="multiSelect">
+                    <div class="multi-select-trigger" id="multiSelectTrigger">
+                      <span id="multiSelectLabel">What services are you looking for?</span>
+                      <span class="arrow-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+
+                    <div class="multi-select-menu" id="multiSelectMenu">
+                      
+                      <div class="multi-select-group-header">
+                        <i class="fas fa-star"></i>
+                        <span>Corporate Setups &amp; Licensing</span>
+                      </div>
+
+                      <!-- 1. Complete Business SETUP -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Complete Business SETUP">
+                        <span class="item-icon-box green"><i class="fas fa-rocket"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Complete Business SETUP</span>
+                          <span class="item-sub">End-to-end turnkey company establishment, licensing, office &amp; banking</span>
+                        </span>
+                      </label>
+
+                      <!-- 2. Licence Renewals & compliance -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Licence Renewals & compliance">
+                        <span class="item-icon-box green"><i class="fas fa-sync-alt"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Licence Renewals &amp; compliance</span>
+                          <span class="item-sub">CR, Trade License, Computer Card, Tax Card &amp; Ministry compliance</span>
+                        </span>
+                      </label>
+
+                      <!-- 3. Premium Offices -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Premium Offices for Rent">
+                        <span class="item-icon-box"><i class="fas fa-city"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Premium Offices for Rent</span>
+                          <span class="item-sub">Fully furnished, 100% MOJ &amp; MOCI approved for licensing</span>
+                        </span>
+                      </label>
+
+                      <div class="multi-select-group-header">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Comprehensive Business Solutions</span>
+                      </div>
+
+                      <!-- 4. PRO Services -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Professional PRO Services">
+                        <span class="item-icon-box"><i class="fas fa-id-card-alt"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Professional PRO Services</span>
+                          <span class="item-sub">Ministry clearances, visa processing &amp; labor contracts</span>
+                        </span>
+                      </label>
+
+                      <!-- 5. Company Formation -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Company Formation & Registration">
+                        <span class="item-icon-box"><i class="fas fa-file-contract"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Company Formation &amp; Registration</span>
+                          <span class="item-sub">100% foreign ownership, LLC, branch &amp; trade license setup</span>
+                        </span>
+                      </label>
+
+                      <!-- 6. Local Sponsorship -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Local Sponsorship Services">
+                        <span class="item-icon-box"><i class="fas fa-handshake"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Local Sponsorship Services</span>
+                          <span class="item-sub">Trustworthy, transparent corporate Qatari sponsorship partners</span>
+                        </span>
+                      </label>
+
+                      <!-- 7. Document Attestation -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Document Attestation Services">
+                        <span class="item-icon-box"><i class="fas fa-stamp"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Document Attestation Services</span>
+                          <span class="item-sub">MOFA, Ministry of Justice, embassies &amp; chamber attestation</span>
+                        </span>
+                      </label>
+
+                      <!-- 8. Legal Translation -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Legal Translation (All Languages)">
+                        <span class="item-icon-box"><i class="fas fa-language"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Legal Translation (All Languages)</span>
+                          <span class="item-sub">Official certified translation accepted by all Qatar courts</span>
+                        </span>
+                      </label>
+
+                      <!-- 9. Embassy Services -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Embassy & Consular Services">
+                        <span class="item-icon-box"><i class="fas fa-landmark"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Embassy &amp; Consular Services</span>
+                          <span class="item-sub">Complete documentation, legalizations &amp; diplomatic protocols</span>
+                        </span>
+                      </label>
+
+                      <div class="multi-select-group-header">
+                        <i class="fas fa-cubes"></i>
+                        <span>Workspaces &amp; Consultations</span>
+                      </div>
+
+                      <!-- 10. Meeting Rooms -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Executive Meeting & Conference Rooms">
+                        <span class="item-icon-box gold"><i class="fas fa-users"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Executive Meeting &amp; Conference Rooms</span>
+                          <span class="item-sub">High-tech screens, video conferencing &amp; executive presentation setup</span>
+                        </span>
+                      </label>
+
+                      <!-- 11. Coworking Desks -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="Dedicated Coworking Desks & Flexi Spaces">
+                        <span class="item-icon-box gold"><i class="fas fa-laptop-code"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">Dedicated Coworking Desks &amp; Flexi Spaces</span>
+                          <span class="item-sub">High-speed WiFi, ergonomic furniture &amp; 24/7 client access</span>
+                        </span>
+                      </label>
+
+                      <!-- 12. General Consultation -->
+                      <label class="multi-select-row">
+                        <input type="checkbox" name="services[]" value="General Business Inquiry / Consultation">
+                        <span class="item-icon-box gold"><i class="fas fa-lightbulb"></i></span>
+                        <span class="item-text-group">
+                          <span class="item-title">General Business Inquiry / Consultation</span>
+                          <span class="item-sub">Speak with our senior advisor regarding tailored Qatar business solutions</span>
+                        </span>
+                      </label>
+
+                    </div>
+                  </div>
+                  <div class="form-help">Click the dropdown above to choose one or more services according to your business needs.</div>
+                </div>
+              </div>
+
+              <!-- SECTION 2: CONTACT INFORMATION -->
+              <div class="form-section-box">
+                <div class="form-sec-title">
+                  <span class="sec-icon-badge"><i class="fas fa-address-card"></i></span>
+                  <span>Contact Information</span>
+                </div>
+
+                <div class="enquiry-grid">
+                  <!-- Full Name -->
+                  <div class="enquiry-field">
+                    <label class="enquiry-label" for="fullName">
+                      <i class="fas fa-user-tie field-icon"></i>
+                      <span>Full Name <b class="req-mark">*</b></span>
+                    </label>
+                    <input class="enquiry-control" id="fullName" name="fullName" required maxlength="100" placeholder="e.g. John Doe / Mohammed">
+                  </div>
+
+                  <!-- Email -->
+                  <div class="enquiry-field">
+                    <label class="enquiry-label" for="email">
+                      <i class="fas fa-envelope-open-text field-icon"></i>
+                      <span>Official Email <b class="req-mark">*</b></span>
+                    </label>
+                    <input class="enquiry-control" id="email" name="email" type="email" required maxlength="150" placeholder="name@company.com">
+                  </div>
+
+                  <!-- Company Name -->
+                  <div class="enquiry-field">
+                    <label class="enquiry-label" for="company">
+                      <i class="fas fa-building field-icon"></i>
+                      <span>Company / Organization</span>
+                    </label>
+                    <input class="enquiry-control" id="company" name="company" maxlength="150" placeholder="Company Name (optional)">
+                  </div>
+
+                  <!-- Phone Number with Worldwide Searchable Picker + Strictly Digits Only -->
+                  <div class="enquiry-field">
+                    <label class="enquiry-label" for="phone">
+                      <i class="fas fa-phone-alt field-icon"></i>
+                      <span>Mobile Number (Digits Only) <b class="req-mark">*</b></span>
+                    </label>
+                    <div class="phone-wrap" id="phoneWrap">
+                      <button type="button" class="country-picker-btn" id="countryPickerBtn" title="Select Country Code">
+                        <span id="selectedFlag">🇶🇦</span>
+                        <span id="selectedDial">+974</span>
+                        <i class="fas fa-chevron-down"></i>
+                      </button>
+
+                      <!-- Searchable Country Dropdown Menu -->
+                      <div class="country-dropdown-menu" id="countryDropdownMenu">
+                        <div class="country-search-box">
+                          <i class="fas fa-search"></i>
+                          <input type="text" id="countrySearchInput" placeholder="Search country or code...">
+                        </div>
+                        <ul class="country-list" id="countryList"></ul>
+                        <div class="country-no-results" id="countryNoResults">No country found</div>
+                      </div>
+
+                      <input type="hidden" id="countryDialCode" name="countryDialCode" value="+974">
+                      <input class="enquiry-control phone-input" id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{5,15}" required placeholder="51019991" title="Strictly digits only">
+                    </div>
+                    <div class="form-help">Search and pick any country code; field accepts digits only.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 3: CONSULTATION & MEETING SCHEDULE -->
+              <div class="form-section-box">
+                <div class="form-sec-title">
+                  <span class="sec-icon-badge"><i class="fas fa-calendar-check"></i></span>
+                  <span>Preferred Consultation &amp; Meeting Time</span>
+                </div>
+
+                <div class="enquiry-grid">
+                  <!-- Date -->
+                  <div class="enquiry-field">
+                    <label class="enquiry-label" for="consultationDate">
+                      <i class="fas fa-calendar-alt field-icon"></i>
+                      <span>Preferred Date <b class="req-mark">*</b></span>
+                    </label>
+                    <input class="enquiry-control" id="consultationDate" name="consultationDate" type="date" required>
+                    <div class="form-help">Choose today or a future date.</div>
+                  </div>
+
+                  <!-- Time Slot -->
+                  <div class="enquiry-field">
+                    <label class="enquiry-label" for="consultationTime">
+                      <i class="fas fa-clock field-icon"></i>
+                      <span>Preferred Time Slot <b class="req-mark">*</b></span>
+                    </label>
+                    <select class="enquiry-control" id="consultationTime" name="consultationTime" required>
+                      <option value="">Select consultation time slot</option>
+                    </select>
+                    <div class="form-help">Past time slots are filtered for today.</div>
+                  </div>
+
+                  <!-- Channel (Custom Luxury Dropdown with Official Icons & Zero Emojis) -->
+                  <div class="enquiry-field enquiry-full">
+                    <label class="enquiry-label" id="channelLabel" for="channelDropdownTrigger">
+                      <i class="fas fa-headset field-icon"></i>
+                      <span>Preferred Communication Channel <b class="req-mark">*</b></span>
+                    </label>
+
+                    <div class="custom-channel-dropdown" id="channelDropdown">
+                      <!-- Dropdown Trigger -->
+                      <div class="custom-channel-trigger" id="channelDropdownTrigger" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false">
+                        <div class="trigger-selected-channel" id="channelTriggerSelected">
+                          <span class="channel-badge-mini wa-badge"><i class="fab fa-whatsapp"></i></span>
+                          <span class="trigger-channel-title">WhatsApp Chat / Message</span>
+                        </div>
+                        <span class="channel-chevron"><i class="fas fa-chevron-down"></i></span>
+                      </div>
+
+                      <!-- Dropdown Menu -->
+                      <div class="custom-channel-menu" id="channelDropdownMenu" role="listbox">
+                        <!-- Option 1: WhatsApp -->
+                        <div class="channel-menu-item selected" data-value="WhatsApp Message" data-title="WhatsApp Chat / Message" data-icon="fab fa-whatsapp" data-badge="wa-badge" role="option" aria-selected="true">
+                          <span class="channel-badge-mini wa-badge"><i class="fab fa-whatsapp"></i></span>
+                          <div class="item-text-box">
+                            <span class="item-main-title">WhatsApp Chat / Message</span>
+                            <span class="item-sub-desc">Instant enquiry confirmation &amp; direct chat</span>
+                          </div>
+                          <span class="item-check-icon"><i class="fas fa-check"></i></span>
+                        </div>
+
+                        <!-- Option 2: Phone Call -->
+                        <div class="channel-menu-item" data-value="Direct Phone Call" data-title="Direct Phone Call" data-icon="fas fa-phone-alt" data-badge="phone-badge" role="option" aria-selected="false">
+                          <span class="channel-badge-mini phone-badge"><i class="fas fa-phone-alt"></i></span>
+                          <div class="item-text-box">
+                            <span class="item-main-title">Direct Phone Call</span>
+                            <span class="item-sub-desc">Speak directly with our senior corporate consultant</span>
+                          </div>
+                          <span class="item-check-icon"><i class="fas fa-check"></i></span>
+                        </div>
+
+                        <!-- Option 3: In-Person Meeting -->
+                        <div class="channel-menu-item" data-value="In-Person Meeting at Azalea Center" data-title="In-Person Meeting" data-icon="fas fa-building" data-badge="office-badge" role="option" aria-selected="false">
+                          <span class="channel-badge-mini office-badge"><i class="fas fa-building"></i></span>
+                          <div class="item-text-box">
+                            <span class="item-main-title">In-Person Meeting</span>
+                            <span class="item-sub-desc">Visit Azalea Business Center, Al Mansoura, Doha</span>
+                          </div>
+                          <span class="item-check-icon"><i class="fas fa-check"></i></span>
+                        </div>
+                      </div>
+
+                      <input type="hidden" id="contactMode" name="contactMode" value="WhatsApp Message" required>
+                    </div>
+                    <div class="form-help">Select how you would like our corporate advisory team to connect with you.</div>
+                  </div>
+
+                  <!-- Notes -->
+                  <div class="enquiry-field enquiry-full">
+                    <label class="enquiry-label" for="notes">
+                      <i class="fas fa-comment-dots field-icon"></i>
+                      <span>Specific Requirements / Notes</span>
+                    </label>
+                    <textarea class="enquiry-control" id="notes" name="notes" rows="2" style="min-height: 70px; resize: vertical;" placeholder="Tell us about your team size, license timeline, specific document for attestation/translation, or any questions..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <button class="enquiry-submit-btn" id="submitBtn" type="submit">
+                <span>Submit Business Enquiry</span>
+                <i class="fas fa-arrow-right"></i>
               </button>
 
-              <!-- Searchable Country Dropdown Menu -->
-              <div class="country-dropdown-menu" id="countryDropdownMenu">
-                <div class="country-search-box">
-                  <i class="fas fa-search"></i>
-                  <input type="text" id="countrySearchInput" placeholder="Search country or code...">
+              <!-- Live Status Box -->
+              <div class="enquiry-status-box" id="statusBox" role="status" aria-live="polite"></div>
+
+              <!-- Card Footer -->
+              <div class="enquiry-card-foot">
+                <div class="enquiry-foot-contacts">
+                  <span><i class="fas fa-phone-alt text-primary"></i> <a href="tel:+97451019991">+974 5101 9991</a></span>
+                  <span><i class="fas fa-phone-alt text-primary"></i> <a href="tel:+97470754545">+974 7075 4545</a></span>
+                  <span><i class="fab fa-whatsapp text-success"></i> <a href="https://wa.me/97451019991" target="_blank">WhatsApp Chat</a></span>
                 </div>
-                <ul class="country-list" id="countryList"></ul>
-                <div class="country-no-results" id="countryNoResults">No country found</div>
+                <p style="margin: 6px 0 0;">
+                  <i class="fas fa-map-marker-alt text-primary"></i> Buzwair building, Block 2, 4th floor, Near Al MEERA, Al mansoura, Doha - Qatar<br>
+                  &copy; 2026 New Azalea Business Center &amp; Services. All details are kept strictly confidential.
+                </p>
               </div>
 
-              <input type="hidden" id="countryDialCode" name="countryDialCode" value="+974">
-              <input class="control phone-input" id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{5,15}" required placeholder="51019991" title="Strictly digits only">
-            </div>
-            <div class="help">Search and pick any country code; field accepts digits only.</div>
+            </form>
           </div>
+
         </div>
       </div>
-
-      <!-- SECTION 3: CONSULTATION & MEETING SCHEDULE -->
-      <div class="form-section-box">
-        <div class="section-title">
-          <span class="section-icon-badge"><i class="fas fa-calendar-check"></i></span>
-          <span>Preferred Consultation &amp; Meeting Time</span>
-        </div>
-
-        <div class="grid">
-          <!-- Date -->
-          <div class="field">
-            <label for="consultationDate">
-              <i class="fas fa-calendar-alt field-icon"></i>
-              <span>Preferred Date <b class="req">*</b></span>
-            </label>
-            <input class="control" id="consultationDate" name="consultationDate" type="date" required>
-            <div class="help">Choose today or a future date.</div>
-          </div>
-
-          <!-- Time Slot -->
-          <div class="field">
-            <label for="consultationTime">
-              <i class="fas fa-clock field-icon"></i>
-              <span>Preferred Time Slot <b class="req">*</b></span>
-            </label>
-            <select class="control" id="consultationTime" name="consultationTime" required>
-              <option value="">Select consultation time slot</option>
-            </select>
-            <div class="help">Past time slots are filtered for today.</div>
-          </div>
-
-          <!-- Channel (Custom Luxury Dropdown with Official Icons & Zero Emojis) -->
-          <div class="field full">
-            <label id="channelLabel" for="channelDropdownTrigger">
-              <i class="fas fa-headset field-icon"></i>
-              <span>Preferred Communication Channel <b class="req">*</b></span>
-            </label>
-
-            <div class="custom-dropdown" id="channelDropdown">
-              <!-- Dropdown Trigger -->
-              <div class="custom-dropdown-trigger" id="channelDropdownTrigger" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false">
-                <div class="trigger-selected-item" id="channelTriggerSelected">
-                  <span class="channel-badge-mini wa-badge"><i class="fab fa-whatsapp"></i></span>
-                  <span class="trigger-label-text">WhatsApp Chat / Message</span>
-                </div>
-                <span class="dropdown-chevron"><i class="fas fa-chevron-down"></i></span>
-              </div>
-
-              <!-- Dropdown Menu -->
-              <div class="custom-dropdown-menu" id="channelDropdownMenu" role="listbox">
-                <!-- Option 1: WhatsApp -->
-                <div class="custom-dropdown-item selected" data-value="WhatsApp Message" data-title="WhatsApp Chat / Message" data-icon="fab fa-whatsapp" data-badge="wa-badge" role="option" aria-selected="true">
-                  <span class="channel-badge-mini wa-badge"><i class="fab fa-whatsapp"></i></span>
-                  <div class="item-text-box">
-                    <span class="item-main-title">WhatsApp Chat / Message</span>
-                    <span class="item-sub-desc">Instant enquiry confirmation &amp; direct chat</span>
-                  </div>
-                  <span class="item-check"><i class="fas fa-check"></i></span>
-                </div>
-
-                <!-- Option 2: Phone Call -->
-                <div class="custom-dropdown-item" data-value="Direct Phone Call" data-title="Direct Phone Call" data-icon="fas fa-phone-alt" data-badge="phone-badge" role="option" aria-selected="false">
-                  <span class="channel-badge-mini phone-badge"><i class="fas fa-phone-alt"></i></span>
-                  <div class="item-text-box">
-                    <span class="item-main-title">Direct Phone Call</span>
-                    <span class="item-sub-desc">Speak directly with our senior corporate consultant</span>
-                  </div>
-                  <span class="item-check"><i class="fas fa-check"></i></span>
-                </div>
-
-                <!-- Option 3: In-Person Meeting -->
-                <div class="custom-dropdown-item" data-value="In-Person Meeting at Azalea Center" data-title="In-Person Meeting" data-icon="fas fa-building" data-badge="office-badge" role="option" aria-selected="false">
-                  <span class="channel-badge-mini office-badge"><i class="fas fa-building"></i></span>
-                  <div class="item-text-box">
-                    <span class="item-main-title">In-Person Meeting</span>
-                    <span class="item-sub-desc">Visit Azalea Business Center, Al Mansoura, Doha</span>
-                  </div>
-                  <span class="item-check"><i class="fas fa-check"></i></span>
-                </div>
-              </div>
-
-              <input type="hidden" id="contactMode" name="contactMode" value="WhatsApp Message" required>
-            </div>
-            <div class="help">Select how you would like our corporate advisory team to connect with you.</div>
-          </div>
-
-          <!-- Notes -->
-          <div class="field full">
-            <label for="notes">
-              <i class="fas fa-comment-dots field-icon"></i>
-              <span>Specific Requirements / Notes</span>
-            </label>
-            <textarea class="control" id="notes" name="notes" rows="2" style="min-height: 70px; resize: vertical;" placeholder="Tell us about your team size, license timeline, specific document for attestation/translation, or any questions..."></textarea>
-          </div>
-        </div>
-      </div>
-
-      <!-- Submit Button -->
-      <button class="submit" id="submitBtn" type="submit">
-        <span>Submit Business Enquiry</span>
-        <i class="fas fa-arrow-right"></i>
-      </button>
-
-      <!-- Live Status Box -->
-      <div class="status" id="statusBox" role="status" aria-live="polite"></div>
-
-      <!-- Card Footer -->
-      <div class="foot">
-        <div class="foot-contacts">
-          <span><i class="fas fa-phone-alt text-primary"></i> <a href="tel:+97451019991">+974 5101 9991</a></span>
-          <span><i class="fas fa-phone-alt text-primary"></i> <a href="tel:+97470754545">+974 7075 4545</a></span>
-          <span><i class="fab fa-whatsapp text-success"></i> <a href="https://wa.me/97451019991" target="_blank">WhatsApp Chat</a></span>
-        </div>
-        <p style="margin: 6px 0 0;">
-          <i class="fas fa-map-marker-alt text-primary"></i> Buzwair building, Block 2, 4th floor, Near Al MEERA, Al mansoura, Doha - Qatar (Building 57, Street 330, Zone 25)<br>
-          &copy; 2026 New Azalea Business Center &amp; Services. All details are kept strictly confidential.
-        </p>
-      </div>
-
-    </form>
+    </div>
   </section>
-</main>
 
-<script>
-(function () {
-  // Comprehensive Worldwide Countries List
-  const COUNTRIES = [
-    { name: "Qatar", dial: "+974", flag: "🇶🇦", code: "QA" },
-    { name: "Saudi Arabia", dial: "+966", flag: "🇸🇦", code: "SA" },
-    { name: "United Arab Emirates", dial: "+971", flag: "🇦🇪", code: "AE" },
-    { name: "Kuwait", dial: "+965", flag: "🇰🇼", code: "KW" },
-    { name: "Bahrain", dial: "+973", flag: "🇧🇭", code: "BH" },
-    { name: "Oman", dial: "+968", flag: "🇴🇲", code: "OM" },
-    { name: "India", dial: "+91", flag: "🇮🇳", code: "IN" },
-    { name: "United Kingdom", dial: "+44", flag: "🇬🇧", code: "GB" },
-    { name: "United States", dial: "+1", flag: "🇺🇸", code: "US" },
-    { name: "Canada", dial: "+1", flag: "🇨🇦", code: "CA" },
-    { name: "Egypt", dial: "+20", flag: "🇪🇬", code: "EG" },
-    { name: "Jordan", dial: "+962", flag: "🇯🇴", code: "JO" },
-    { name: "Lebanon", dial: "+961", flag: "🇱🇧", code: "LB" },
-    { name: "Pakistan", dial: "+92", flag: "🇵🇰", code: "PK" },
-    { name: "Philippines", dial: "+63", flag: "🇵🇭", code: "PH" },
-    { name: "Bangladesh", dial: "+880", flag: "🇧🇩", code: "BD" },
-    { name: "Nepal", dial: "+977", flag: "🇳🇵", code: "NP" },
-    { name: "Sri Lanka", dial: "+94", flag: "🇱🇰", code: "LK" },
-    { name: "Germany", dial: "+49", flag: "🇩🇪", code: "DE" },
-    { name: "France", dial: "+33", flag: "🇫🇷", code: "FR" },
-    { name: "Italy", dial: "+39", flag: "🇮🇹", code: "IT" },
-    { name: "Spain", dial: "+34", flag: "🇪🇸", code: "ES" },
-    { name: "Turkey", dial: "+90", flag: "🇹🇷", code: "TR" },
-    { name: "Australia", dial: "+61", flag: "🇦🇺", code: "AU" },
-    { name: "China", dial: "+86", flag: "🇨🇳", code: "CN" },
-    { name: "Singapore", dial: "+65", flag: "🇸🇬", code: "SG" },
-    { name: "Malaysia", dial: "+60", flag: "🇲🇾", code: "MY" },
-    { name: "South Africa", dial: "+27", flag: "🇿🇦", code: "ZA" },
-    { name: "Morocco", dial: "+212", flag: "🇲🇦", code: "MA" },
-    { name: "Tunisia", dial: "+216", flag: "🇹🇳", code: "TN" },
-    { name: "Algeria", dial: "+213", flag: "🇩🇿", code: "DZ" },
-    { name: "Sudan", dial: "+249", flag: "🇸🇩", code: "SD" },
-    { name: "Syria", dial: "+963", flag: "🇸🇾", code: "SY" },
-    { name: "Iraq", dial: "+964", flag: "🇮🇶", code: "IQ" },
-    { name: "Yemen", dial: "+967", flag: "🇾🇪", code: "YE" },
-    { name: "Iran", dial: "+98", flag: "🇮🇷", code: "IR" },
-    { name: "Indonesia", dial: "+62", flag: "🇮🇩", code: "ID" },
-    { name: "Japan", dial: "+81", flag: "🇯🇵", code: "JP" },
-    { name: "South Korea", dial: "+82", flag: "🇰🇷", code: "KR" },
-    { name: "Netherlands", dial: "+31", flag: "🇳🇱", code: "NL" },
-    { name: "Switzerland", dial: "+41", flag: "🇨🇭", code: "CH" },
-    { name: "Sweden", dial: "+46", flag: "🇸🇪", code: "SE" },
-    { name: "Norway", dial: "+47", flag: "🇳🇴", code: "NO" },
-    { name: "Denmark", dial: "+45", flag: "🇩🇰", code: "DK" },
-    { name: "Russia", dial: "+7", flag: "🇷🇺", code: "RU" },
-    { name: "Brazil", dial: "+55", flag: "🇧🇷", code: "BR" },
-    { name: "New Zealand", dial: "+64", flag: "🇳🇿", code: "NZ" },
-    { name: "Ireland", dial: "+353", flag: "🇮🇪", code: "IE" },
-    { name: "Portugal", dial: "+351", flag: "🇵🇹", code: "PT" }
-  ];
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-widgets-wrapper">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-widget">
+              <div class="footer-logo mb-3">
+                <img src="assets/images/logo-white.png" alt="New Azalea Business Center and Services" style="max-height: 60px;">
+              </div>
+              <p>
+                New Azalea Business Center and Services delivers world-class workspace solutions in Doha, Qatar. Fully furnished offices, high-tech meeting rooms, dynamic co-working, and dedicated desks officially approved for licensing.
+              </p>
+              <div class="footer-socials">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
 
-  // 1. Multi-Select Dropdown Logic
-  const msTrigger = document.getElementById('multiSelectTrigger');
-  const msMenu = document.getElementById('multiSelectMenu');
-  const msLabel = document.getElementById('multiSelectLabel');
-  const msCheckboxes = msMenu.querySelectorAll('input[type="checkbox"]');
+          <div class="col-lg-2 col-md-6 col-6">
+            <div class="footer-widget">
+              <h5>Workspace Solutions</h5>
+              <ul class="footer-links">
+                <li><a href="professional-workspace"><i class="fas fa-chevron-right text-info"></i> Co-working Space</a></li>
+                <li><a href="meeting-rooms"><i class="fas fa-chevron-right text-info"></i> Meeting Rooms</a></li>
+                <li><a href="furnished-offices"><i class="fas fa-chevron-right text-info"></i> Furnished Offices</a></li>
+                <li><a href="exclusive-desk"><i class="fas fa-chevron-right text-info"></i> Exclusive Desk</a></li>
+                <li><a href="services"><i class="fas fa-chevron-right text-info"></i> All Services</a></li>
+              </ul>
+            </div>
+          </div>
 
-  // Toggle dropdown
-  msTrigger.addEventListener('click', function (e) {
-    e.stopPropagation();
-    document.getElementById('channelDropdownMenu')?.classList.remove('open');
-    document.getElementById('channelDropdownTrigger')?.classList.remove('open');
-    document.getElementById('countryDropdownMenu')?.classList.remove('open');
-    msTrigger.classList.toggle('open');
-    msMenu.classList.toggle('open');
-  });
+          <div class="col-lg-2 col-md-6 col-6">
+            <div class="footer-widget">
+              <h5>Quick Links</h5>
+              <ul class="footer-links">
+                <li><a href="about"><i class="fas fa-chevron-right text-info"></i> About Us</a></li>
+                <li><a href="index.html#why-choose-us"><i class="fas fa-chevron-right text-info"></i> Why Choose Us</a></li>
+                <li><a href="index.html#gallery"><i class="fas fa-chevron-right text-info"></i> Workspace Gallery</a></li>
+                <li><a href="faqs"><i class="fas fa-chevron-right text-info"></i> FAQs</a></li>
+                <li><a href="enquiry"><i class="fas fa-chevron-right text-info"></i> Enquiry &amp; Brochure</a></li>
+                <li><a href="contact"><i class="fas fa-chevron-right text-info"></i> Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
 
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('#multiSelect')) {
-      msTrigger.classList.remove('open');
-      msMenu.classList.remove('open');
-    }
-  });
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-widget">
+              <h5>Contact Information</h5>
+              <ul class="footer-contact-list">
+                <li>
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>Buzwair building, Block 2, 4th floor, Near Al MEERA, Al mansoura, Doha - Qatar</span>
+                </li>
+                <li>
+                  <i class="fas fa-phone-alt"></i>
+                  <div>
+                    <div class="phone-reveal-wrapper">
+                      <button type="button" class="btn-reveal-phone" title="Click to reveal phone number">
+                        <span>+974 51•• ••••</span>
+                        <span class="reveal-tag"><i class="fas fa-eye me-1"></i> View Number</span>
+                      </button>
+                      <div class="revealed-phone-box">
+                        <a href="tel:+97451019991" class="phone-call-link text-white">+974 51019991</a>
+                        <a href="https://wa.me/97451019991" target="_blank" class="whatsapp-direct-btn"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <i class="fas fa-envelope"></i>
+                  <span><a href="mailto:info@azaleagroupqa.com">info@azaleagroupqa.com</a></span>
+                </li>
+                <li>
+                  <i class="fas fa-clock"></i>
+                  <span>24/7 Access for Registered Clients &bull; Front Office: 8:00 AM - 6:00 PM</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  // Synchronize dropdown label
-  function syncServices() {
-    const checkedBoxes = Array.from(msCheckboxes).filter(cb => cb.checked);
-    const checkedValues = checkedBoxes.map(cb => cb.value);
+      <div class="footer-bottom">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <p>&copy; 2026 New Azalea Business Center and Services. All Rights Reserved. Doha, Qatar.</p>
+          <ul class="footer-bottom-menu">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="faqs">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-    // Update label
-    if (checkedValues.length === 0) {
-      msLabel.textContent = 'What services are you looking for?';
-      msLabel.style.color = '#64748B';
-    } else if (checkedValues.length <= 2) {
-      msLabel.textContent = checkedValues.join(', ');
-      msLabel.style.color = '#0F172A';
-    } else {
-      msLabel.textContent = `${checkedValues.length} services selected`;
-      msLabel.style.color = '#0F172A';
-    }
-  }
+  <!-- Circular Scroll Up Button -->
+  <div class="scroll-up">
+    <svg class="scroll-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+    </svg>
+  </div>
 
-  msCheckboxes.forEach(cb => cb.addEventListener('change', syncServices));
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold text-white" id="bookingModalLabel"><i class="fas fa-calendar-check me-2 text-info"></i> Schedule A Private Tour</h5>
+            <small class="text-light opacity-75">Experience New Azalea Business Center and Services in Doha firsthand</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="bookingForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Company Name</label>
+                <input type="text" class="form-control" placeholder="Company / Organization">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-control" placeholder="name@company.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone Number *</label>
+                <div class="intl-phone-wrapper">
+                  <div class="country-select-dropdown">
+                    <button type="button" class="country-picker-btn" aria-expanded="false" title="Select Country Code">
+                      <span class="selected-flag">🇶🇦</span>
+                      <span class="selected-dial-code">+974</span>
+                      <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="country-dropdown-menu">
+                      <div class="country-search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="country-search-input" placeholder="Search country or code...">
+                      </div>
+                      <ul class="country-list"></ul>
+                      <div class="country-no-results">No country found</div>
+                    </div>
+                  </div>
+                  <input type="hidden" name="country_dial_code" class="country-dial-code-input" value="+974">
+                  <input type="tel" name="phone_number" class="form-control phone-input-field" placeholder="Mobile number" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Desired Office Space *</label>
+                <select class="form-select" required>
+                  <option value="" selected disabled>Select Workspace Type</option>
+                  <option value="furnished-office">Furnished Office (Licensing Ready)</option>
+                  <option value="coworking">Professional Co-working Workspace</option>
+                  <option value="meeting-room">Executive Meeting Room</option>
+                  <option value="exclusive-desk">Exclusive Dedicated Desk</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Preferred Date &amp; Time</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Specific Requirements / Team Size</label>
+                <textarea class="form-control" rows="3" placeholder="Tell us about your team size, license requirements, or move-in timeline..."></textarea>
+              </div>
+              <div class="col-12 mt-4 text-end">
+                <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="theme-btn">
+                  <span>Submit Tour Request</span>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  // 2. Country Picker Initialization
-  const countryPickerBtn = document.getElementById('countryPickerBtn');
-  const countryDropdownMenu = document.getElementById('countryDropdownMenu');
-  const countrySearchInput = document.getElementById('countrySearchInput');
-  const countryList = document.getElementById('countryList');
-  const countryNoResults = document.getElementById('countryNoResults');
-  const selectedFlag = document.getElementById('selectedFlag');
-  const selectedDial = document.getElementById('selectedDial');
-  const countryDialCode = document.getElementById('countryDialCode');
-  const phoneInput = document.getElementById('phone');
+  <!-- Floating WhatsApp Action Widget -->
+  <a href="https://wa.me/97451019991" target="_blank" class="floating-whatsapp" title="Chat directly on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span>Chat on WhatsApp</span>
+  </a>
 
-  // Populate country list
-  COUNTRIES.forEach(c => {
-    const li = document.createElement('li');
-    li.className = 'country-item' + (c.dial === '+974' ? ' selected' : '');
-    li.dataset.dial = c.dial;
-    li.dataset.flag = c.flag;
-    li.dataset.name = c.name;
-    li.innerHTML = `<span class="item-flag">${c.flag}</span><span class="item-name">${c.name}</span><span class="item-dial">${c.dial}</span>`;
-    countryList.appendChild(li);
-  });
+  <!-- JavaScript Libraries -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/wow.min.js"></script>
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/jquery.magnific-popup.min.js"></script>
+  <script src="assets/js/main.js?v=12.0"></script>
 
-  // Toggle country dropdown
-  countryPickerBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    document.getElementById('channelDropdownMenu')?.classList.remove('open');
-    document.getElementById('channelDropdownTrigger')?.classList.remove('open');
-    msTrigger?.classList.remove('open');
-    msMenu?.classList.remove('open');
-    const isOpen = countryDropdownMenu.classList.contains('open');
-    countryDropdownMenu.classList.toggle('open');
-    if (!isOpen) {
-      countrySearchInput.value = '';
-      filterCountries('');
-      setTimeout(() => countrySearchInput.focus(), 80);
-    }
-  });
+  <!-- Interactive Form Controller -->
+  <script>
+  (function () {
+    // Comprehensive Worldwide Countries List
+    const COUNTRIES = [
+      { name: "Qatar", dial: "+974", flag: "🇶🇦", code: "QA" },
+      { name: "Saudi Arabia", dial: "+966", flag: "🇸🇦", code: "SA" },
+      { name: "United Arab Emirates", dial: "+971", flag: "🇦🇪", code: "AE" },
+      { name: "Kuwait", dial: "+965", flag: "🇰🇼", code: "KW" },
+      { name: "Bahrain", dial: "+973", flag: "🇧🇭", code: "BH" },
+      { name: "Oman", dial: "+968", flag: "🇴🇲", code: "OM" },
+      { name: "India", dial: "+91", flag: "🇮🇳", code: "IN" },
+      { name: "United Kingdom", dial: "+44", flag: "🇬🇧", code: "GB" },
+      { name: "United States", dial: "+1", flag: "🇺🇸", code: "US" },
+      { name: "Canada", dial: "+1", flag: "🇨🇦", code: "CA" },
+      { name: "Egypt", dial: "+20", flag: "🇪🇬", code: "EG" },
+      { name: "Jordan", dial: "+962", flag: "🇯🇴", code: "JO" },
+      { name: "Lebanon", dial: "+961", flag: "🇱🇧", code: "LB" },
+      { name: "Pakistan", dial: "+92", flag: "🇵🇰", code: "PK" },
+      { name: "Philippines", dial: "+63", flag: "🇵🇭", code: "PH" },
+      { name: "Bangladesh", dial: "+880", flag: "🇧🇩", code: "BD" },
+      { name: "Nepal", dial: "+977", flag: "🇳🇵", code: "NP" },
+      { name: "Sri Lanka", dial: "+94", flag: "🇱🇰", code: "LK" },
+      { name: "Germany", dial: "+49", flag: "🇩🇪", code: "DE" },
+      { name: "France", dial: "+33", flag: "🇫🇷", code: "FR" },
+      { name: "Italy", dial: "+39", flag: "🇮🇹", code: "IT" },
+      { name: "Spain", dial: "+34", flag: "🇪🇸", code: "ES" },
+      { name: "Turkey", dial: "+90", flag: "🇹🇷", code: "TR" },
+      { name: "Australia", dial: "+61", flag: "🇦🇺", code: "AU" },
+      { name: "China", dial: "+86", flag: "🇨🇳", code: "CN" },
+      { name: "Singapore", dial: "+65", flag: "🇸🇬", code: "SG" },
+      { name: "Malaysia", dial: "+60", flag: "🇲🇾", code: "MY" },
+      { name: "South Africa", dial: "+27", flag: "🇿🇦", code: "ZA" },
+      { name: "Morocco", dial: "+212", flag: "🇲🇦", code: "MA" },
+      { name: "Tunisia", dial: "+216", flag: "🇹🇳", code: "TN" },
+      { name: "Algeria", dial: "+213", flag: "🇩🇿", code: "DZ" },
+      { name: "Sudan", dial: "+249", flag: "🇸🇩", code: "SD" },
+      { name: "Syria", dial: "+963", flag: "🇸🇾", code: "SY" },
+      { name: "Iraq", dial: "+964", flag: "🇮🇶", code: "IQ" },
+      { name: "Yemen", dial: "+967", flag: "🇾🇪", code: "YE" },
+      { name: "Iran", dial: "+98", flag: "🇮🇷", code: "IR" },
+      { name: "Indonesia", dial: "+62", flag: "🇮🇩", code: "ID" },
+      { name: "Japan", dial: "+81", flag: "🇯🇵", code: "JP" },
+      { name: "South Korea", dial: "+82", flag: "🇰🇷", code: "KR" },
+      { name: "Netherlands", dial: "+31", flag: "🇳🇱", code: "NL" },
+      { name: "Switzerland", dial: "+41", flag: "🇨🇭", code: "CH" },
+      { name: "Sweden", dial: "+46", flag: "🇸🇪", code: "SE" },
+      { name: "Norway", dial: "+47", flag: "🇳🇴", code: "NO" },
+      { name: "Denmark", dial: "+45", flag: "🇩🇰", code: "DK" },
+      { name: "Russia", dial: "+7", flag: "🇷🇺", code: "RU" },
+      { name: "Brazil", dial: "+55", flag: "🇧🇷", code: "BR" },
+      { name: "New Zealand", dial: "+64", flag: "🇳🇿", code: "NZ" },
+      { name: "Ireland", dial: "+353", flag: "🇮🇪", code: "IE" },
+      { name: "Portugal", dial: "+351", flag: "🇵🇹", code: "PT" }
+    ];
 
-  // Search filter
-  function filterCountries(q) {
-    const query = q.toLowerCase().trim();
-    let count = 0;
-    countryList.querySelectorAll('.country-item').forEach(item => {
-      const name = item.dataset.name.toLowerCase();
-      const dial = item.dataset.dial.toLowerCase();
-      if (name.includes(query) || dial.includes(query)) {
-        item.style.display = 'flex';
-        count++;
-      } else {
-        item.style.display = 'none';
+    // 1. Multi-Select Dropdown Logic
+    const msTrigger = document.getElementById('multiSelectTrigger');
+    const msMenu = document.getElementById('multiSelectMenu');
+    const msLabel = document.getElementById('multiSelectLabel');
+    const msCheckboxes = msMenu.querySelectorAll('input[type="checkbox"]');
+
+    msTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('channelDropdownMenu')?.classList.remove('open');
+      document.getElementById('channelDropdownTrigger')?.classList.remove('open');
+      document.getElementById('countryDropdownMenu')?.classList.remove('open');
+      msTrigger.classList.toggle('open');
+      msMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#multiSelect')) {
+        msTrigger.classList.remove('open');
+        msMenu.classList.remove('open');
       }
     });
-    countryNoResults.style.display = count === 0 ? 'block' : 'none';
-  }
 
-  countrySearchInput.addEventListener('input', function () {
-    filterCountries(this.value);
-  });
+    function syncServices() {
+      const checkedBoxes = Array.from(msCheckboxes).filter(cb => cb.checked);
+      const checkedValues = checkedBoxes.map(cb => cb.value);
 
-  // Select country
-  countryList.addEventListener('click', function (e) {
-    const item = e.target.closest('.country-item');
-    if (!item) return;
-    const dial = item.dataset.dial;
-    const flag = item.dataset.flag;
-
-    selectedFlag.textContent = flag;
-    selectedDial.textContent = dial;
-    countryDialCode.value = dial;
-
-    countryList.querySelectorAll('.country-item').forEach(i => i.classList.remove('selected'));
-    item.classList.add('selected');
-
-    countryDropdownMenu.classList.remove('open');
-    phoneInput.focus();
-  });
-
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('#phoneWrap')) {
-      countryDropdownMenu.classList.remove('open');
+      if (checkedValues.length === 0) {
+        msLabel.textContent = 'What services are you looking for?';
+        msLabel.style.color = '#64748B';
+      } else if (checkedValues.length <= 2) {
+        msLabel.textContent = checkedValues.join(', ');
+        msLabel.style.color = '#0F172A';
+      } else {
+        msLabel.textContent = `${checkedValues.length} services selected`;
+        msLabel.style.color = '#0F172A';
+      }
     }
-  });
 
-  // 3. Strict Digits-Only Enforcement for Phone
-  phoneInput.addEventListener('input', function () {
-    this.value = this.value.replace(/[^0-9]/g, '');
-  });
-  phoneInput.addEventListener('keypress', function (e) {
-    if (e.which !== 0 && e.which !== 8 && (e.which < 48 || e.which > 57)) {
-      e.preventDefault();
-    }
-  });
-  phoneInput.addEventListener('paste', function (e) {
-    const paste = (e.clipboardData || window.clipboardData).getData('text');
-    if (!/^\d+$/.test(paste)) {
-      e.preventDefault();
-      document.execCommand('insertText', false, paste.replace(/[^0-9]/g, ''));
-    }
-  });
+    msCheckboxes.forEach(cb => cb.addEventListener('change', syncServices));
 
-  // 4. Dynamic Consultation Slots
-  const dateInput = document.getElementById('consultationDate');
-  const timeSelect = document.getElementById('consultationTime');
-  const pad = n => String(n).padStart(2, '0');
-  const today = () => {
-    const d = new Date();
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  };
+    // 2. Country Picker Initialization
+    const countryPickerBtn = document.getElementById('countryPickerBtn');
+    const countryDropdownMenu = document.getElementById('countryDropdownMenu');
+    const countrySearchInput = document.getElementById('countrySearchInput');
+    const countryList = document.getElementById('countryList');
+    const countryNoResults = document.getElementById('countryNoResults');
+    const selectedFlag = document.getElementById('selectedFlag');
+    const selectedDial = document.getElementById('selectedDial');
+    const countryDialCode = document.getElementById('countryDialCode');
+    const phoneInput = document.getElementById('phone');
 
-  const slots = [
-    '09:00 AM - 10:00 AM',
-    '10:00 AM - 11:00 AM',
-    '11:30 AM - 12:30 PM',
-    '01:00 PM - 02:00 PM',
-    '02:30 PM - 03:30 PM',
-    '04:00 PM - 05:00 PM',
-    '05:30 PM - 06:30 PM',
-    'Urgent (Call As Soon As Possible)'
-  ];
-
-  function refreshSlots() {
-    timeSelect.innerHTML = '<option value="">Select consultation time slot</option>';
-    slots.forEach(s => {
-      const o = document.createElement('option');
-      o.value = s;
-      o.textContent = s;
-      timeSelect.appendChild(o);
+    COUNTRIES.forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'country-item' + (c.dial === '+974' ? ' selected' : '');
+      li.dataset.dial = c.dial;
+      li.dataset.flag = c.flag;
+      li.dataset.name = c.name;
+      li.innerHTML = `<span class="item-flag">${c.flag}</span><span class="item-name">${c.name}</span><span class="item-dial">${c.dial}</span>`;
+      countryList.appendChild(li);
     });
-    timeSelect.selectedIndex = 1;
-  }
 
-  dateInput.min = today();
-  dateInput.value = today();
-  dateInput.addEventListener('change', refreshSlots);
-  refreshSlots();
-
-  // 5. Interactive Channel Dropdown Selector (Official Icons, Zero Emojis)
-  const channelDropdown = document.getElementById('channelDropdown');
-  const channelDropdownTrigger = document.getElementById('channelDropdownTrigger');
-  const channelDropdownMenu = document.getElementById('channelDropdownMenu');
-  const channelTriggerSelected = document.getElementById('channelTriggerSelected');
-  const channelItems = document.querySelectorAll('.custom-dropdown-item');
-  const contactModeInput = document.getElementById('contactMode');
-
-  // Toggle dropdown on trigger click
-  channelDropdownTrigger.addEventListener('click', function (e) {
-    e.stopPropagation();
-    const isOpen = channelDropdownMenu.classList.contains('open');
-    // Close other dropdowns if open
-    document.getElementById('multiSelectMenu')?.classList.remove('open');
-    document.getElementById('multiSelectTrigger')?.classList.remove('open');
-    document.getElementById('countryDropdownMenu')?.classList.remove('open');
-
-    channelDropdownMenu.classList.toggle('open', !isOpen);
-    channelDropdownTrigger.classList.toggle('open', !isOpen);
-    channelDropdownTrigger.setAttribute('aria-expanded', !isOpen);
-  });
-
-  // Select an item
-  channelItems.forEach(item => {
-    item.addEventListener('click', function (e) {
+    countryPickerBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      channelItems.forEach(it => {
-        it.classList.remove('selected');
-        it.setAttribute('aria-selected', 'false');
-      });
-      this.classList.add('selected');
-      this.setAttribute('aria-selected', 'true');
-
-      const val = this.dataset.value;
-      const title = this.dataset.title;
-      const icon = this.dataset.icon;
-      const badge = this.dataset.badge;
-
-      // Update trigger display with official icon badge & title
-      channelTriggerSelected.innerHTML = `
-        <span class="channel-badge-mini ${badge}"><i class="${icon}"></i></span>
-        <span class="trigger-label-text">${title}</span>
-      `;
-
-      // Update hidden input
-      contactModeInput.value = val;
-
-      // Close dropdown
-      channelDropdownMenu.classList.remove('open');
-      channelDropdownTrigger.classList.remove('open');
-      channelDropdownTrigger.setAttribute('aria-expanded', 'false');
+      document.getElementById('channelDropdownMenu')?.classList.remove('open');
+      document.getElementById('channelDropdownTrigger')?.classList.remove('open');
+      msTrigger?.classList.remove('open');
+      msMenu?.classList.remove('open');
+      const isOpen = countryDropdownMenu.classList.contains('open');
+      countryDropdownMenu.classList.toggle('open');
+      if (!isOpen) {
+        countrySearchInput.value = '';
+        filterCountries('');
+        setTimeout(() => countrySearchInput.focus(), 80);
+      }
     });
-  });
 
-  // Close dropdown on outside click
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('#channelDropdown')) {
-      channelDropdownMenu.classList.remove('open');
-      channelDropdownTrigger.classList.remove('open');
-      channelDropdownTrigger.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // 6. Status Box Utility
-  function status(msg, type) {
-    const el = document.getElementById('statusBox');
-    el.textContent = msg;
-    el.className = 'status ' + type;
-  }
-
-  // 6. Form Submission Logic
-  const form = document.getElementById('enquiryForm');
-  const submitBtn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    const selectedServices = Array.from(document.querySelectorAll('input[name="services[]"]:checked')).map(cb => cb.value);
-    if (!selectedServices.length) {
-      status('Please select at least one required service.', 'error');
-      document.getElementById('multiSelect').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+    function filterCountries(q) {
+      const query = q.toLowerCase().trim();
+      let count = 0;
+      countryList.querySelectorAll('.country-item').forEach(item => {
+        const name = item.dataset.name.toLowerCase();
+        const dial = item.dataset.dial.toLowerCase();
+        if (name.includes(query) || dial.includes(query)) {
+          item.style.display = 'flex';
+          count++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      countryNoResults.style.display = count === 0 ? 'block' : 'none';
     }
 
-    const fullName = document.getElementById('fullName').value.trim();
-    if (!fullName) {
-      status('Please enter your full name.', 'error');
-      document.getElementById('fullName').focus();
-      return;
-    }
+    countrySearchInput.addEventListener('input', function () {
+      filterCountries(this.value);
+    });
 
-    const email = document.getElementById('email').value.trim();
-    if (!email) {
-      status('Please enter your email address.', 'error');
-      document.getElementById('email').focus();
-      return;
-    }
+    countryList.addEventListener('click', function (e) {
+      const item = e.target.closest('.country-item');
+      if (!item) return;
+      const dial = item.dataset.dial;
+      const flag = item.dataset.flag;
 
-    const rawPhone = phoneInput.value.replace(/[^0-9]/g, '').trim();
-    if (!rawPhone || rawPhone.length < 5) {
-      status('Please enter a valid mobile number with strictly digits only (minimum 5 digits).', 'error');
+      selectedFlag.textContent = flag;
+      selectedDial.textContent = dial;
+      countryDialCode.value = dial;
+
+      countryList.querySelectorAll('.country-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+
+      countryDropdownMenu.classList.remove('open');
       phoneInput.focus();
-      return;
-    }
+    });
 
-    const dial = countryDialCode.value || '+974';
-    const fullPhone = dial + ' ' + rawPhone;
-    const company = document.getElementById('company').value.trim();
-    const dateVal = dateInput.value;
-    const timeVal = timeSelect.value;
-    const modeVal = document.getElementById('contactMode').value;
-    const notesVal = document.getElementById('notes').value.trim();
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#phoneWrap')) {
+        countryDropdownMenu.classList.remove('open');
+      }
+    });
 
-    const refId = 'AZL-2026-' + Math.floor(1000 + Math.random() * 9000);
+    // 3. Strict Digits-Only Enforcement for Phone
+    phoneInput.addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+    phoneInput.addEventListener('keypress', function (e) {
+      if (e.which !== 0 && e.which !== 8 && (e.which < 48 || e.which > 57)) {
+        e.preventDefault();
+      }
+    });
+    phoneInput.addEventListener('paste', function (e) {
+      const paste = (e.clipboardData || window.clipboardData).getData('text');
+      if (!/^\d+$/.test(paste)) {
+        e.preventDefault();
+        document.execCommand('insertText', false, paste.replace(/[^0-9]/g, ''));
+      }
+    });
 
-    // Save into sessionStorage for Thank You page
-    const enquiryData = {
-      ref_id: refId,
-      full_name: fullName,
-      company_name: company,
-      email: email,
-      dial_code: dial,
-      phone: rawPhone,
-      full_phone: fullPhone,
-      services: selectedServices,
-      service: selectedServices.join(', '),
-      preferred_date: dateVal,
-      preferred_time: timeVal,
-      contact_mode: modeVal,
-      notes: notesVal,
-      auto_download: true,
-      timestamp: new Date().toISOString()
+    // 4. Dynamic Consultation Slots
+    const dateInput = document.getElementById('consultationDate');
+    const timeSelect = document.getElementById('consultationTime');
+    const pad = n => String(n).padStart(2, '0');
+    const today = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     };
 
-    try {
-      sessionStorage.setItem('azalea_enquiry_data', JSON.stringify(enquiryData));
-    } catch (err) {
-      console.error('Session storage error:', err);
+    const slots = [
+      '09:00 AM - 10:00 AM',
+      '10:00 AM - 11:00 AM',
+      '11:30 AM - 12:30 PM',
+      '01:00 PM - 02:00 PM',
+      '02:30 PM - 03:30 PM',
+      '04:00 PM - 05:00 PM',
+      '05:30 PM - 06:30 PM',
+      'Urgent (Call As Soon As Possible)'
+    ];
+
+    function refreshSlots() {
+      timeSelect.innerHTML = '<option value="">Select consultation time slot</option>';
+      slots.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s;
+        o.textContent = s;
+        timeSelect.appendChild(o);
+      });
+      timeSelect.selectedIndex = 1;
     }
 
-    // UI feedback
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Submitting Enquiry &amp; Preparing Brochure…';
-    status('Processing your enquiry and preparing brochure download…', 'success');
+    dateInput.min = today();
+    dateInput.value = today();
+    dateInput.addEventListener('change', refreshSlots);
+    refreshSlots();
 
-    // 1. Mandatory Automatic Brochure PDF Download
-    try {
-      const dlLink = document.createElement('a');
-      dlLink.href = 'assets/docs/new-azalea-brochure.pdf';
-      dlLink.download = 'New-Azalea-Business-Center-Brochure.pdf';
-      dlLink.target = '_blank';
-      document.body.appendChild(dlLink);
-      dlLink.click();
-      document.body.removeChild(dlLink);
-    } catch (dlErr) {
-      console.error('Download error:', dlErr);
+    // 5. Interactive Channel Dropdown Selector (Official Icons, Zero Emojis)
+    const channelDropdown = document.getElementById('channelDropdown');
+    const channelDropdownTrigger = document.getElementById('channelDropdownTrigger');
+    const channelDropdownMenu = document.getElementById('channelDropdownMenu');
+    const channelTriggerSelected = document.getElementById('channelTriggerSelected');
+    const channelItems = document.querySelectorAll('.channel-menu-item');
+    const contactModeInput = document.getElementById('contactMode');
+
+    channelDropdownTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const isOpen = channelDropdownMenu.classList.contains('open');
+      document.getElementById('multiSelectMenu')?.classList.remove('open');
+      document.getElementById('multiSelectTrigger')?.classList.remove('open');
+      document.getElementById('countryDropdownMenu')?.classList.remove('open');
+
+      channelDropdownMenu.classList.toggle('open', !isOpen);
+      channelDropdownTrigger.classList.toggle('open', !isOpen);
+      channelDropdownTrigger.setAttribute('aria-expanded', !isOpen);
+    });
+
+    channelItems.forEach(item => {
+      item.addEventListener('click', function (e) {
+        e.stopPropagation();
+        channelItems.forEach(it => {
+          it.classList.remove('selected');
+          it.setAttribute('aria-selected', 'false');
+        });
+        this.classList.add('selected');
+        this.setAttribute('aria-selected', 'true');
+
+        const val = this.dataset.value;
+        const title = this.dataset.title;
+        const icon = this.dataset.icon;
+        const badge = this.dataset.badge;
+
+        channelTriggerSelected.innerHTML = `
+          <span class="channel-badge-mini ${badge}"><i class="${icon}"></i></span>
+          <span class="trigger-channel-title">${title}</span>
+        `;
+
+        contactModeInput.value = val;
+
+        channelDropdownMenu.classList.remove('open');
+        channelDropdownTrigger.classList.remove('open');
+        channelDropdownTrigger.setAttribute('aria-expanded', !isOpen);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#channelDropdown')) {
+        channelDropdownMenu.classList.remove('open');
+        channelDropdownTrigger.classList.remove('open');
+        channelDropdownTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 6. Status Box Utility
+    function status(msg, type) {
+      const el = document.getElementById('statusBox');
+      el.textContent = msg;
+      el.className = 'enquiry-status-box ' + type;
     }
 
-    // 2. Format WhatsApp Dispatch URL
-    const waMessage =
-      "🌟 *NEW CORPORATE ENQUIRY - NEW AZALEA BUSINESS CENTER* 🌟\n" +
-      "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
-      "🆔 *Ref ID:* " + refId + "\n" +
-      "👤 *Client Name:* " + fullName + "\n" +
-      "🏢 *Company:* " + (company || "N/A") + "\n" +
-      "📧 *Email:* " + email + "\n" +
-      "📱 *Phone:* " + fullPhone + "\n" +
-      "🎯 *Services Required:*\n• " + selectedServices.join("\n• ") + "\n" +
-      "📅 *Preferred Date:* " + (dateVal || "Earliest Availability") + "\n" +
-      "⏰ *Time Slot:* " + timeVal + "\n" +
-      "💬 *Preferred Channel:* " + modeVal + "\n" +
-      "📝 *Notes:* " + (notesVal || "Standard corporate proposal requested") + "\n" +
-      "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
-      "📍 *Location:* Buzwair Building, Doha, Qatar\n" +
-      "🌐 *Source:* azaleagroupqa.com/enquiry";
+    // 7. Form Submission Logic
+    const form = document.getElementById('enquiryForm');
+    const submitBtn = document.getElementById('submitBtn');
 
-    const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
 
-    // 3. Mandatory Automatic WhatsApp Dispatch
-    try {
-      window.open(waUrl, '_blank');
-    } catch (waErr) {
-      console.error('WhatsApp dispatch error:', waErr);
-    }
+      const selectedServices = Array.from(document.querySelectorAll('input[name="services[]"]:checked')).map(cb => cb.value);
+      if (!selectedServices.length) {
+        status('Please select at least one required service.', 'error');
+        document.getElementById('multiSelect').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
 
-    // 4. Smooth Redirect to Clean Thank You URL
-    setTimeout(function () {
-      window.location.href = 'thank-you';
-    }, 800);
+      const fullName = document.getElementById('fullName').value.trim();
+      if (!fullName) {
+        status('Please enter your full name.', 'error');
+        document.getElementById('fullName').focus();
+        return;
+      }
 
-  });
+      const email = document.getElementById('email').value.trim();
+      if (!email) {
+        status('Please enter your email address.', 'error');
+        document.getElementById('email').focus();
+        return;
+      }
 
-})();
-</script>
+      const rawPhone = phoneInput.value.replace(/[^0-9]/g, '').trim();
+      if (!rawPhone || rawPhone.length < 5) {
+        status('Please enter a valid mobile number with strictly digits only (minimum 5 digits).', 'error');
+        phoneInput.focus();
+        return;
+      }
+
+      const dial = countryDialCode.value || '+974';
+      const fullPhone = dial + ' ' + rawPhone;
+      const company = document.getElementById('company').value.trim();
+      const dateVal = dateInput.value;
+      const timeVal = timeSelect.value;
+      const modeVal = document.getElementById('contactMode').value;
+      const notesVal = document.getElementById('notes').value.trim();
+
+      const refId = 'AZL-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+      // Save into sessionStorage for Thank You page
+      const enquiryData = {
+        ref_id: refId,
+        full_name: fullName,
+        company_name: company,
+        email: email,
+        dial_code: dial,
+        phone: rawPhone,
+        full_phone: fullPhone,
+        services: selectedServices,
+        service: selectedServices.join(', '),
+        preferred_date: dateVal,
+        preferred_time: timeVal,
+        contact_mode: modeVal,
+        notes: notesVal,
+        auto_download: true,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        sessionStorage.setItem('azalea_enquiry_data', JSON.stringify(enquiryData));
+      } catch (err) {
+        console.error('Session storage error:', err);
+      }
+
+      // UI feedback
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Submitting Enquiry &amp; Preparing Brochure…';
+      status('Processing your enquiry and preparing brochure download…', 'success');
+
+      // 1. Mandatory Automatic Brochure PDF Download
+      try {
+        const dlLink = document.createElement('a');
+        dlLink.href = 'assets/docs/new-azalea-brochure.pdf';
+        dlLink.download = 'New-Azalea-Business-Center-Brochure.pdf';
+        dlLink.target = '_blank';
+        document.body.appendChild(dlLink);
+        dlLink.click();
+        document.body.removeChild(dlLink);
+      } catch (dlErr) {
+        console.error('Download error:', dlErr);
+      }
+
+      // 2. Format WhatsApp Dispatch URL
+      const waMessage =
+        "🌟 *NEW CORPORATE ENQUIRY - NEW AZALEA BUSINESS CENTER* 🌟\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "🆔 *Ref ID:* " + refId + "\n" +
+        "👤 *Client Name:* " + fullName + "\n" +
+        "🏢 *Company:* " + (company || "N/A") + "\n" +
+        "📧 *Email:* " + email + "\n" +
+        "📱 *Phone:* " + fullPhone + "\n" +
+        "🎯 *Services Required:*\n• " + selectedServices.join("\n• ") + "\n" +
+        "📅 *Preferred Date:* " + (dateVal || "Earliest Availability") + "\n" +
+        "⏰ *Time Slot:* " + timeVal + "\n" +
+        "💬 *Preferred Channel:* " + modeVal + "\n" +
+        "📝 *Notes:* " + (notesVal || "Standard corporate proposal requested") + "\n" +
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+        "📍 *Location:* Buzwair Building, Doha, Qatar\n" +
+        "🌐 *Source:* azaleagroupqa.com/enquiry";
+
+      const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
+
+      // 3. Mandatory Automatic WhatsApp Dispatch
+      try {
+        window.open(waUrl, '_blank');
+      } catch (waErr) {
+        console.error('WhatsApp dispatch error:', waErr);
+      }
+
+      // 4. Smooth Redirect to Clean Thank You URL
+      setTimeout(function () {
+        window.location.href = 'thank-you';
+      }, 800);
+
+    });
+
+  })();
+  </script>
 
 </body>
 </html>
