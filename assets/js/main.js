@@ -466,19 +466,17 @@
       // Visual progress feedback
       submitBtn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin me-2"></i>Processing & Downloading Brochure...');
 
-      // 1. Automatic Brochure Download
-      if (autoDownload) {
-        try {
-          const downloadLink = document.createElement("a");
-          downloadLink.href = "assets/docs/new-azalea-brochure.pdf";
-          downloadLink.download = "New-Azalea-Business-Center-Brochure.pdf";
-          downloadLink.target = "_blank";
-          document.body.appendChild(downloadLink);
-          downloadLink.click();
-          document.body.removeChild(downloadLink);
-        } catch (dlErr) {
-          console.error("Auto download error:", dlErr);
-        }
+      // 1. Mandatory Automatic Brochure Download
+      try {
+        const downloadLink = document.createElement("a");
+        downloadLink.href = "assets/docs/new-azalea-brochure.pdf";
+        downloadLink.download = "New-Azalea-Business-Center-Brochure.pdf";
+        downloadLink.target = "_blank";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+      } catch (dlErr) {
+        console.error("Auto download error:", dlErr);
       }
 
       // 2. Format WhatsApp Dispatch
@@ -501,12 +499,10 @@
 
       const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
 
-      // If user selected WhatsApp Chat, open in new tab
-      if (contactMode === "WhatsApp Chat") {
-        try {
-          window.open(waUrl, "_blank");
-        } catch (waErr) {}
-      }
+      // Mandatory Automatic WhatsApp Dispatch
+      try {
+        window.open(waUrl, "_blank");
+      } catch (waErr) {}
 
       // 3. Redirect to Clean Thank You URL
       setTimeout(function () {

@@ -3440,36 +3440,8 @@ img, svg, video, iframe {
 }
 
 /* ===================================================================
-   Enquiry Navigation Pill & Mobile Header Enhancements
+   Header Enquiry Button & Responsive Action Elements
 =================================================================== */
-.nav-enquiry-highlight {
-  margin-left: 6px;
-}
-
-.enquiry-nav-pill {
-  background: linear-gradient(135deg, #0070BA, #00D2FF) !important;
-  color: #FFFFFF !important;
-  border-radius: 20px !important;
-  padding: 7px 16px !important;
-  font-weight: 800 !important;
-  font-size: 13.5px !important;
-  box-shadow: 0 4px 15px rgba(0, 112, 186, 0.28) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  transition: all 0.25s ease !important;
-}
-
-.enquiry-nav-pill:hover {
-  background: linear-gradient(135deg, #005A96, #00B4DB) !important;
-  color: #FFFFFF !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(0, 112, 186, 0.38) !important;
-}
-
-.enquiry-nav-pill i {
-  color: #FFFFFF !important;
-}
-
 .theme-btn-enquiry {
   background: linear-gradient(135deg, #0070BA, #00D2FF) !important;
   color: #FFFFFF !important;

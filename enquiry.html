@@ -730,10 +730,10 @@
       <span>NEW AZALEA BUSINESS CENTER &bull; DOHA, QATAR</span>
     </div>
 
-    <h1>Comprehensive Business Solutions &amp; Workspaces</h1>
+    <h1>Corporate Solutions &amp; Workspace Enquiry</h1>
     
     <p class="intro">
-      Looking for officially licensed offices, Complete Business SETUP, Licence Renewals &amp; compliance, or PRO services in Qatar? Share your requirements to get an instant corporate proposal and automatically download our official corporate brochure.
+      Please provide your details below. Our corporate advisory team in Doha will review your requirements and connect with you shortly.
     </p>
 
     <!-- Progress Track -->
@@ -1024,37 +1024,9 @@
         </div>
       </div>
 
-      <!-- SECTION 4: BROCHURE DOWNLOAD & WHATSAPP OPTIONS -->
-      <div class="form-section-box" style="margin-bottom: 0;">
-        <div class="section-title">
-          <span class="section-icon-badge"><i class="fas fa-paper-plane"></i></span>
-          <span>Delivery &amp; Brochure Options</span>
-        </div>
-        
-        <!-- Option 1: Automatic Brochure Download -->
-        <label class="option-card" for="autoDownload">
-          <input type="checkbox" id="autoDownload" name="autoDownload" value="1" checked>
-          <span class="opt-icon-badge pdf-badge"><i class="fas fa-file-pdf"></i></span>
-          <span>
-            <span class="opt-title">Automatically Download Official Corporate Brochure (PDF)</span>
-            <span class="opt-desc">Instantly download New Azalea's 2026 corporate brochure &amp; workspace guide to your device upon submission.</span>
-          </span>
-        </label>
-
-        <!-- Option 2: WhatsApp Notification -->
-        <label class="option-card" for="sendWhatsapp">
-          <input type="checkbox" id="sendWhatsapp" name="sendWhatsapp" value="1" checked>
-          <span class="opt-icon-badge wa-badge"><i class="fab fa-whatsapp"></i></span>
-          <span>
-            <span class="opt-title">Direct WhatsApp Notification &amp; Priority Support</span>
-            <span class="opt-desc">Receive an instant enquiry confirmation on WhatsApp from New Azalea Advisors (+974 5101 9991).</span>
-          </span>
-        </label>
-      </div>
-
       <!-- Submit Button -->
       <button class="submit" id="submitBtn" type="submit">
-        <span>Submit Enquiry &amp; Download Brochure</span>
+        <span>Submit Business Enquiry</span>
         <i class="fas fa-arrow-right"></i>
       </button>
 
@@ -1354,8 +1326,6 @@
     const timeVal = timeSelect.value;
     const modeVal = document.getElementById('contactMode').value;
     const notesVal = document.getElementById('notes').value.trim();
-    const autoDownload = document.getElementById('autoDownload').checked;
-    const sendWhatsapp = document.getElementById('sendWhatsapp').checked;
 
     const refId = 'AZL-2026-' + Math.floor(1000 + Math.random() * 9000);
 
@@ -1374,7 +1344,7 @@
       preferred_time: timeVal,
       contact_mode: modeVal,
       notes: notesVal,
-      auto_download: autoDownload,
+      auto_download: true,
       timestamp: new Date().toISOString()
     };
 
@@ -1386,22 +1356,20 @@
 
     // UI feedback
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting Enquiry &amp; Preparing Brochure…';
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Submitting Enquiry &amp; Preparing Brochure…';
     status('Processing your enquiry and preparing brochure download…', 'success');
 
-    // 1. Automatic Brochure PDF Download
-    if (autoDownload) {
-      try {
-        const dlLink = document.createElement('a');
-        dlLink.href = 'assets/docs/new-azalea-brochure.pdf';
-        dlLink.download = 'New-Azalea-Business-Center-Brochure.pdf';
-        dlLink.target = '_blank';
-        document.body.appendChild(dlLink);
-        dlLink.click();
-        document.body.removeChild(dlLink);
-      } catch (dlErr) {
-        console.error('Download error:', dlErr);
-      }
+    // 1. Mandatory Automatic Brochure PDF Download
+    try {
+      const dlLink = document.createElement('a');
+      dlLink.href = 'assets/docs/new-azalea-brochure.pdf';
+      dlLink.download = 'New-Azalea-Business-Center-Brochure.pdf';
+      dlLink.target = '_blank';
+      document.body.appendChild(dlLink);
+      dlLink.click();
+      document.body.removeChild(dlLink);
+    } catch (dlErr) {
+      console.error('Download error:', dlErr);
     }
 
     // 2. Format WhatsApp Dispatch URL
@@ -1424,17 +1392,17 @@
 
     const waUrl = "https://wa.me/97451019991?text=" + encodeURIComponent(waMessage);
 
-    // If sendWhatsApp is checked, open WhatsApp in new tab
-    if (sendWhatsapp) {
-      try {
-        window.open(waUrl, '_blank');
-      } catch (waErr) {}
+    // 3. Mandatory Automatic WhatsApp Dispatch
+    try {
+      window.open(waUrl, '_blank');
+    } catch (waErr) {
+      console.error('WhatsApp dispatch error:', waErr);
     }
 
-    // 3. Smooth Redirect to Clean Thank You URL
+    // 4. Smooth Redirect to Clean Thank You URL
     setTimeout(function () {
       window.location.href = 'thank-you';
-    }, 700);
+    }, 800);
 
   });
 
