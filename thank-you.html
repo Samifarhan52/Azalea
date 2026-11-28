@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#06152D">
+  <meta name="theme-color" content="#0070BA">
   <title>Thank You | New Azalea Business Center &amp; Services – Doha, Qatar</title>
   <meta name="description" content="Thank you for your enquiry. We will contact you soon at your preferred time. Download the official New Azalea Business Center corporate brochure PDF.">
   <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
@@ -23,11 +23,12 @@
       --muted: #64748B;
       --line: #DCE7F0;
       --green: #10B981;
+      --bg: #F4F8FB;
     }
 
     * { box-sizing: border-box; }
     
-    /* Unique Corporate Services Background */
+    /* Clean, Bright, Executive Background */
     body {
       margin: 0;
       min-height: 100vh;
@@ -37,10 +38,9 @@
       font-family: 'Inter', -apple-system, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 18% 18%, rgba(0, 210, 255, 0.22) 0%, transparent 40%),
-        radial-gradient(circle at 82% 82%, rgba(0, 112, 186, 0.28) 0%, transparent 42%),
-        linear-gradient(135deg, rgba(6, 21, 45, 0.94) 0%, rgba(10, 37, 64, 0.91) 50%, rgba(6, 21, 45, 0.96) 100%),
-        url('assets/images/workspace-hero.jpg') center center / cover no-repeat fixed;
+        radial-gradient(circle at 10% 8%, rgba(0, 112, 186, 0.09) 0, transparent 38%),
+        radial-gradient(circle at 90% 88%, rgba(0, 210, 255, 0.09) 0, transparent 38%),
+        var(--bg);
       position: relative;
     }
 
@@ -53,11 +53,11 @@
 
     .card {
       background: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid #DCE6EF;
       border-radius: 24px;
       padding: clamp(26px, 5.5vw, 44px);
       text-align: center;
-      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 60px rgba(6, 21, 45, 0.08);
       position: relative;
       overflow: hidden;
     }
@@ -71,12 +71,27 @@
       background: linear-gradient(90deg, #10B981, #0070BA, #00D2FF);
     }
 
+    /* Subtle Watermark inside Card */
+    .card-watermark {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 260px;
+      height: auto;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
     /* Brand Logo */
     .brand {
       display: flex;
       justify-content: center;
       align-items: center;
       margin: 4px 0 20px;
+      position: relative;
+      z-index: 1;
     }
     .brand img {
       display: block;
@@ -102,6 +117,8 @@
       border: 2px solid #A7F3D0;
       box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
       animation: popIn 0.5s ease-out;
+      position: relative;
+      z-index: 1;
     }
     @keyframes popIn {
       0% { transform: scale(0.5); opacity: 0; }
@@ -115,6 +132,8 @@
       margin: 0 0 8px;
       color: #0A192F;
       font-weight: 800;
+      position: relative;
+      z-index: 1;
     }
 
     .lead-msg {
@@ -126,6 +145,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      position: relative;
+      z-index: 1;
     }
 
     .desc {
@@ -134,16 +155,20 @@
       line-height: 1.65;
       margin: 0 auto 22px;
       max-width: 530px;
+      position: relative;
+      z-index: 1;
     }
 
     /* Dynamic Enquiry Summary Box */
     .summary-box {
-      background: #F8FAFC;
+      background: #FAFCFE;
       border: 1px solid #E2E8F0;
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       margin: 0 0 24px;
       text-align: left;
+      position: relative;
+      z-index: 1;
     }
     .summary-head {
       display: flex;
@@ -197,6 +222,8 @@
       flex-direction: column;
       gap: 10px;
       margin-top: 10px;
+      position: relative;
+      z-index: 1;
     }
     .btn {
       display: flex;
@@ -213,17 +240,17 @@
     .btn-primary {
       background: linear-gradient(110deg, #0070BA, #005A96);
       color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(0, 112, 186, 0.3);
+      box-shadow: 0 10px 22px rgba(0, 112, 186, 0.28);
     }
     .btn-primary:hover {
       background: linear-gradient(110deg, #007DBF, #006AA0);
       transform: translateY(-1px);
-      box-shadow: 0 14px 28px rgba(0, 112, 186, 0.4);
+      box-shadow: 0 14px 28px rgba(0, 112, 186, 0.38);
     }
     .btn-whatsapp {
       background: #25D366;
       color: #FFFFFF;
-      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.3);
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.28);
     }
     .btn-whatsapp:hover {
       background: #20BD5A;
@@ -246,6 +273,8 @@
       color: #64748B;
       margin-top: 22px;
       line-height: 1.6;
+      position: relative;
+      z-index: 1;
     }
     .hotlines {
       display: flex;
@@ -261,6 +290,7 @@
     .hotlines a:hover {
       text-decoration: underline;
     }
+
     @media (max-width: 600px) {
       body { padding: 14px 10px 36px; }
       .card { padding: 22px 16px; border-radius: 18px; }
@@ -279,6 +309,9 @@
 <main class="wrap">
   <section class="card">
     
+    <!-- Subtle Watermark inside Card -->
+    <img src="assets/images/logo-symbol.png" alt="" class="card-watermark" aria-hidden="true">
+
     <!-- Brand Logo -->
     <div class="brand">
       <img src="assets/images/logo.png" alt="New Azalea Business Center &amp; Services">
