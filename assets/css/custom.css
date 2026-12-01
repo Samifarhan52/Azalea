@@ -1793,6 +1793,23 @@ a {
   color: #94A3B8 !important;
 }
 
+.footer-credit {
+  color: #94A3B8 !important;
+  font-size: 13.5px !important;
+}
+
+.footer-credit a {
+  color: #00D2FF !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease, text-decoration 0.2s ease !important;
+}
+
+.footer-credit a:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+}
+
 .footer-bottom-menu a {
   color: #94A3B8 !important;
   transition: color 0.2s ease !important;
@@ -2824,9 +2841,13 @@ img, svg, video, iframe {
     padding: 20px 0 !important;
     text-align: center !important;
   }
+  .footer-bottom > .d-flex {
+    justify-content: center !important;
+    flex-direction: column !important;
+  }
   .footer-bottom-menu {
     justify-content: center !important;
-    margin-top: 10px !important;
+    margin-top: 6px !important;
   }
 }
 
